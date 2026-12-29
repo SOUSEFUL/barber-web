@@ -54,9 +54,7 @@ section{max-width:720px;margin:auto;padding:24px 16px 64px}
 <div id="s2"><h1>متى تستقبل زبائنك؟</h1><p class="note" style="margin-bottom:20px">الزبون يشوف هذي الأوقات بس.</p>
 <div class="two"><label>يفتح<select id="ofrom"></select></label><label>يقفل<select id="oto"></select></label></div>
 <label>كم ياخذ الموعد؟<select id="omins"></select></label></div>
-<div id="s3"><h1>رابطك جاهز</h1><p class="note" style="margin-bottom:20px">اختر اسمه بالإنجليزي، وأرسله لزبائنك. الأفضل تختاره مرة وحدة.</p>
-<label>اسم الرابط<input id="oslug" dir="ltr" maxlength="30" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="salon-ali"></label>
-<p class="note" dir="ltr" id="ourl" style="text-align:right;overflow-wrap:anywhere"></p></div>
+<div id="s3"><h1>محلك جاهز</h1><p class="note" style="margin-bottom:20px">باقي تطبع الباركود وتحطه على طاولة الحلاقة. الزبون يصوره ويحجز بنفسه.</p></div>
 <p class="err" id="oerr" role="alert" hidden></p>
 <button class="main" id="onext" style="width:100%;margin-top:8px"></button>
 <button id="oskip" style="width:100%;margin-top:8px;border:0;color:var(--soft)">أكملها بعدين</button>
@@ -125,17 +123,12 @@ textarea{min-height:130px;resize:vertical}
 .danger{color:var(--red)}
 </style>
 <section id="link" hidden>
-<h1>رابط الحجز</h1>
-<p class="note" style="margin-bottom:20px">الزبون يفتح الرابط ويحجز، والموعد يطلع عندك هنا لحاله.</p>
-<div class="two"><label>يفتح<select id="from"></select></label><label>يقفل<select id="to"></select></label></div>
-<p class="err" id="lerr" role="alert" hidden></p>
-<button id="design" class="main" style="width:100%;margin-bottom:20px">صمم صفحة محلك</button>
-<form id="sf"><label>اسم محلك في الرابط، بالإنجليزي<input id="slug" dir="ltr" maxlength="30" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="salon-ali"></label>
-<p class="err" id="serr" role="alert" hidden></p>
-<button style="width:100%;margin-bottom:18px">احفظ اسم الرابط</button></form>
-<label>رابط محلك<input id="url" dir="ltr" readonly></label>
-<div class="row"><button class="main" id="copy">انسخ الرابط</button><a class="go" id="prev">شوف صفحة الزبون</a></div>
-<p class="note">اختر الاسم قبل ما تنشر الرابط، لأن الرابط القديم يوقف إذا غيرته.</p>
+<h1>الباركود</h1>
+<p class="note" style="margin-bottom:16px">اطبعه وحطه على طاولة الحلاقة. الزبون يصوره بجواله ويحجز، والموعد يطلع عندك هنا.</p>
+<img id="poster" alt="ورقة الباركود الجاهزة للطباعة" style="display:block;width:100%;max-width:340px;margin:0 auto 16px;border-radius:14px;background:#fff;aspect-ratio:1240/1748">
+<button class="main" id="print" style="width:100%">اطبع أو احفظ</button>
+<p class="note">الباركود ثابت لمحلك، ما يتغير حتى لو غيرت الاسم أو الشعار.</p>
+<div class="row" style="margin-top:20px"><button id="design">صمم صفحة محلك</button><a class="go" id="prev">شوف صفحة الزبون</a></div>
 </section>
 <style>
 #page h2{font-size:18px;margin:26px 0 8px}
@@ -170,6 +163,8 @@ textarea{min-height:130px;resize:vertical}
 <section id="set" hidden>
 <h1>الإعدادات</h1>
 <label>اسم المحل<input id="sname" maxlength="40" placeholder="مثال: صالون الأناقة" autocomplete="off"></label>
+<div class="two"><label>يفتح<select id="from"></select></label><label>يقفل<select id="to"></select></label></div>
+<p class="err" id="lerr" role="alert" hidden></p>
 <p style="font-weight:500;margin:0 0 6px">مدة الموعد</p>
 <div class="chips" id="durs"></div>
 <p class="note" style="margin:-12px 0 20px">إذا اخترت أكثر من مدة، الزبون يختار اللي يناسبه منها.</p>
@@ -195,7 +190,7 @@ nav #open:focus-visible{outline-offset:3px}
 <button data-s="set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>الإعدادات</button>
 <button data-s="stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg>الإحصائيات</button>
 <div class="hub"><button id="open" data-s="book" aria-label="الحجوزات"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#000" d="M36 68 62 8q8 12 3 24L46 71z"/><path fill="#000" d="M64 68 38 8q-8 12-3 24l19 39z"/><g fill="none" stroke="#000" stroke-width="7"><circle cx="33" cy="79" r="13"/><circle cx="67" cy="79" r="13"/></g><circle cx="50" cy="42" r="3" fill="#fff"/></svg></button></div>
-<button data-s="link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg>رابط الحجز</button>
+<button data-s="link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2M20 14v2M14 20h2M18 18h2v2"/></svg>الباركود</button>
 <button data-s="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M6 9.500V20h12V9.500"/></svg>الرئيسية</button>
 </nav>
 <style>
@@ -241,6 +236,7 @@ dialog h2{margin-bottom:14px}
 <div class="row"><button class="main">قفل</button><button type="button" id="lback">رجوع</button></div>
 </form></dialog>
 <div id="toast" role="status" hidden><span></span><button>تراجع</button></div>
+<script src="/qr.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),all=q=>document.querySelectorAll(q);
@@ -278,9 +274,9 @@ async function sync(){if(!ses||busy)return;
   const [la,sh]=await Promise.all([api(`appointments?select=*&shop_id=eq.${conf.id}&order=day.desc,start.desc&limit=1000`),api(`blocks?select=*&shop_id=eq.${conf.id}&day=gte.${day(0)}&order=day,from_min&limit=500`)]),l=la.map(row);if(busy||!ses)return;shut=sh;
   const nw=known?l.filter(x=>x.web&&!known.has(x.id)):[];items=l;known=new Set(l.map(x=>x.id));draw();
   if(nw.length)toast(nw.length===1?`حجز جديد: ${nw[0].name}، ${when(nw[0].date)} ${clock(nw[0].time)}`:`وصلك ${nw.length} حجوزات جديدة`)}
-function showUrl(){$('slug').value=conf.slug;$('url').value=location.origin+'/'+conf.slug;$('prev').href=$('prev2').href='/'+conf.slug+'?app'}
+function showUrl(){$('prev').href=$('prev2').href='/'+conf.slug+'?app'}
 async function enter(){let s=(await api('shops?select=*'))[0];if(!s)s=(await api('shops','POST',{name:'',tpl:TPL}))[0];
-  conf={shop:s.name,tpl:s.tpl||TPL,from:s.open_h,to:s.close_h,durs:s.durations,pg:Object.fromEntries(['bio','logo','cover','gallery','accent','theme','insta','map_url'].map(k=>[k,s[k]])),id:s.id,slug:s.slug};
+  conf={shop:s.name,tpl:s.tpl||TPL,from:s.open_h,to:s.close_h,durs:s.durations,pg:Object.fromEntries(['bio','logo','cover','gallery','accent','theme','insta','map_url'].map(k=>[k,s[k]])),id:s.id,slug:s.slug,code:s.code};
   $('sname').value=conf.shop;$('tpl').value=conf.tpl;$('from').value=conf.from;$('to').value=conf.to;
   $('bio').value=conf.pg.bio;$('insta').value=conf.pg.insta;$('map').value=conf.pg.map_url;showUrl();
   if(screen==='auth'||screen==='newpw'){screen=location.hash==='#link'?'link':'home';if(!conf.shop.trim()&&!skipped()){screen='start';step=1;fillStart()}};if(location.hash)history.replaceState(null,'',location.pathname);draw();await sync()}
@@ -301,7 +297,7 @@ function draw(){
   $('dayl').innerHTML=td.map(x=>`<div class="day"><b>${clock(x.time)} ${half(x.time)}</b><span>${esc(x.name)}</span><i class="st ${x.st==='new'?'new':''}">${names[x.st]||''}</i></div>`).join('');
   const pic=p=>p?`url("${URL_}/storage/v1/object/public/shop/${encodeURI(p)}")`:'';
   for(const k of['cover','logo']){$('p'+k).style.backgroundImage=pic(conf.pg[k]);$('x'+k).hidden=!conf.pg[k]}
-  for(const n of[1,2,3])$('s'+n).hidden=step!==n;$('sstep').textContent=`خطوة ${step} من 3`;$('onext').textContent=step===3?'انسخ الرابط وابدأ':'التالي';
+  for(const n of[1,2,3])$('s'+n).hidden=step!==n;$('sstep').textContent=`خطوة ${step} من 3`;$('onext').textContent=step===3?'وريني الباركود':'التالي';if(screen==='link')poster();
   $('pgal').innerHTML=conf.pg.gallery.map((p,i)=>`<div class="pic" style='background-image:${pic(p)}'><button data-g="${i}" aria-label="احذف الصورة ${i+1}">حذف</button></div>`).join('');$('gup').hidden=conf.pg.gallery.length>=8;
   $('acc').innerHTML=ACC.map(([c,n])=>`<button data-c="${c}" style="background:${c}" aria-label="${n}" aria-pressed="${c===conf.pg.accent}"></button>`).join('')+`<input type="color" id="cc" value="${conf.pg.accent}" aria-label="لون ثاني من اختيارك">`;
   $('thm').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===conf.pg.theme));
@@ -309,7 +305,7 @@ function draw(){
   const inView=k=>view==='all'||k===day(view==='tom'?1:0);
   const locks=shut.filter(b=>inView(b.day)).map(b=>`<li class="shut"><span>${view==='all'?esc(when(b.day))+'، ':''}${b.from_min===0&&b.to_min===1440?'اليوم كامل مقفل':`مقفل من ${at(b.from_min)} إلى ${at(b.to_min)}`}</span><button data-open="${esc(b.id)}">افتحه</button></li>`).join('');
   $('list').innerHTML=locks+(live.filter(x=>view==='all'||x.date===day(view==='tom'?1:0)).map(x=>`<li><time>${esc(clock(x.time))}<small>${half(x.time)}<br>${DUR[x.mins]||''}${view==='all'?'<br>'+esc(when(x.date)):''}</small></time>
-<div><b>${esc(x.name)}</b><br><span class="tel">${esc(x.phone)}</span><br><span class="st ${x.st==='new'?'new':''}">${names[x.st]||''}${x.web?'، حجز من الرابط':''}</span></div>
+<div><b>${esc(x.name)}</b><br><span class="tel">${esc(x.phone)}</span><br><span class="st ${x.st==='new'?'new':''}">${names[x.st]||''}${x.web?'، حجز بنفسه':''}</span></div>
 <div class="acts" data-id="${esc(x.id)}">${x.st==='new'?'<button class="main" data-a="remind">تذكير</button>':x.st==='sent'?'<button class="main" data-a="ok">أكد</button>':''}<button data-a="more" aria-expanded="${more===x.id}">${more===x.id?'أقل':'المزيد'}</button>${more!==x.id?'':`${x.st==='new'?'':'<button data-a="remind">أعد التذكير</button>'}<button data-a="edit">تعديل</button><button data-a="no">الزبون اعتذر</button><button data-a="off" class="danger">ما أقدر</button>`}</div></li>`).join('')||(locks?'':'<li class="empty">ما فيه مواعيد هنا. اضغط "موعد جديد" وأضف أول واحد.</li>'));
   const n=s=>items.filter(x=>x.st===s).length;
   $('nums').innerHTML=[['كل الحجوزات',items.length],['أكدوا الحضور',n('ok')],['زبائن اعتذروا',items.filter(x=>x.st==='no'&&!x.mine).length],['بدون تذكير',n('new')]].map(([a,b])=>`<div><b>${b}</b><span>${a}</span></div>`).join('');
@@ -353,34 +349,25 @@ $('from').innerHTML=[...Array(24).keys()].map(h=>`<option value="${h}">${hour(h)
 $('to').innerHTML=[...Array(24).keys()].map(h=>`<option value="${h+1}">${hour(h+1)}</option>`).join('');
 const saveShop=b=>write(()=>api('shops?id=eq.'+conf.id,'PATCH',b));
 $('from').onchange=$('to').onchange=()=>{const f=+$('from').value,t=+$('to').value,m=t<=f;$('lerr').textContent='وقت الإقفال لازم يكون بعد وقت الفتح، فما انحفظ التغيير.';$('lerr').hidden=!m;if(!m){conf={...conf,from:f,to:t};saveShop({open_h:f,close_h:t})}};
-$('sf').onsubmit=async e=>{e.preventDefault();const v=$('slug').value.trim().toLowerCase().replace(/[\s_]+/g,'-'),say=m=>{$('serr').textContent=m;$('serr').hidden=!m};
-  if(!/^[a-z0-9][a-z0-9-]{1,28}[a-z0-9]$/.test(v))return say('اكتب من 3 إلى 30 حرف إنجليزي أو رقم، وتقدر تستخدم الشرطة -');say('');if(v===conf.slug)return showUrl();
-  const b=$('sf').querySelector('button');b.disabled=true;
-  try{const q=await api('shops?id=eq.'+conf.id,'PATCH',{slug:v});conf={...conf,slug:q[0].slug};showUrl();toast('تغير رابط محلك')}
-  catch(x){say(x.message==='409'?'هذا الاسم محجوز لمحل ثاني. جرب اسم غيره.':x.message==='400'?'هذا الاسم ما ينفع. جرب اسم غيره.':'ما انحفظ. شيك على النت وجرب مرة ثانية.')}finally{b.disabled=false}};
-const savePg=b=>{conf={...conf,pg:{...conf.pg,...b}};draw();return saveShop(b)};
-const perr=m=>{$('pgerr').textContent=m;$('pgerr').hidden=!m};
-const shrink=async(file,max,square)=>{const u=URL.createObjectURL(file);try{const im=new Image();im.src=u;await im.decode();let w=im.naturalWidth,h=im.naturalHeight,sx=0,sy=0;if(square){const m=Math.min(w,h);sx=(w-m)/2;sy=(h-m)/2;w=h=m}
-  for(const q of[.84,.7,.5]){const k=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,sx,sy,w,h,0,0,c.width,c.height);
-    const b=await new Promise(r=>c.toBlob(r,'image/jpeg',q));if(b&&b.size<1500000)return b}throw Error('big')}finally{URL.revokeObjectURL(u)}};
-async function store(method,path,body){await fresh();const q=await fetch(URL_+'/storage/v1/object/shop/'+path,{method,headers:{apikey:KEY,Authorization:'Bearer '+ses.a,...(body?{'Content-Type':'image/jpeg','cache-control':'max-age=31536000'}:{})},body});if(!q.ok)throw Error(q.status)}
-const drop=p=>p&&store('DELETE',p).catch(()=>{});
-async function upload(file,max,square){toast('نرفع الصورة...');let b;try{b=await shrink(file,max,square)}catch{toast('ما قدرنا نفتح هذي الصورة. جرب صورة ثانية.');return ''}
-  const p=conf.id+'/'+[...crypto.getRandomValues(new Uint8Array(10))].map(x=>x.toString(16).padStart(2,'0')).join('')+'.jpg';
-  try{await store('POST',p,b);return p}catch{toast('ما انرفعت الصورة. شيك على النت وجرب مرة ثانية.');return ''}}
-for(const[k,m,s]of[['cover',1600,false],['logo',500,true]]){
-  $('f'+k).onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const p=await upload(f,m,s);if(!p)return;const old=conf.pg[k];if(await savePg({[k]:p})){drop(old);toast('انحفظت الصورة')}else{conf.pg[k]=old;drop(p);draw()}};
-  $('x'+k).onclick=async()=>{const old=conf.pg[k];if(await savePg({[k]:''}))drop(old);else{conf.pg[k]=old;draw()}}}
-$('fgal').onchange=async e=>{const fs=[...e.target.files].slice(0,8-conf.pg.gallery.length);e.target.value='';for(const f of fs){const p=await upload(f,1200,false);if(!p)return;const old=conf.pg.gallery;if(!await savePg({gallery:old.concat(p)})){conf.pg.gallery=old;drop(p);draw();return}}if(fs.length)toast('انحفظت الصور')};
-$('pgal').onclick=async e=>{const b=e.target.closest('[data-g]');if(!b)return;const old=conf.pg.gallery,p=old[+b.dataset.g];if(await savePg({gallery:old.filter(x=>x!==p)}))drop(p);else{conf.pg.gallery=old;draw()}};
-$('acc').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)savePg({accent:b.dataset.c})});
-$('acc').addEventListener('change',e=>{if(e.target.id==='cc')savePg({accent:e.target.value.toLowerCase()})});
-$('thm').onclick=e=>{const b=e.target.closest('button');if(b)savePg({theme:b.dataset.k})};
-let bt;$('bio').oninput=()=>{conf.pg.bio=$('bio').value;clearTimeout(bt);bt=setTimeout(()=>saveShop({bio:conf.pg.bio.trim()}),700)};
-$('insta').onchange=()=>{const v=$('insta').value.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/^@/,'').replace(/[/?].*$/,'');if(!/^[A-Za-z0-9._]{0,30}$/.test(v))return perr('حساب الانستقرام مو صحيح. اكتب الاسم بس، مثل salon.ali');perr('');$('insta').value=v;savePg({insta:v})};
-$('map').onchange=()=>{const v=($('map').value.match(/https:\/\/\S+/)||[''])[0]||$('map').value.trim();if(v&&!/^https:\/\/(maps\.app\.goo\.gl|goo\.gl|maps\.google\.com|(www\.)?google\.com(\.sa)?|maps\.apple\.com|maps\.apple)\//.test(v)||v.length>600)return perr('انسخ رابط الموقع من قوقل ماب أو خرائط أبل: مشاركة، ثم نسخ الرابط');perr('');$('map').value=v;savePg({map_url:v})};
-$('design').onclick=()=>go('page');$('pback').onclick=()=>go('link');
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('url').value);toast('انتسخ الرابط')}catch{$('url').focus();$('url').select();toast('حدد الرابط وانسخه بيدك')}};
+const CODE=()=>'https://ustavu.netlify.app/q/'+conf.code;
+let posterKey='',posterBlob=null;
+async function poster(){const key=[conf.code,conf.shop,conf.pg.logo].join('|');if(!conf.code||key===posterKey)return;posterKey=key;posterBlob=null;$('print').disabled=true;
+  const W=1240,H=1748,c=document.createElement('canvas'),x=c.getContext('2d');c.width=W;c.height=H;const F='"IBM Plex Sans Arabic",Tahoma,sans-serif';
+  await Promise.all([700,500].map(w=>document.fonts.load(w+' 60px "IBM Plex Sans Arabic"','احجز').catch(()=>{})));
+  let logo=null;if(conf.pg.logo)try{logo=new Image();logo.crossOrigin='anonymous';logo.src=URL_+'/storage/v1/object/public/shop/'+encodeURI(conf.pg.logo);await logo.decode()}catch{logo=null}
+  if(key!==posterKey)return;
+  x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#000';x.textAlign='center';x.direction='rtl';
+  const line=(t,y,size,w)=>{let s=size;do{x.font=w+' '+s+'px '+F;s-=4}while(x.measureText(t).width>W-160&&s>28);x.fillText(t,W/2,y)};
+  let y=120;if(logo){const r=105;x.save();x.beginPath();x.arc(W/2,y+r,r,0,7);x.clip();x.drawImage(logo,W/2-r,y,r*2,r*2);x.restore();y+=r*2+30}else y+=90;
+  line(conf.shop.trim()||'محل الحلاقة',y+90,96,700);line('صور واحجز موعدك الجاي',y+190,64,500);
+  const q=makeQR(CODE()),n=q.getModuleCount(),cell=Math.floor(860/(n+8)),size=cell*(n+8),qx=(W-size)/2,qy=y+240;
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(q.isDark(i,j))x.fillRect(qx+(j+4)*cell,qy+(i+4)*cell,cell,cell);
+  line('افتح الكاميرا ووجهها على الباركود',Math.min(qy+size+60,H-130),46,500);
+  x.fillStyle='#777';x.direction='ltr';line('Ustavu',H-50,36,500);
+  const b=await new Promise(r=>c.toBlob(r,'image/png'));if(key!==posterKey)return;posterBlob=b;URL.revokeObjectURL($('poster').src);$('poster').src=URL.createObjectURL(b);$('print').disabled=false}
+$('print').onclick=async()=>{if(!posterBlob)return;const f=new File([posterBlob],'ustavu-barcode.png',{type:'image/png'});
+  if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
+  const a=document.createElement('a');a.href=$('poster').src;a.download=f.name;a.click()};
 $('af').onsubmit=async e=>{e.preventDefault();const up=e.submitter?.value==='up',c={email:$('email').value.trim(),password:$('pass').value},say=m=>{$('aerr').textContent=m;$('aerr').hidden=!m};say('');all('#af button').forEach(b=>b.disabled=true);
   try{const j=await post(up?'signup?redirect_to='+encodeURIComponent(location.origin+'/'):'token?grant_type=password',c);if(!j.access_token)return say('أرسلنا لك إيميل تأكيد. افتح الرابط اللي فيه، وبعدها ارجع واضغط دخول.');take(j);$('pass').value='';await enter()}
   catch(x){say({invalid_credentials:'الإيميل أو كلمة السر غلط.',email_not_confirmed:'أكد إيميلك أول من الرسالة اللي وصلتك.',user_already_exists:'عندك حساب بهذا الإيميل. اضغط دخول.',weak_password:'كلمة السر ضعيفة. خلها أطول.',over_email_send_rate_limit:'أرسلنا إيميلات كثيرة. جرب بعد ساعة.',email_address_not_authorized:'التسجيل مو مفتوح للكل للحين. تواصل مع Ustavu.'}[x.message]||'ما ضبط. شيك على النت وجرب مرة ثانية.')}
@@ -390,21 +377,15 @@ $('forgot').onclick=async()=>{const m=$('email').value.trim(),say=t=>{$('aerr').
 $('nf').onsubmit=async e=>{e.preventDefault();const b=$('nf').querySelector('button'),say=t=>{$('nerr').textContent=t;$('nerr').hidden=!t};say('');b.disabled=true;
   try{await fresh();const q=await fetch(URL_+'/auth/v1/user',{method:'PUT',headers:{apikey:KEY,Authorization:'Bearer '+ses.a,'Content-Type':'application/json'},body:JSON.stringify({password:$('pass2').value})}),j=await q.json().catch(()=>({}));if(!q.ok)throw Error(j.error_code||q.status);$('pass2').value='';await enter();toast('تغيرت كلمة السر')}
   catch(x){say({same_password:'هذي نفس كلمة السر القديمة. اختر وحدة ثانية.',weak_password:'كلمة السر ضعيفة. خلها أطول.'}[x.message]||'ما ضبط. ممكن الرابط قديم، اطلب رابط جديد من صفحة الدخول.')}finally{b.disabled=false}};
-const auto=()=>/^[0-9a-f]{10}$/.test(conf.slug);
-function fillStart(){$('ofrom').innerHTML=$('from').innerHTML;$('oto').innerHTML=$('to').innerHTML;$('omins').innerHTML=$('mins').innerHTML;$('oname').value=conf.shop;$('ofrom').value=conf.from;$('oto').value=conf.to;$('omins').value=conf.durs[0];$('oslug').value=auto()?'':conf.slug;ourl()}
-const cleanSlug=v=>v.trim().toLowerCase().replace(/[\s_]+/g,'-');
-const ourl=()=>$('ourl').textContent=location.host+'/'+(cleanSlug($('oslug').value)||'salon-ali');
-$('oslug').oninput=ourl;
+function fillStart(){$('ofrom').innerHTML=$('from').innerHTML;$('oto').innerHTML=$('to').innerHTML;$('omins').innerHTML=$('mins').innerHTML;$('oname').value=conf.shop;$('ofrom').value=conf.from;$('oto').value=conf.to;$('omins').value=conf.durs[0]}
 $('oskip').onclick=()=>{try{localStorage.setItem('ustavu-later',conf.id)}catch{}go('home')};
 $('onext').onclick=async()=>{const say=t=>{$('oerr').textContent=t;$('oerr').hidden=!t},no='ما انحفظ. شيك على النت وجرب مرة ثانية.';say('');$('onext').disabled=true;
   try{if(step===1){const v=$('oname').value.trim();if(!v)return say('اكتب اسم المحل');await api('shops?id=eq.'+conf.id,'PATCH',{name:v});conf={...conf,shop:v};$('sname').value=v;step=2}
     else if(step===2){const f=+$('ofrom').value,t=+$('oto').value,m=+$('omins').value;if(t<=f)return say('وقت الإقفال لازم يكون بعد وقت الفتح');if(m>(t-f)*60)return say('مدة الموعد أطول من الدوام');
       const d=conf.durs.includes(m)?conf.durs:[m];await api('shops?id=eq.'+conf.id,'PATCH',{open_h:f,close_h:t,durations:d});conf={...conf,from:f,to:t,durs:d};$('from').value=f;$('to').value=t;step=3}
-    else{const v=cleanSlug($('oslug').value);if(!/^[a-z0-9][a-z0-9-]{1,28}[a-z0-9]$/.test(v))return say('اكتب من 3 إلى 30 حرف إنجليزي أو رقم، وتقدر تستخدم الشرطة -');
-      if(v!==conf.slug){await api('shops?id=eq.'+conf.id,'PATCH',{slug:v});conf={...conf,slug:v};showUrl()}
-      let ok=true;try{await navigator.clipboard.writeText($('url').value)}catch{ok=false}go('home');toast(ok?'انتسخ رابطك. أرسله لزبائنك':'محلك جاهز. رابطك في "رابط الحجز"');return}
+    else{go('link');return}
     draw()}
-  catch(x){say(step===3&&x.message==='409'?'هذا الاسم محجوز لمحل ثاني. جرب اسم غيره.':step===3&&x.message==='400'?'هذا الاسم ما ينفع. جرب اسم غيره.':no)}finally{$('onext').disabled=false}};
+  catch(x){say(no)}finally{$('onext').disabled=false}};
 $('out').onclick=()=>{fetch(URL_+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+ses.a}}).catch(()=>{});leave()};
 $('cancel').onclick=()=>$('dlg').close();
 $('close').onclick=()=>$('msg').close();

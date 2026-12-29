@@ -66,7 +66,8 @@ label{display:block;font-weight:500;margin-bottom:14px}
 <script>
 {
 const URL_='https://vobppjsfwcrtxrqjiqir.supabase.co',KEY='sb_publishable_mtZmhQ2n1NIz2NdVMZh_QA_SHsmJ15I';
-const $=i=>document.getElementById(i),slug=(new URLSearchParams(location.search).get('s')||location.pathname.replace(/^\/|\/$/g,'')).toLowerCase();
+const $=i=>document.getElementById(i);
+let slug=(new URLSearchParams(location.search).get('s')||location.pathname.replace(/^\/|\/$/g,'')).toLowerCase();
 const rpc=async(f,b)=>{const r=await fetch(`${URL_}/rest/v1/rpc/${f}`,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(b)});if(!r.ok)throw Error(r.status);return r.json()};
 const pad=n=>String(n).padStart(2,'0');
 const add=(s,n)=>{const[y,m,d]=s.split('-');return new Date(Date.UTC(y,m-1,+d+n)).toISOString().slice(0,10)};
@@ -100,7 +101,7 @@ function look(){const k=JSON.stringify([S.name,S.bio,S.logo,S.cover,S.gallery,S.
   $('shop').textContent=S.name?'احجز عند '+S.name:'احجز موعدك';$('bio').textContent=S.bio;$('bio').hidden=!S.bio;
   $('links').replaceChildren(...[[S.map,'موقعنا'],[S.insta&&'https://instagram.com/'+S.insta,'انستقرام']].filter(x=>x[0]).map(([h,t])=>{const a=document.createElement('a');a.href=h;a.target='_blank';a.rel='noopener';a.textContent=t;return a}));$('links').hidden=!S.map&&!S.insta;
   $('gal').replaceChildren(...S.gallery.map(p=>{const i=new Image();i.src=img(p);i.alt='';i.loading='lazy';return i}));$('gal').hidden=!S.gallery.length;$('head').hidden=false}
-async function load(){S=await rpc('shop_info',{p_slug:slug});if(!S)throw Error('none');look();draw();$('wait').hidden=true;$('f').hidden=false}
+async function load(){const q=/^q\/([a-z0-9]{8})$/.exec(slug);if(q){const s=await rpc('shop_by_code',{p_code:q[1]});if(!s)throw Error('none');slug=s}S=await rpc('shop_info',{p_slug:slug});if(!S)throw Error('none');look();draw();$('wait').hidden=true;$('f').hidden=false}
 $('f').addEventListener('click',e=>{const b=e.target.closest('[data-d],[data-t],[data-m]');if(!b)return;if(b.dataset.m){M=+b.dataset.m;err('');return draw()}if(b.dataset.d){D=b.dataset.d;T=''}else T=b.dataset.t;err('');draw()});
 $('f').onsubmit=async e=>{e.preventDefault();
   let p=$('phone').value.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/\D/g,'').replace(/^00/,'').replace(/^0?5/,'9665');const n=$('name').value.trim();
@@ -111,7 +112,7 @@ $('f').onsubmit=async e=>{e.preventDefault();
     if(r==='taken'||r==='bad_time'){await load();err('هذا الوقت راح قبل شوي. اختر وقت ثاني.')}
     else err({too_many:'عندك حجزين بهذا الرقم. كلم المحل إذا تبغى زيادة.',busy:'فيه ضغط على الحجوزات الآن. جرب بعد شوي.'}[r]||'ما انحجز الموعد. تأكد من بياناتك وجرب مرة ثانية.');
   }catch{err('ما قدرنا نتأكد من الحجز. شيك على النت وجرب مرة ثانية.')}finally{$('go').disabled=false}};
-load().catch(e=>{$('wait').textContent=e.message==='none'?'الرابط مو صحيح. اطلب الرابط من المحل.':'ما قدرنا نفتح المواعيد. شيك على النت وحدّث الصفحة.'});
+load().catch(e=>{$('wait').textContent=e.message==='none'?'هذا الباركود أو الرابط مو صحيح. اسأل المحل.':'ما قدرنا نفتح المواعيد. شيك على النت وحدّث الصفحة.'});
 setInterval(()=>{if(!document.hidden&&!$('f').hidden)load().catch(()=>{})},30000);
 }
 </script>
