@@ -107,12 +107,43 @@ textarea{min-height:130px;resize:vertical}
 <p class="note" style="margin-bottom:20px">الزبون يفتح الرابط ويحجز، والموعد يطلع عندك هنا لحاله.</p>
 <div class="two"><label>يفتح<select id="from"></select></label><label>يقفل<select id="to"></select></label></div>
 <p class="err" id="lerr" role="alert" hidden></p>
+<button id="design" class="main" style="width:100%;margin-bottom:20px">صمم صفحة محلك</button>
 <form id="sf"><label>اسم محلك في الرابط، بالإنجليزي<input id="slug" dir="ltr" maxlength="30" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="salon-ali"></label>
 <p class="err" id="serr" role="alert" hidden></p>
 <button style="width:100%;margin-bottom:18px">احفظ اسم الرابط</button></form>
 <label>رابط محلك<input id="url" dir="ltr" readonly></label>
 <div class="row"><button class="main" id="copy">انسخ الرابط</button><a class="go" id="prev">شوف صفحة الزبون</a></div>
 <p class="note">اختر الاسم قبل ما تنشر الرابط، لأن الرابط القديم يوقف إذا غيرته.</p>
+</section>
+<style>
+#page h2{font-size:18px;margin:26px 0 8px}
+.pic{position:relative;overflow:hidden;background:var(--card) center/cover;border:1px dashed var(--line);border-radius:16px}
+#pcover{aspect-ratio:2;}#plogo{width:112px;height:112px;border-radius:50%}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gal .pic{aspect-ratio:1}
+.gal button{position:absolute;inset-inline-end:6px;top:6px;min-height:36px;padding:0 10px;background:#000c;border:0;font-size:14px}
+.up{position:relative;margin-top:8px}.up input{position:absolute;inset:0;opacity:0;min-height:0;height:100%;margin:0;cursor:pointer}.up:focus-within{outline:3px solid var(--red);outline-offset:2px}
+.sw{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sw button{width:46px;height:46px;border-radius:50%;padding:0;border:2px solid var(--line)}.sw button[aria-pressed=true]{outline:3px solid #fff;outline-offset:3px}
+.sw input{width:56px;height:46px;padding:4px;margin:0;cursor:pointer}
+</style>
+<section id="page" hidden>
+<button id="pback">رجوع</button>
+<h1 style="margin-top:16px">صفحة محلك</h1>
+<p class="note">كل شيء هنا يشوفه زبائنك، وينحفظ على طول. ارفع صور لك حق استخدامها.</p>
+<h2>صورة الغلاف</h2><div class="pic" id="pcover"></div>
+<div class="row"><span class="go up">اختر صورة<input type="file" accept="image/*" id="fcover" aria-label="اختر صورة الغلاف"></span><button id="xcover" style="margin-top:8px">شيلها</button></div>
+<h2>صورتك أو شعار المحل</h2><div class="pic" id="plogo"></div>
+<div class="row"><span class="go up">اختر صورة<input type="file" accept="image/*" id="flogo" aria-label="اختر صورتك أو شعار المحل"></span><button id="xlogo" style="margin-top:8px">شيلها</button></div>
+<h2>معرض الصور</h2><p class="note" style="margin-top:0">لين 8 صور: المحل، قصاتك، أي شيء تبغاه.</p>
+<div class="gal" id="pgal"></div>
+<span class="go up" id="gup" style="width:100%">أضف صور<input type="file" accept="image/*" multiple id="fgal" aria-label="أضف صور للمعرض"></span>
+<h2>كلمة ترحيب</h2><textarea id="bio" maxlength="300" aria-label="كلمة ترحيب" placeholder="مثال: حياك الله، نستقبلك كل يوم من 4 العصر"></textarea>
+<h2>لون الأزرار</h2><div class="sw" id="acc"></div>
+<h2>خلفية الصفحة</h2><div class="chips" id="thm"><button data-k="dark">سوداء</button><button data-k="light">بيضاء</button></div>
+<label>حساب الانستقرام<input id="insta" dir="ltr" maxlength="60" autocapitalize="none" autocomplete="off" placeholder="salon.ali"></label>
+<label>رابط الموقع في قوقل ماب<input id="map" type="url" dir="ltr" autocomplete="off" placeholder="https://maps.app.goo.gl/..."></label>
+<p class="err" id="pgerr" role="alert" hidden></p>
+<a class="go main" id="prev2" style="width:100%">شوف صفحة الزبون</a>
 </section>
 <section id="set" hidden>
 <h1>الإعدادات</h1>
@@ -199,9 +230,10 @@ const digits=s=>s.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[^\d+]/g,
 const intl=s=>{let p=digits(s).replace(/^\+|^00/,'');if(/^05\d{8}$/.test(p))p='966'+p.slice(1);else if(/^5\d{8}$/.test(p))p='966'+p;return /^[1-9]\d{9,14}$/.test(p)&&(!p.startsWith('966')||/^9665\d{8}$/.test(p))?p:''};
 const TPL='السلام عليكم [الاسم]، نذكرك بموعد الحلاقة [اليوم] الساعة [الوقت]. بتقدر تجي؟ رد علينا بنعم أو لا.';
 let items=[],shut=[];
+const ACC=[['#ffffff','أبيض'],['#d4a64a','ذهبي'],['#e23b48','أحمر'],['#2f6df6','أزرق'],['#1f9d63','أخضر'],['#8a5a3c','بني']];
 const DUR={30:'نص ساعة',60:'ساعة',120:'ساعتين',180:'3 ساعات'},toMin=t=>t.slice(0,2)*60+ +t.slice(3),toTime=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 const at=m=>m===1440?'12:00 بالليل':clock(toTime(m))+' '+half(toTime(m));
-let conf={shop:'',tpl:TPL,from:10,to:23,durs:[30],id:'',slug:''},screen='auth',view='today',edit=null,cur=null,warned='',undo=null,timer;
+let conf={shop:'',tpl:TPL,from:10,to:23,durs:[30],pg:{bio:'',logo:'',cover:'',gallery:[],accent:'#ffffff',theme:'dark',insta:'',map_url:''},id:'',slug:''},screen='auth',view='today',edit=null,cur=null,warned='',undo=null,timer;
 const URL_='https://vobppjsfwcrtxrqjiqir.supabase.co',KEY='sb_publishable_mtZmhQ2n1NIz2NdVMZh_QA_SHsmJ15I';
 let ses=null,known=null,busy=0,refreshing=null;
 try{ses=JSON.parse(localStorage.getItem('barber-ses'))}catch{}
@@ -217,20 +249,20 @@ async function sync(){if(!ses||busy)return;
   const [la,sh]=await Promise.all([api(`appointments?select=*&shop_id=eq.${conf.id}&order=day.desc,start.desc&limit=1000`),api(`blocks?select=*&shop_id=eq.${conf.id}&day=gte.${day(0)}&order=day,from_min&limit=500`)]),l=la.map(row);if(busy||!ses)return;shut=sh;
   const nw=known?l.filter(x=>x.web&&!known.has(x.id)):[];items=l;known=new Set(l.map(x=>x.id));draw();
   if(nw.length)toast(nw.length===1?`حجز جديد: ${nw[0].name}، ${when(nw[0].date)} ${clock(nw[0].time)}`:`وصلك ${nw.length} حجوزات جديدة`)}
-function showUrl(){$('slug').value=conf.slug;$('url').value=location.origin+'/'+conf.slug;$('prev').href='/'+conf.slug+'?app'}
+function showUrl(){$('slug').value=conf.slug;$('url').value=location.origin+'/'+conf.slug;$('prev').href=$('prev2').href='/'+conf.slug+'?app'}
 async function enter(){let s=(await api('shops?select=*'))[0];if(!s)s=(await api('shops','POST',{name:'',tpl:TPL}))[0];
-  conf={shop:s.name,tpl:s.tpl||TPL,from:s.open_h,to:s.close_h,durs:s.durations,id:s.id,slug:s.slug};
+  conf={shop:s.name,tpl:s.tpl||TPL,from:s.open_h,to:s.close_h,durs:s.durations,pg:Object.fromEntries(['bio','logo','cover','gallery','accent','theme','insta','map_url'].map(k=>[k,s[k]])),id:s.id,slug:s.slug};
   $('sname').value=conf.shop;$('tpl').value=conf.tpl;$('from').value=conf.from;$('to').value=conf.to;
-  showUrl();
+  $('bio').value=conf.pg.bio;$('insta').value=conf.pg.insta;$('map').value=conf.pg.map_url;showUrl();
   if(screen==='auth')screen=location.hash==='#link'?'link':'home';if(location.hash)history.replaceState(null,'',location.pathname);draw();await sync()}
 const bad=()=>toast('ما انحفظ. شيك على النت وجرب مرة ثانية.');
 async function write(f){busy++;try{return await f()}catch{bad();return null}finally{busy--;sync().catch(()=>{})}}
 const names={new:'ما انرسل تذكير',sent:'انرسل، ننتظر رده',ok:'أكد الحضور'};
 const by=(a,b)=>(a.date+a.time).localeCompare(b.date+b.time);
 function draw(){
-  for(const s of['auth','home','book','stats','link','set'])$(s).hidden=s!==screen;
+  for(const s of['auth','home','book','stats','link','page','set'])$(s).hidden=s!==screen;
   document.querySelector('nav').hidden=screen==='auth';
-  all('nav button').forEach(b=>b.dataset.s===screen?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  all('nav button').forEach(b=>b.dataset.s===(screen==='page'?'link':screen)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   all('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
   const live=items.filter(x=>x.st!=='no').sort(by),td=live.filter(x=>x.date===day(0));
   const d=new Date(),now=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),nx=td.find(x=>x.time>=now);
@@ -238,6 +270,11 @@ function draw(){
   $('next').innerHTML=nx?`<span>الموعد الجاي</span><b>${clock(nx.time)} ${half(nx.time)}</b><strong>${esc(nx.name)}</strong>`:`<strong>${td.length?'خلصت مواعيد اليوم':'ما فيه حجوزات اليوم'}</strong><br><span>اضغط المقص عشان تفتح الحجوزات أو تضيف موعد.</span>`;
   $('cnt').textContent=td.length?`حجوزات اليوم: ${td.length}`:'';
   $('dayl').innerHTML=td.map(x=>`<div class="day"><b>${clock(x.time)} ${half(x.time)}</b><span>${esc(x.name)}</span><i class="st ${x.st==='new'?'new':''}">${names[x.st]||''}</i></div>`).join('');
+  const pic=p=>p?`url("${URL_}/storage/v1/object/public/shop/${encodeURI(p)}")`:'';
+  for(const k of['cover','logo']){$('p'+k).style.backgroundImage=pic(conf.pg[k]);$('x'+k).hidden=!conf.pg[k]}
+  $('pgal').innerHTML=conf.pg.gallery.map((p,i)=>`<div class="pic" style='background-image:${pic(p)}'><button data-g="${i}" aria-label="احذف الصورة ${i+1}">حذف</button></div>`).join('');$('gup').hidden=conf.pg.gallery.length>=8;
+  $('acc').innerHTML=ACC.map(([c,n])=>`<button data-c="${c}" style="background:${c}" aria-label="${n}" aria-pressed="${c===conf.pg.accent}"></button>`).join('')+`<input type="color" id="cc" value="${conf.pg.accent}" aria-label="لون ثاني من اختيارك">`;
+  $('thm').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===conf.pg.theme));
   $('durs').innerHTML=Object.keys(DUR).map(k=>`<button data-m="${k}" aria-pressed="${conf.durs.includes(+k)}">${DUR[k]}</button>`).join('');
   const inView=k=>view==='all'||k===day(view==='tom'?1:0);
   const locks=shut.filter(b=>inView(b.day)).map(b=>`<li class="shut"><span>${view==='all'?esc(when(b.day))+'، ':''}${b.from_min===0&&b.to_min===1440?'اليوم كامل مقفل':`مقفل من ${at(b.from_min)} إلى ${at(b.to_min)}`}</span><button data-open="${esc(b.id)}">افتحه</button></li>`).join('');
@@ -291,6 +328,28 @@ $('sf').onsubmit=async e=>{e.preventDefault();const v=$('slug').value.trim().toL
   const b=$('sf').querySelector('button');b.disabled=true;
   try{const q=await api('shops?id=eq.'+conf.id,'PATCH',{slug:v});conf={...conf,slug:q[0].slug};showUrl();toast('تغير رابط محلك')}
   catch(x){say(x.message==='409'?'هذا الاسم محجوز لمحل ثاني. جرب اسم غيره.':x.message==='400'?'هذا الاسم ما ينفع. جرب اسم غيره.':'ما انحفظ. شيك على النت وجرب مرة ثانية.')}finally{b.disabled=false}};
+const savePg=b=>{conf={...conf,pg:{...conf.pg,...b}};draw();return saveShop(b)};
+const perr=m=>{$('pgerr').textContent=m;$('pgerr').hidden=!m};
+const shrink=async(file,max,square)=>{const u=URL.createObjectURL(file);try{const im=new Image();im.src=u;await im.decode();let w=im.naturalWidth,h=im.naturalHeight,sx=0,sy=0;if(square){const m=Math.min(w,h);sx=(w-m)/2;sy=(h-m)/2;w=h=m}
+  for(const q of[.84,.7,.5]){const k=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,sx,sy,w,h,0,0,c.width,c.height);
+    const b=await new Promise(r=>c.toBlob(r,'image/jpeg',q));if(b&&b.size<1500000)return b}throw Error('big')}finally{URL.revokeObjectURL(u)}};
+async function store(method,path,body){await fresh();const q=await fetch(URL_+'/storage/v1/object/shop/'+path,{method,headers:{apikey:KEY,Authorization:'Bearer '+ses.a,...(body?{'Content-Type':'image/jpeg','cache-control':'max-age=31536000'}:{})},body});if(!q.ok)throw Error(q.status)}
+const drop=p=>p&&store('DELETE',p).catch(()=>{});
+async function upload(file,max,square){toast('نرفع الصورة...');let b;try{b=await shrink(file,max,square)}catch{toast('ما قدرنا نفتح هذي الصورة. جرب صورة ثانية.');return ''}
+  const p=conf.id+'/'+[...crypto.getRandomValues(new Uint8Array(10))].map(x=>x.toString(16).padStart(2,'0')).join('')+'.jpg';
+  try{await store('POST',p,b);return p}catch{toast('ما انرفعت الصورة. شيك على النت وجرب مرة ثانية.');return ''}}
+for(const[k,m,s]of[['cover',1600,false],['logo',500,true]]){
+  $('f'+k).onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const p=await upload(f,m,s);if(!p)return;const old=conf.pg[k];if(await savePg({[k]:p})){drop(old);toast('انحفظت الصورة')}else{conf.pg[k]=old;drop(p);draw()}};
+  $('x'+k).onclick=async()=>{const old=conf.pg[k];if(await savePg({[k]:''}))drop(old);else{conf.pg[k]=old;draw()}}}
+$('fgal').onchange=async e=>{const fs=[...e.target.files].slice(0,8-conf.pg.gallery.length);e.target.value='';for(const f of fs){const p=await upload(f,1200,false);if(!p)return;const old=conf.pg.gallery;if(!await savePg({gallery:old.concat(p)})){conf.pg.gallery=old;drop(p);draw();return}}if(fs.length)toast('انحفظت الصور')};
+$('pgal').onclick=async e=>{const b=e.target.closest('[data-g]');if(!b)return;const old=conf.pg.gallery,p=old[+b.dataset.g];if(await savePg({gallery:old.filter(x=>x!==p)}))drop(p);else{conf.pg.gallery=old;draw()}};
+$('acc').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)savePg({accent:b.dataset.c})});
+$('acc').addEventListener('change',e=>{if(e.target.id==='cc')savePg({accent:e.target.value.toLowerCase()})});
+$('thm').onclick=e=>{const b=e.target.closest('button');if(b)savePg({theme:b.dataset.k})};
+let bt;$('bio').oninput=()=>{conf.pg.bio=$('bio').value;clearTimeout(bt);bt=setTimeout(()=>saveShop({bio:conf.pg.bio.trim()}),700)};
+$('insta').onchange=()=>{const v=$('insta').value.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/^@/,'').replace(/[/?].*$/,'');if(!/^[A-Za-z0-9._]{0,30}$/.test(v))return perr('حساب الانستقرام مو صحيح. اكتب الاسم بس، مثل salon.ali');perr('');$('insta').value=v;savePg({insta:v})};
+$('map').onchange=()=>{const v=($('map').value.match(/https:\/\/\S+/)||[''])[0]||$('map').value.trim();if(v&&!/^https:\/\/(maps\.app\.goo\.gl|goo\.gl|maps\.google\.com|(www\.)?google\.com(\.sa)?|maps\.apple\.com|maps\.apple)\//.test(v)||v.length>600)return perr('انسخ رابط الموقع من قوقل ماب أو خرائط أبل: مشاركة، ثم نسخ الرابط');perr('');$('map').value=v;savePg({map_url:v})};
+$('design').onclick=()=>go('page');$('pback').onclick=()=>go('link');
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('url').value);toast('انتسخ الرابط')}catch{$('url').focus();$('url').select();toast('حدد الرابط وانسخه بيدك')}};
 $('af').onsubmit=async e=>{e.preventDefault();const up=e.submitter?.value==='up',c={email:$('email').value.trim(),password:$('pass').value},say=m=>{$('aerr').textContent=m;$('aerr').hidden=!m};say('');all('#af button').forEach(b=>b.disabled=true);
   try{const j=await post(up?'signup':'token?grant_type=password',c);if(!j.access_token)return say('أرسلنا لك إيميل تأكيد. افتح الرابط اللي فيه، وبعدها ارجع واضغط دخول.');take(j);$('pass').value='';await enter()}
