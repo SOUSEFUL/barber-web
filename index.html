@@ -349,6 +349,28 @@ $('from').innerHTML=[...Array(24).keys()].map(h=>`<option value="${h}">${hour(h)
 $('to').innerHTML=[...Array(24).keys()].map(h=>`<option value="${h+1}">${hour(h+1)}</option>`).join('');
 const saveShop=b=>write(()=>api('shops?id=eq.'+conf.id,'PATCH',b));
 $('from').onchange=$('to').onchange=()=>{const f=+$('from').value,t=+$('to').value,m=t<=f;$('lerr').textContent='وقت الإقفال لازم يكون بعد وقت الفتح، فما انحفظ التغيير.';$('lerr').hidden=!m;if(!m){conf={...conf,from:f,to:t};saveShop({open_h:f,close_h:t})}};
+const savePg=b=>{conf={...conf,pg:{...conf.pg,...b}};draw();return saveShop(b)};
+const perr=m=>{$('pgerr').textContent=m;$('pgerr').hidden=!m};
+const shrink=async(file,max,square)=>{const u=URL.createObjectURL(file);try{const im=new Image();im.src=u;await im.decode();let w=im.naturalWidth,h=im.naturalHeight,sx=0,sy=0;if(square){const m=Math.min(w,h);sx=(w-m)/2;sy=(h-m)/2;w=h=m}
+  for(const q of[.84,.7,.5]){const k=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,sx,sy,w,h,0,0,c.width,c.height);
+    const b=await new Promise(r=>c.toBlob(r,'image/jpeg',q));if(b&&b.size<1500000)return b}throw Error('big')}finally{URL.revokeObjectURL(u)}};
+async function store(method,path,body){await fresh();const q=await fetch(URL_+'/storage/v1/object/shop/'+path,{method,headers:{apikey:KEY,Authorization:'Bearer '+ses.a,...(body?{'Content-Type':'image/jpeg','cache-control':'max-age=31536000'}:{})},body});if(!q.ok)throw Error(q.status)}
+const drop=p=>p&&store('DELETE',p).catch(()=>{});
+async function upload(file,max,square){toast('نرفع الصورة...');let b;try{b=await shrink(file,max,square)}catch{toast('ما قدرنا نفتح هذي الصورة. جرب صورة ثانية.');return ''}
+  const p=conf.id+'/'+[...crypto.getRandomValues(new Uint8Array(10))].map(x=>x.toString(16).padStart(2,'0')).join('')+'.jpg';
+  try{await store('POST',p,b);return p}catch{toast('ما انرفعت الصورة. شيك على النت وجرب مرة ثانية.');return ''}}
+for(const[k,m,s]of[['cover',1600,false],['logo',500,true]]){
+  $('f'+k).onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const p=await upload(f,m,s);if(!p)return;const old=conf.pg[k];if(await savePg({[k]:p})){drop(old);toast('انحفظت الصورة')}else{conf.pg[k]=old;drop(p);draw()}};
+  $('x'+k).onclick=async()=>{const old=conf.pg[k];if(await savePg({[k]:''}))drop(old);else{conf.pg[k]=old;draw()}}}
+$('fgal').onchange=async e=>{const fs=[...e.target.files].slice(0,8-conf.pg.gallery.length);e.target.value='';for(const f of fs){const p=await upload(f,1200,false);if(!p)return;const old=conf.pg.gallery;if(!await savePg({gallery:old.concat(p)})){conf.pg.gallery=old;drop(p);draw();return}}if(fs.length)toast('انحفظت الصور')};
+$('pgal').onclick=async e=>{const b=e.target.closest('[data-g]');if(!b)return;const old=conf.pg.gallery,p=old[+b.dataset.g];if(await savePg({gallery:old.filter(x=>x!==p)}))drop(p);else{conf.pg.gallery=old;draw()}};
+$('acc').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)savePg({accent:b.dataset.c})});
+$('acc').addEventListener('change',e=>{if(e.target.id==='cc')savePg({accent:e.target.value.toLowerCase()})});
+$('thm').onclick=e=>{const b=e.target.closest('button');if(b)savePg({theme:b.dataset.k})};
+let bt;$('bio').oninput=()=>{conf.pg.bio=$('bio').value;clearTimeout(bt);bt=setTimeout(()=>saveShop({bio:conf.pg.bio.trim()}),700)};
+$('insta').onchange=()=>{const v=$('insta').value.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/^@/,'').replace(/[/?].*$/,'');if(!/^[A-Za-z0-9._]{0,30}$/.test(v))return perr('حساب الانستقرام مو صحيح. اكتب الاسم بس، مثل salon.ali');perr('');$('insta').value=v;savePg({insta:v})};
+$('map').onchange=()=>{const v=($('map').value.match(/https:\/\/\S+/)||[''])[0]||$('map').value.trim();if(v&&!/^https:\/\/(maps\.app\.goo\.gl|goo\.gl|maps\.google\.com|(www\.)?google\.com(\.sa)?|maps\.apple\.com|maps\.apple)\//.test(v)||v.length>600)return perr('انسخ رابط الموقع من قوقل ماب أو خرائط أبل: مشاركة، ثم نسخ الرابط');perr('');$('map').value=v;savePg({map_url:v})};
+$('design').onclick=()=>go('page');$('pback').onclick=()=>go('link');
 const CODE=()=>'https://ustavu.netlify.app/q/'+conf.code;
 let posterKey='',posterBlob=null;
 async function poster(){const key=[conf.code,conf.shop,conf.pg.logo].join('|');if(!conf.code||key===posterKey)return;posterKey=key;posterBlob=null;$('print').disabled=true;
