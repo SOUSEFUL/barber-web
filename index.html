@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مواعيد الحلاق</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#000;--ink:#fff;--soft:#a3a3a8;--line:#2c2c30;--card:#121214;--red:#ff4d57}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{color-scheme:dark;margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+h1,h2{font-weight:700;line-height:1.25;margin:0}h1{font-size:32px}h2{font-size:22px}
+button,input,textarea,.go{font:inherit;color:inherit}
+button,.go{min-height:44px;border-radius:12px;border:1px solid var(--line);background:none;padding:6px 16px;cursor:pointer;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.main{background:#fff;border-color:#fff;color:#000;font-weight:700}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+main{flex:1;overflow-y:auto}
+section{max-width:720px;margin:auto;padding:24px 16px 64px}
+.note{color:var(--soft);font-size:14px;margin:8px 0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section id="auth" hidden>
+<h1 style="margin:8vh 0 6px">مواعيد الحلاق</h1><p class="note" style="margin-bottom:24px">ادخل بحسابك، أو سو حساب جديد لمحلك.</p>
+<form id="af"><label>الإيميل<input id="email" type="email" dir="ltr" autocomplete="username" required></label>
+<label>كلمة السر<input id="pass" type="password" dir="ltr" autocomplete="current-password" minlength="8" required></label>
+<p class="err" id="aerr" role="alert" hidden></p>
+<div class="row"><button class="main" value="in">دخول</button><button value="up">حساب جديد</button></div></form>
+</section>
+<style>
+#home h1{overflow-wrap:anywhere}
+#home>p{margin:4px 0 24px;color:var(--soft)}
+.big{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.big span{color:var(--soft)}.big b{display:block;font-size:44px;line-height:1.2}.big strong{font-size:20px;overflow-wrap:anywhere}
+#home h2{margin:28px 0 4px}
+.day{display:flex;gap:14px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.day b{flex:none;width:112px}.day span{flex:1;overflow-wrap:anywhere}.day i{font-style:normal;font-size:14px;color:var(--soft)}
+</style>
+<section id="home">
+<h1 id="shop">مواعيد الحلاق</h1><p id="today"></p>
+<div class="big" id="next"></div>
+<h2 id="cnt"></h2><div id="dayl"></div>
+</section>
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.tabs{display:flex;gap:8px;margin-bottom:8px}
+.tabs button{flex:1}
+.tabs button[aria-pressed=true]{background:#fff;color:#000}
+ul{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:4px 12px;padding:16px;margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+li time{font-weight:700;font-size:25px;line-height:1.2}
+li small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+li b{font-size:18px;overflow-wrap:anywhere}
+.tel{color:var(--soft);unicode-bidi:isolate;direction:ltr}
+.st{font-size:14px;font-weight:500}.st.new{color:var(--red)}
+.acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.acts .main{flex:1}
+.empty{display:block;text-align:center;color:var(--soft);padding:36px 16px}
+</style>
+<section id="book" hidden>
+<div class="top"><h1>الحجوزات</h1><button class="main" id="add">+ موعد جديد</button></div>
+<div class="tabs"><button data-v="today">اليوم</button><button data-v="tom">بكرة</button><button data-v="all">الكل</button></div>
+<ul id="list"></ul>
+</section>
+<style>
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 32px}
+.nums div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.nums b{display:block;font-size:38px;line-height:1.15}.nums span{color:var(--soft)}
+.bar{display:grid;grid-template-columns:72px minmax(0,1fr) 28px;gap:10px;align-items:center;margin-top:12px}
+.bar i{display:block;height:20px;border-radius:6px;background:#fff}
+.bar div{background:var(--card);border-radius:6px}
+.bar b{text-align:left}
+</style>
+<section id="stats" hidden>
+<h1>الإحصائيات</h1>
+<div class="nums" id="nums"></div>
+<h2>حجوزات 7 أيام من اليوم</h2>
+<div id="bars"></div>
+</section>
+<style>
+label{display:block;font-weight:500;margin-bottom:14px}
+input,textarea,select{display:block;width:100%;min-height:46px;margin-top:4px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:16px}
+textarea{min-height:130px;resize:vertical}
+#set h1{margin-bottom:20px}
+#set button{width:100%;margin-top:12px}
+.danger{color:var(--red)}
+</style>
+<section id="link" hidden>
+<h1>رابط الحجز</h1>
+<p class="note" style="margin-bottom:20px">الزبون يفتح الرابط ويحجز، والموعد يطلع عندك هنا لحاله.</p>
+<div class="two"><label>يفتح<select id="from"></select></label><label>يقفل<select id="to"></select></label></div>
+<p class="err" id="lerr" role="alert" hidden></p>
+<form id="sf"><label>اسم محلك في الرابط، بالإنجليزي<input id="slug" dir="ltr" maxlength="30" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="salon-ali"></label>
+<p class="err" id="serr" role="alert" hidden></p>
+<button style="width:100%;margin-bottom:18px">احفظ اسم الرابط</button></form>
+<label>رابط محلك<input id="url" dir="ltr" readonly></label>
+<div class="row"><button class="main" id="copy">انسخ الرابط</button><a class="go" id="prev" target="_blank" rel="noopener">شوف صفحة الزبون</a></div>
+<p class="note">اختر الاسم قبل ما تنشر الرابط، لأن الرابط القديم يوقف إذا غيرته.</p>
+</section>
+<section id="set" hidden>
+<h1>الإعدادات</h1>
+<label>اسم المحل<input id="sname" maxlength="40" placeholder="مثال: صالون الأناقة" autocomplete="off"></label>
+<label>رسالة التذكير<textarea id="tpl"></textarea></label>
+<p class="note">التطبيق يبدل [الاسم] و[اليوم] و[الوقت] ببيانات الموعد. التعديلات تنحفظ على طول.</p>
+<button id="reset">رجّع الرسالة الأصلية</button>
+<button id="out" class="danger">تسجيل خروج</button>
+</section>
+</main>
+<style>
+nav{flex:none;position:relative;z-index:1;display:flex;background:#0a0a0b;border-top:1px solid var(--line);justify-content:center}
+nav button{flex:1;max-width:170px;flex-direction:column;border:0;border-radius:0;min-height:64px;font-size:13px;color:var(--soft);gap:2px;padding:8px 2px}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current=page]{color:#fff;font-weight:700}
+nav :focus-visible{outline-offset:-4px}
+.hub{flex:0 0 88px;position:relative}
+.hub::before{content:"";position:absolute;top:-25px;left:0;width:88px;height:88px;border-radius:50%;background:#0a0a0b;border:1px solid var(--line);clip-path:inset(0 0 calc(100% - 25px) 0)}
+nav #open{position:absolute;top:-16px;left:12px;width:64px;height:64px;min-height:0;padding:0;border-radius:50%;background:#fff;color:#000}
+nav #open svg{width:36px;height:36px;stroke:none}
+nav #open:focus-visible{outline-offset:3px}
+</style>
+<nav aria-label="القائمة">
+<button data-s="set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>الإعدادات</button>
+<button data-s="stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg>الإحصائيات</button>
+<div class="hub"><button id="open" data-s="book" aria-label="الحجوزات"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#000" d="M36 68 62 8q8 12 3 24L46 71z"/><path fill="#000" d="M64 68 38 8q-8 12-3 24l19 39z"/><g fill="none" stroke="#000" stroke-width="7"><circle cx="33" cy="79" r="13"/><circle cx="67" cy="79" r="13"/></g><circle cx="50" cy="42" r="3" fill="#fff"/></svg></button></div>
+<button data-s="link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg>رابط الحجز</button>
+<button data-s="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M6 9.500V20h12V9.500"/></svg>الرئيسية</button>
+</nav>
+<style>
+dialog{width:min(460px,calc(100% - 24px));border:1px solid var(--line);border-radius:20px;background:#0a0a0b;color:var(--ink);padding:22px}
+dialog::backdrop{background:#000c}
+dialog h2{margin-bottom:14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 auto}
+.err{color:var(--red);font-weight:500;margin:0 0 12px}
+#toast{position:fixed;inset-inline:16px;bottom:104px;max-width:440px;margin:auto;background:#fff;color:#000;border-radius:14px;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#toast button{border-color:#000}
+</style>
+<dialog id="dlg" aria-labelledby="ft"><form id="form" novalidate>
+<h2 id="ft">موعد جديد</h2>
+<label>اسم الزبون<input id="name" autocomplete="off" maxlength="60"></label>
+<label>رقم الجوال<input id="phone" type="tel" dir="ltr" autocomplete="off" placeholder="05XXXXXXXX"></label>
+<div class="two"><label>اليوم<input id="date" type="date"></label><label>الوقت<input id="time" type="time"></label></div>
+<p class="err" id="err" role="alert" hidden></p>
+<div class="row"><button class="main">حفظ</button><button type="button" id="cancel">إلغاء</button></div>
+</form></dialog>
+<dialog id="msg" aria-labelledby="mt">
+<h2 id="mt">رسالة التذكير</h2>
+<label>تقدر تعدلها قبل الإرسال<textarea id="text"></textarea></label>
+<p class="note" id="mnote"></p>
+<div class="row"><a class="go main" id="wa" target="_blank" rel="noopener">افتح الواتساب</a><button id="sent">أرسلتها</button><button id="close">إغلاق</button></div>
+</dialog>
+<div id="toast" role="status" hidden><span></span><button>تراجع</button></div>
+<script>
+{
+const $=i=>document.getElementById(i),all=q=>document.querySelectorAll(q);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const fmt=(s,o)=>{const[y,m,d]=s.split('-');return new Date(y,m-1,d).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',o)};
+const nice=s=>fmt(s,{weekday:'long',day:'numeric',month:'long'});
+const when=s=>s===day(0)?'اليوم':s===day(1)?'بكرة':nice(s);
+const clock=t=>{const[h,m]=t.split(':');return (h%12||12)+':'+m};
+const half=t=>+t.slice(0,2)<12?'صباحًا':'مساءً';
+const digits=s=>s.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[^\d+]/g,'');
+const intl=s=>{let p=digits(s).replace(/^\+|^00/,'');if(/^05\d{8}$/.test(p))p='966'+p.slice(1);else if(/^5\d{8}$/.test(p))p='966'+p;return /^[1-9]\d{9,14}$/.test(p)&&(!p.startsWith('966')||/^9665\d{8}$/.test(p))?p:''};
+const TPL='السلام عليكم [الاسم]، نذكرك بموعد الحلاقة [اليوم] الساعة [الوقت]. بتقدر تجي؟ رد علينا بنعم أو لا.';
+let items=[];
+let conf={shop:'',tpl:TPL,from:10,to:23,id:'',slug:''},screen='auth',view='today',edit=null,cur=null,warned='',undo=null,timer;
+const URL_='https://vobppjsfwcrtxrqjiqir.supabase.co',KEY='sb_publishable_mtZmhQ2n1NIz2NdVMZh_QA_SHsmJ15I';
+let ses=null,known=null,busy=0,refreshing=null;
+try{ses=JSON.parse(localStorage.getItem('barber-ses'))}catch{}
+const setSes=s=>{ses=s;try{s?localStorage.setItem('barber-ses',JSON.stringify(s)):localStorage.removeItem('barber-ses')}catch{}};
+const post=async(p,b)=>{const q=await fetch(URL_+'/auth/v1/'+p,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(b)}),j=await q.json().catch(()=>({}));if(!q.ok)throw Object.assign(Error(j.error_code||j.msg||q.status),{status:q.status});return j};
+const take=j=>setSes({a:j.access_token,r:j.refresh_token,x:Date.now()+(j.expires_in-60)*1000});
+async function fresh(){if(ses.x>Date.now())return;refreshing??=post('token?grant_type=refresh_token',{refresh_token:ses.r}).then(take).finally(()=>refreshing=null);
+  try{await refreshing}catch(e){if(e.status>=400&&e.status<500)leave();throw e}}
+async function api(path,method='GET',body){await fresh();const q=await fetch(URL_+'/rest/v1/'+path,{method,headers:{apikey:KEY,Authorization:'Bearer '+ses.a,'Content-Type':'application/json',Prefer:'return=representation'},body:body&&JSON.stringify(body)});if(!q.ok)throw Error(q.status);return q.json()}
+const row=a=>({id:a.id,name:a.name,phone:a.phone,date:a.day,time:a.start.slice(0,5),st:a.status,web:a.source==='web'});
+function leave(){setSes(null);items=[];known=null;conf={...conf,id:'',slug:''};screen='auth';draw()}
+async function sync(){if(!ses||busy)return;
+  const l=(await api(`appointments?select=*&shop_id=eq.${conf.id}&order=day.desc,start.desc&limit=1000`)).map(row);if(busy||!ses)return;
+  const nw=known?l.filter(x=>x.web&&!known.has(x.id)):[];items=l;known=new Set(l.map(x=>x.id));draw();
+  if(nw.length)toast(nw.length===1?`حجز جديد: ${nw[0].name}، ${when(nw[0].date)} ${clock(nw[0].time)}`:`وصلك ${nw.length} حجوزات جديدة`)}
+function showUrl(){$('slug').value=conf.slug;$('url').value=$('prev').href=location.origin+'/'+conf.slug}
+async function enter(){let s=(await api('shops?select=*'))[0];if(!s)s=(await api('shops','POST',{name:'',tpl:TPL}))[0];
+  conf={shop:s.name,tpl:s.tpl||TPL,from:s.open_h,to:s.close_h,id:s.id,slug:s.slug};
+  $('sname').value=conf.shop;$('tpl').value=conf.tpl;$('from').value=conf.from;$('to').value=conf.to;
+  showUrl();
+  if(screen==='auth')screen='home';draw();await sync()}
+const bad=()=>toast('ما انحفظ. شيك على النت وجرب مرة ثانية.');
+async function write(f){busy++;try{return await f()}catch{bad();return null}finally{busy--;sync().catch(()=>{})}}
+const names={new:'ما انرسل تذكير',sent:'انرسل، ننتظر رده',ok:'أكد الحضور'};
+const by=(a,b)=>(a.date+a.time).localeCompare(b.date+b.time);
+function draw(){
+  for(const s of['auth','home','book','stats','link','set'])$(s).hidden=s!==screen;
+  document.querySelector('nav').hidden=screen==='auth';
+  all('nav button').forEach(b=>b.dataset.s===screen?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  all('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
+  const live=items.filter(x=>x.st!=='no').sort(by),td=live.filter(x=>x.date===day(0));
+  const d=new Date(),now=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),nx=td.find(x=>x.time>=now);
+  $('shop').textContent=conf.shop.trim()||'مواعيد الحلاق';$('today').textContent=nice(day(0));
+  $('next').innerHTML=nx?`<span>الموعد الجاي</span><b>${clock(nx.time)} ${half(nx.time)}</b><strong>${esc(nx.name)}</strong>`:`<strong>${td.length?'خلصت مواعيد اليوم':'ما فيه حجوزات اليوم'}</strong><br><span>اضغط المقص عشان تفتح الحجوزات أو تضيف موعد.</span>`;
+  $('cnt').textContent=td.length?`حجوزات اليوم: ${td.length}`:'';
+  $('dayl').innerHTML=td.map(x=>`<div class="day"><b>${clock(x.time)} ${half(x.time)}</b><span>${esc(x.name)}</span><i class="st ${x.st==='new'?'new':''}">${names[x.st]||''}</i></div>`).join('');
+  $('list').innerHTML=live.filter(x=>view==='all'||x.date===day(view==='tom'?1:0)).map(x=>`<li><time>${esc(clock(x.time))}<small>${half(x.time)}${view==='all'?'<br>'+esc(when(x.date)):''}</small></time>
+<div><b>${esc(x.name)}</b><br><span class="tel">${esc(x.phone)}</span><br><span class="st ${x.st==='new'?'new':''}">${names[x.st]||''}${x.web?'، حجز من الرابط':''}</span></div>
+<div class="acts" data-id="${esc(x.id)}">${x.st==='new'?'<button class="main" data-a="remind">تذكير</button>':x.st==='sent'?'<button class="main" data-a="ok">أكد</button>':''}${x.st==='new'?'':'<button data-a="remind">أعد التذكير</button>'}<button data-a="edit">تعديل</button><button data-a="no">اعتذر</button></div></li>`).join('')||'<li class="empty">ما فيه مواعيد هنا. اضغط "موعد جديد" وأضف أول واحد.</li>';
+  const n=s=>items.filter(x=>x.st===s).length;
+  $('nums').innerHTML=[['كل الحجوزات',items.length],['أكدوا الحضور',n('ok')],['اعتذروا',n('no')],['بدون تذكير',n('new')]].map(([a,b])=>`<div><b>${b}</b><span>${a}</span></div>`).join('');
+  const w=[0,1,2,3,4,5,6].map(i=>[i?fmt(day(i),{weekday:'long'}):'اليوم',live.filter(x=>x.date===day(i)).length]),mx=Math.max(1,...w.map(x=>x[1]));
+  $('bars').innerHTML=w.map(([a,b])=>`<div class="bar"><span>${a}</span><div><i style="width:${b/mx*100}%"></i></div><b>${b}</b></div>`).join('');
+}
+function go(s){screen=s;$('toast').hidden=true;draw();document.querySelector('main').scrollTop=0}
+function toast(m,old){$('toast').lastElementChild.hidden=!old;$('toast').firstElementChild.textContent=m;undo=old;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,7000)}
+function openForm(x){edit=x&&x.id||null;warned='';$('err').hidden=true;$('ft').textContent=edit?'تعديل الموعد':'موعد جديد';
+  $('name').value=x?x.name:'';$('phone').value=x?x.phone:'';$('date').value=x?x.date:day(view==='tom'?1:0);$('time').value=x?x.time:'17:00';$('dlg').showModal()}
+function fail(m,el){$('err').textContent=m;$('err').hidden=false;el.focus()}
+function link(){const p=intl(cur.phone);$('wa').hidden=!p;if(p)$('wa').href='https://wa.me/'+p+'?text='+encodeURIComponent($('text').value)}
+function remind(x){cur=x;$('text').value=conf.tpl.split('[الاسم]').join(x.name).split('[اليوم]').join(when(x.date)).split('[الوقت]').join(clock(x.time)+' '+half(x.time))+(conf.shop.trim()?'\n'+conf.shop.trim():'');
+  $('mnote').textContent='بعد ما ترسلها في الواتساب، ارجع واضغط "أرسلتها".';link();$('msg').showModal()}
+const setSt=(x,st)=>{items=items.map(i=>i.id===x.id?{...i,st}:i);draw();return write(()=>api('appointments?id=eq.'+x.id,'PATCH',{status:st}))};
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b){if(b.id==='open')view='today';go(b.dataset.s)}};
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b){view=b.dataset.v;draw()}};
+$('add').onclick=()=>openForm();
+const pad=n=>String(n).padStart(2,'0'),hour=h=>h===24?'12 بالليل':clock(pad(h)+':00')+' '+half(pad(h)+':00');
+$('from').innerHTML=[...Array(24).keys()].map(h=>`<option value="${h}">${hour(h)}</option>`).join('');
+$('to').innerHTML=[...Array(24).keys()].map(h=>`<option value="${h+1}">${hour(h+1)}</option>`).join('');
+const saveShop=b=>write(()=>api('shops?id=eq.'+conf.id,'PATCH',b));
+$('from').onchange=$('to').onchange=()=>{const f=+$('from').value,t=+$('to').value,m=t<=f;$('lerr').textContent='وقت الإقفال لازم يكون بعد وقت الفتح، فما انحفظ التغيير.';$('lerr').hidden=!m;if(!m){conf={...conf,from:f,to:t};saveShop({open_h:f,close_h:t})}};
+$('sf').onsubmit=async e=>{e.preventDefault();const v=$('slug').value.trim().toLowerCase().replace(/[\s_]+/g,'-'),say=m=>{$('serr').textContent=m;$('serr').hidden=!m};
+  if(!/^[a-z0-9][a-z0-9-]{1,28}[a-z0-9]$/.test(v))return say('اكتب من 3 إلى 30 حرف إنجليزي أو رقم، وتقدر تستخدم الشرطة -');say('');if(v===conf.slug)return showUrl();
+  const b=$('sf').querySelector('button');b.disabled=true;
+  try{const q=await api('shops?id=eq.'+conf.id,'PATCH',{slug:v});conf={...conf,slug:q[0].slug};showUrl();toast('تغير رابط محلك')}
+  catch(x){say(x.message==='409'?'هذا الاسم محجوز لمحل ثاني. جرب اسم غيره.':x.message==='400'?'هذا الاسم ما ينفع. جرب اسم غيره.':'ما انحفظ. شيك على النت وجرب مرة ثانية.')}finally{b.disabled=false}};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('url').value);toast('انتسخ الرابط')}catch{$('url').focus();$('url').select();toast('حدد الرابط وانسخه بيدك')}};
+$('af').onsubmit=async e=>{e.preventDefault();const up=e.submitter?.value==='up',c={email:$('email').value.trim(),password:$('pass').value},say=m=>{$('aerr').textContent=m;$('aerr').hidden=!m};say('');all('#af button').forEach(b=>b.disabled=true);
+  try{const j=await post(up?'signup':'token?grant_type=password',c);if(!j.access_token)return say('أرسلنا لك إيميل تأكيد. افتح الرابط اللي فيه، وبعدها ارجع واضغط دخول.');take(j);$('pass').value='';await enter()}
+  catch(x){say({invalid_credentials:'الإيميل أو كلمة السر غلط.',email_not_confirmed:'أكد إيميلك أول من الرسالة اللي وصلتك.',user_already_exists:'عندك حساب بهذا الإيميل. اضغط دخول.',weak_password:'كلمة السر ضعيفة. خلها أطول.',over_email_send_rate_limit:'أرسلنا إيميلات كثيرة. جرب بعد ساعة.'}[x.message]||'ما ضبط. شيك على النت وجرب مرة ثانية.')}
+  finally{all('#af button').forEach(b=>b.disabled=false)}};
+$('out').onclick=()=>{fetch(URL_+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+ses.a}}).catch(()=>{});leave()};
+$('cancel').onclick=()=>$('dlg').close();
+$('close').onclick=()=>$('msg').close();
+$('text').oninput=link;
+$('sent').onclick=()=>{$('msg').close();setSt(cur,'sent')};
+let st;
+$('sname').oninput=$('tpl').oninput=()=>{conf={...conf,shop:$('sname').value,tpl:$('tpl').value};draw();clearTimeout(st);st=setTimeout(()=>saveShop({name:conf.shop.trim(),tpl:conf.tpl.slice(0,1000)}),700)};
+$('reset').onclick=()=>{$('tpl').value=TPL;$('tpl').oninput()};
+$('toast').lastElementChild.onclick=()=>{$('toast').hidden=true;undo?.()};
+$('list').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const x=items.find(i=>i.id===b.parentNode.dataset.id);if(!x)return;
+  const a=b.dataset.a;if(a==='remind')remind(x);else if(a==='edit')openForm(x);else if(a==='ok')setSt(x,'ok');
+  else{const was=x.st;setSt(x,'no');toast(`${x.name} اعتذر، والساعة ${clock(x.time)} صارت فاضية`,()=>setSt(x,was))}};
+$('form').onsubmit=e=>{e.preventDefault();
+  const n=$('name').value.trim(),p=$('phone').value.trim(),d=$('date').value,t=$('time').value;
+  if(!n)return fail('اكتب اسم الزبون',$('name'));
+  if(!intl(p))return fail('الرقم مو صحيح. اكتبه كذا: 05 وبعدها 8 أرقام',$('phone'));
+  if(!d||!t)return fail('حدد اليوم والوقت',d?$('time'):$('date'));
+  const c=items.find(x=>x.id!==edit&&x.st!=='no'&&x.date===d&&x.time===t);
+  if(c&&warned!==d+t){warned=d+t;return fail(`${c.name} عنده موعد بنفس الوقت. اضغط حفظ مرة ثانية إذا تبغاه.`,$('time'))}
+  const old=items.find(x=>x.id===edit),moved=!old||old.date!==d||old.time!==t;
+  const b={name:n,phone:digits(p),day:d,start:t,status:moved?'new':old.st},id=edit;
+  $('form').querySelector('.main').disabled=true;
+  write(()=>id?api('appointments?id=eq.'+id,'PATCH',b):api('appointments','POST',{...b,shop_id:conf.id})).then(q=>{$('form').querySelector('.main').disabled=false;
+    if(!q)return fail('ما انحفظ الموعد. شيك على النت وجرب مرة ثانية.',$('name'));
+    items=items.filter(i=>i.id!==q[0].id).concat(row(q[0]));view=d===day(0)?'today':d===day(1)?'tom':'all';screen='book';$('dlg').close();draw()})};
+draw();
+if(ses)enter().catch(()=>{if(ses){$('aerr').textContent='ما قدرنا نفتح حسابك. شيك على النت وحدّث الصفحة.';$('aerr').hidden=false}});
+const tick=()=>{if(!document.hidden&&ses&&conf.id)sync().catch(()=>{})};
+setInterval(tick,15000);document.addEventListener('visibilitychange',tick);
+}
+</script>
+</body>
+</html>
