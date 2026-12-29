@@ -28,6 +28,12 @@ section{max-width:720px;margin:auto;padding:24px 16px 64px}
 .note{color:var(--soft);font-size:14px;margin:8px 0}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* press feedback */
+button,.go,.up{-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .22s cubic-bezier(.3,1.7,.5,1),filter .22s,background-color .15s}
+button:active:not(:disabled),.go:active,.up:active{transform:scale(.94);filter:brightness(.72);transition-duration:.05s}
+nav button:active:not(:disabled){filter:none;color:#fff;transform:scale(.88)}
+nav #open:active:not(:disabled){transform:scale(.86);filter:brightness(.8)}
 </style>
 </head>
 <body>
@@ -184,13 +190,14 @@ nav :focus-visible{outline-offset:-4px}
 .hub::before{content:"";position:absolute;top:-25px;left:0;width:88px;height:88px;border-radius:50%;background:#0a0a0b;border:1px solid var(--line);clip-path:inset(0 0 calc(100% - 25px) 0)}
 nav #open{position:absolute;top:-16px;left:12px;width:64px;height:64px;min-height:0;padding:0;border-radius:50%;background:#fff;color:#000}
 nav #open svg{width:50px;height:50px;stroke:none}
+nav #open[aria-current=page]{box-shadow:0 0 0 3px #0a0a0b,0 0 0 5px #fff}
 nav #open:focus-visible{outline-offset:3px}
 </style>
 <nav aria-label="القائمة">
 <button data-s="set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>الإعدادات</button>
 <button data-s="stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg>الإحصائيات</button>
-<div class="hub"><button id="open" data-s="book" aria-label="الحجوزات"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#000" d="M21.500 17H38.500V53a11.500 11.500 0 0 0 23 0V46.360L78.500 34.220V53a28.500 28.500 0 0 1-57 0zM61.500 39.640V21.430L67.700 17H78.500V27.500z"/></svg></button></div>
-<button data-s="link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2M20 14v2M14 20h2M18 18h2v2"/></svg>الباركود</button>
+<div class="hub"><button id="open" data-s="link" aria-label="الباركود"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#000" d="M21.500 17H38.500V53a11.500 11.500 0 0 0 23 0V46.360L78.500 34.220V53a28.500 28.500 0 0 1-57 0zM61.500 39.640V21.430L67.700 17H78.500V27.500z"/></svg></button></div>
+<button data-s="book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM4 11h16M8 3v4M16 3v4M8.500 15.500l2 2 4-4"/></svg>الحجوزات</button>
 <button data-s="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M6 9.500V20h12V9.500"/></svg>الرئيسية</button>
 </nav>
 <style>
@@ -239,6 +246,8 @@ dialog h2{margin-bottom:14px}
 <script src="/qr.js"></script>
 <script>
 {
+document.addEventListener('touchstart',()=>{},{passive:true});
+document.addEventListener('click',e=>{if(e.target.closest('button,.go'))try{navigator.vibrate?.(8)}catch{}},true);
 const $=i=>document.getElementById(i),all=q=>document.querySelectorAll(q);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
@@ -292,7 +301,7 @@ function draw(){
   const live=items.filter(x=>x.st!=='no').sort(by),td=live.filter(x=>x.date===day(0));
   const d=new Date(),now=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),nx=td.find(x=>x.time>=now);
   $('shop').textContent=conf.shop.trim()||'Ustavu';$('today').textContent=nice(day(0));
-  $('next').innerHTML=nx?`<span>الموعد الجاي</span><b>${clock(nx.time)} ${half(nx.time)}</b><strong>${esc(nx.name)}</strong>`:`<strong>${td.length?'خلصت مواعيد اليوم':'ما فيه حجوزات اليوم'}</strong><br><span>اضغط الدائرة تحت عشان تفتح الحجوزات أو تضيف موعد.</span>`;
+  $('next').innerHTML=nx?`<span>الموعد الجاي</span><b>${clock(nx.time)} ${half(nx.time)}</b><strong>${esc(nx.name)}</strong>`:`<strong>${td.length?'خلصت مواعيد اليوم':'ما فيه حجوزات اليوم'}</strong><br><span>اضغط الحجوزات تحت عشان تفتح الحجوزات أو تضيف موعد.</span>`;
   $('cnt').textContent=td.length?`حجوزات اليوم: ${td.length}`:'';
   $('dayl').innerHTML=td.map(x=>`<div class="day"><b>${clock(x.time)} ${half(x.time)}</b><span>${esc(x.name)}</span><i class="st ${x.st==='new'?'new':''}">${names[x.st]||''}</i></div>`).join('');
   const pic=p=>p?`url("${URL_}/storage/v1/object/public/shop/${encodeURI(p)}")`:'';
@@ -341,7 +350,7 @@ $('lform').onsubmit=async e=>{e.preventDefault();const d=$('lday').value,al=$('l
   const go=$('lform').querySelector('.main');go.disabled=true;const q=await addShut({day:d,from_min:a,to_min:b});go.disabled=false;if(!q)return lerr('ما انحفظ. شيك على النت وجرب مرة ثانية.');
   view=d===day(0)?'today':d===day(1)?'tom':'all';$('ldlg').close();draw();
   const n=items.filter(x=>x.st!=='no'&&x.date===d&&toMin(x.time)<b&&toMin(x.time)+x.mins>a).length;toast(n?`انقفل الوقت. عندك ${n} من المواعيد فيه، ألغها بيدك إذا ما تقدر.`:'انقفل الوقت',()=>openShut(q.id))};
-document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b){if(b.id==='open')view='today';go(b.dataset.s)}};
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b){if(b.dataset.s==='book')view='today';go(b.dataset.s)}};
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b){view=b.dataset.v;draw()}};
 $('add').onclick=()=>openForm();
 const pad=n=>String(n).padStart(2,'0'),hour=h=>h===24?'12 بالليل':clock(pad(h)+':00')+' '+half(pad(h)+':00');
