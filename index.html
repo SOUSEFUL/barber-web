@@ -2,8 +2,16 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>مواعيد الحلاق</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ustavu</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ustavu">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="icon" href="/icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
 <style>
 :root{--bg:#000;--ink:#fff;--soft:#a3a3a8;--line:#2c2c30;--card:#121214;--red:#ff4d57}
@@ -25,7 +33,7 @@ section{max-width:720px;margin:auto;padding:24px 16px 64px}
 <body>
 <main>
 <section id="auth" hidden>
-<h1 style="margin:8vh 0 6px">مواعيد الحلاق</h1><p class="note" style="margin-bottom:24px">ادخل بحسابك، أو سو حساب جديد لمحلك.</p>
+<h1 style="margin:8vh 0 6px">Ustavu</h1><p class="note" style="margin-bottom:24px">ادخل بحسابك، أو سو حساب جديد لمحلك.</p>
 <form id="af"><label>الإيميل<input id="email" type="email" dir="ltr" autocomplete="username" required></label>
 <label>كلمة السر<input id="pass" type="password" dir="ltr" autocomplete="current-password" minlength="8" required></label>
 <p class="err" id="aerr" role="alert" hidden></p>
@@ -41,7 +49,7 @@ section{max-width:720px;margin:auto;padding:24px 16px 64px}
 .day b{flex:none;width:112px}.day span{flex:1;overflow-wrap:anywhere}.day i{font-style:normal;font-size:14px;color:var(--soft)}
 </style>
 <section id="home">
-<h1 id="shop">مواعيد الحلاق</h1><p id="today"></p>
+<h1 id="shop">Ustavu</h1><p id="today"></p>
 <div class="big" id="next"></div>
 <h2 id="cnt"></h2><div id="dayl"></div>
 </section>
@@ -111,7 +119,7 @@ textarea{min-height:130px;resize:vertical}
 </section>
 </main>
 <style>
-nav{flex:none;position:relative;z-index:1;display:flex;background:#0a0a0b;border-top:1px solid var(--line);justify-content:center}
+nav{flex:none;padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);position:relative;z-index:1;display:flex;background:#0a0a0b;border-top:1px solid var(--line);justify-content:center}
 nav button{flex:1;max-width:170px;flex-direction:column;border:0;border-radius:0;min-height:64px;font-size:13px;color:var(--soft);gap:2px;padding:8px 2px}
 nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav button[aria-current=page]{color:#fff;font-weight:700}
@@ -136,7 +144,7 @@ dialog h2{margin-bottom:14px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 auto}
 .err{color:var(--red);font-weight:500;margin:0 0 12px}
-#toast{position:fixed;inset-inline:16px;bottom:104px;max-width:440px;margin:auto;background:#fff;color:#000;border-radius:14px;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#toast{position:fixed;inset-inline:16px;bottom:calc(104px + env(safe-area-inset-bottom,0px));max-width:440px;margin:auto;background:#fff;color:#000;border-radius:14px;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 #toast button{border-color:#000}
 </style>
 <dialog id="dlg" aria-labelledby="ft"><form id="form" novalidate>
@@ -201,7 +209,7 @@ function draw(){
   all('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
   const live=items.filter(x=>x.st!=='no').sort(by),td=live.filter(x=>x.date===day(0));
   const d=new Date(),now=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),nx=td.find(x=>x.time>=now);
-  $('shop').textContent=conf.shop.trim()||'مواعيد الحلاق';$('today').textContent=nice(day(0));
+  $('shop').textContent=conf.shop.trim()||'Ustavu';$('today').textContent=nice(day(0));
   $('next').innerHTML=nx?`<span>الموعد الجاي</span><b>${clock(nx.time)} ${half(nx.time)}</b><strong>${esc(nx.name)}</strong>`:`<strong>${td.length?'خلصت مواعيد اليوم':'ما فيه حجوزات اليوم'}</strong><br><span>اضغط المقص عشان تفتح الحجوزات أو تضيف موعد.</span>`;
   $('cnt').textContent=td.length?`حجوزات اليوم: ${td.length}`:'';
   $('dayl').innerHTML=td.map(x=>`<div class="day"><b>${clock(x.time)} ${half(x.time)}</b><span>${esc(x.name)}</span><i class="st ${x.st==='new'?'new':''}">${names[x.st]||''}</i></div>`).join('');
