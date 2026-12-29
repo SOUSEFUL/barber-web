@@ -98,7 +98,7 @@ textarea{min-height:130px;resize:vertical}
 <p class="err" id="serr" role="alert" hidden></p>
 <button style="width:100%;margin-bottom:18px">احفظ اسم الرابط</button></form>
 <label>رابط محلك<input id="url" dir="ltr" readonly></label>
-<div class="row"><button class="main" id="copy">انسخ الرابط</button><a class="go" id="prev" target="_blank" rel="noopener">شوف صفحة الزبون</a></div>
+<div class="row"><button class="main" id="copy">انسخ الرابط</button><a class="go" id="prev">شوف صفحة الزبون</a></div>
 <p class="note">اختر الاسم قبل ما تنشر الرابط، لأن الرابط القديم يوقف إذا غيرته.</p>
 </section>
 <section id="set" hidden>
@@ -184,12 +184,12 @@ async function sync(){if(!ses||busy)return;
   const l=(await api(`appointments?select=*&shop_id=eq.${conf.id}&order=day.desc,start.desc&limit=1000`)).map(row);if(busy||!ses)return;
   const nw=known?l.filter(x=>x.web&&!known.has(x.id)):[];items=l;known=new Set(l.map(x=>x.id));draw();
   if(nw.length)toast(nw.length===1?`حجز جديد: ${nw[0].name}، ${when(nw[0].date)} ${clock(nw[0].time)}`:`وصلك ${nw.length} حجوزات جديدة`)}
-function showUrl(){$('slug').value=conf.slug;$('url').value=$('prev').href=location.origin+'/'+conf.slug}
+function showUrl(){$('slug').value=conf.slug;$('url').value=location.origin+'/'+conf.slug;$('prev').href='/'+conf.slug+'?app'}
 async function enter(){let s=(await api('shops?select=*'))[0];if(!s)s=(await api('shops','POST',{name:'',tpl:TPL}))[0];
   conf={shop:s.name,tpl:s.tpl||TPL,from:s.open_h,to:s.close_h,id:s.id,slug:s.slug};
   $('sname').value=conf.shop;$('tpl').value=conf.tpl;$('from').value=conf.from;$('to').value=conf.to;
   showUrl();
-  if(screen==='auth')screen='home';draw();await sync()}
+  if(screen==='auth')screen=location.hash==='#link'?'link':'home';draw();await sync()}
 const bad=()=>toast('ما انحفظ. شيك على النت وجرب مرة ثانية.');
 async function write(f){busy++;try{return await f()}catch{bad();return null}finally{busy--;sync().catch(()=>{})}}
 const names={new:'ما انرسل تذكير',sent:'انرسل، ننتظر رده',ok:'أكد الحضور'};
