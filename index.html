@@ -153,19 +153,29 @@ li b{font-size:18px;overflow-wrap:anywhere}
 <ul id="list"></ul>
 </section>
 <style>
-.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 32px}
-.nums div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-.nums b{display:block;font-size:38px;line-height:1.15}.nums span{color:var(--soft)}
-.bar{display:grid;grid-template-columns:72px minmax(0,1fr) 28px;gap:10px;align-items:center;margin-top:12px}
-.bar i{display:block;height:20px;border-radius:6px;background:#fff}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 0}
+.nums div,.hero,.people{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.nums b{display:block;font-size:32px;line-height:1.2}.nums span{display:block}.nums small{display:block;color:var(--soft);font-size:13px;line-height:1.5}
+.hero{margin-top:14px;padding:20px}.hero b{display:block;font-size:46px;line-height:1.15}.hero b small{font-size:20px;font-weight:500}.hero p{margin:6px 0 0;color:var(--soft)}
+#stats h2{margin:32px 0 4px}
+.people{padding:4px 16px}.people div{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.people div:last-child{border:0}
+.people span{flex:1;overflow-wrap:anywhere}.people small{display:block;color:var(--soft);font-size:14px}
+.bar{display:grid;grid-template-columns:84px minmax(0,1fr) 28px;gap:10px;align-items:center;margin-top:8px}
+.bar i{display:block;height:18px;border-radius:6px;background:#6b6b73}.bar.mx i{background:#fff}.bar.mx{font-weight:700}
 .bar div{background:var(--card);border-radius:6px}
 .bar b{text-align:left}
 </style>
 <section id="stats" hidden>
-<h1>الإحصائيات</h1>
+<h1>كيف محلك؟</h1>
+<div class="tabs" id="per" style="margin-top:14px"><button data-n="7">آخر 7 أيام</button><button data-n="30">آخر 30 يوم</button></div>
+<div class="hero" id="money"></div>
 <div class="nums" id="nums"></div>
-<h2>حجوزات 7 أيام من اليوم</h2>
+<h2>زبائن ما رجعوا</h2><p class="note" style="margin-top:0">آخر زيارة لهم قبل أكثر من شهر، وما عندهم موعد جاي.</p>
+<div id="lost"></div>
+<h2>متى تزحم؟</h2><p class="note" id="busy" style="margin-top:0"></p>
 <div id="bars"></div>
+<h2>أكثر زبائنك زيارة</h2>
+<div id="best" style="margin-top:10px"></div>
 </section>
 <style>
 label{display:block;font-weight:500;margin-bottom:14px}
@@ -225,6 +235,8 @@ textarea{min-height:130px;resize:vertical}
 <p style="font-weight:500;margin:0 0 6px">مدة الموعد</p>
 <div class="chips" id="durs"></div>
 <p class="note" style="margin:-12px 0 20px">إذا اخترت أكثر من مدة، الزبون يختار اللي يناسبه منها.</p>
+<p style="font-weight:500;margin:0 0 6px">أسعارك بالريال</p>
+<div id="prices" class="two"></div><p class="note" style="margin:-6px 0 20px">تحسب لك دخلك في الإحصائيات. الزبون ما يشوفها.</p>
 <label>رسالة التذكير<textarea id="tpl"></textarea></label>
 <p class="note">التطبيق يبدل [الاسم] و[اليوم] و[الوقت] ببيانات الموعد. التعديلات تنحفظ على طول.</p>
 <button id="reset">رجّع الرسالة الأصلية</button>
@@ -332,7 +344,7 @@ let items=[],shut=[];
 const ACC=[['#ffffff','أبيض'],['#d4a64a','ذهبي'],['#e23b48','أحمر'],['#2f6df6','أزرق'],['#1f9d63','أخضر'],['#8a5a3c','بني']];
 const DUR={30:'نص ساعة',60:'ساعة',120:'ساعتين',180:'3 ساعات'},toMin=t=>t.slice(0,2)*60+ +t.slice(3),toTime=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 const at=m=>m===1440?'12:00 بالليل':clock(toTime(m))+' '+half(toTime(m));
-let conf={shop:'',tpl:TPL,from:10,to:23,durs:[30],pg:{bio:'',logo:'',cover:'',gallery:[],accent:'#ffffff',theme:'dark',insta:'',map_url:''},id:'',slug:''},screen='auth',view='today',edit=null,cur=null,warned='',undo=null,timer;
+let conf={shop:'',tpl:TPL,from:10,to:23,durs:[30],prices:{},pg:{bio:'',logo:'',cover:'',gallery:[],accent:'#ffffff',theme:'dark',insta:'',map_url:''},id:'',slug:''},screen='auth',view='today',edit=null,cur=null,warned='',undo=null,timer;
 const URL_='https://vobppjsfwcrtxrqjiqir.supabase.co',KEY='sb_publishable_mtZmhQ2n1NIz2NdVMZh_QA_SHsmJ15I';
 let step=1,more='',ses=null,known=null,busy=0,refreshing=null;
 try{ses=JSON.parse(localStorage.getItem('barber-ses'))}catch{}
@@ -342,7 +354,7 @@ const take=j=>setSes({a:j.access_token,r:j.refresh_token,x:Date.now()+(j.expires
 async function fresh(){if(ses.x>Date.now())return;refreshing??=post('token?grant_type=refresh_token',{refresh_token:ses.r}).then(take).finally(()=>refreshing=null);
   try{await refreshing}catch(e){if(e.status>=400&&e.status<500)leave();throw e}}
 async function api(path,method='GET',body){await fresh();const q=await fetch(URL_+'/rest/v1/'+path,{method,headers:{apikey:KEY,Authorization:'Bearer '+ses.a,'Content-Type':'application/json',Prefer:'return=representation'},body:body&&JSON.stringify(body)});if(!q.ok)throw Error(q.status);return q.json()}
-const row=a=>({id:a.id,name:a.name,phone:a.phone,date:a.day,time:a.start.slice(0,5),st:a.status,web:a.source==='web',mins:a.mins,mine:a.by_shop});
+const row=a=>({id:a.id,name:a.name,phone:a.phone,date:a.day,time:a.start.slice(0,5),st:a.status,web:a.source==='web',mins:a.mins,mine:a.by_shop,missed:a.missed,price:a.price});
 const back=new URLSearchParams(location.hash.slice(1));let fromMail='';
 if(back.get('access_token')){setSes({a:back.get('access_token'),r:back.get('refresh_token'),x:Date.now()+((+back.get('expires_in')||3600)-60)*1000});fromMail=back.get('type')||'';history.replaceState(null,'',location.pathname)}
 else if(back.get('error_code')||back.get('error')){fromMail='bad';history.replaceState(null,'',location.pathname)}
@@ -354,9 +366,9 @@ async function sync(){if(!ses||busy)return;
   if(nw.length)toast(nw.length===1?`حجز جديد: ${nw[0].name}، ${when(nw[0].date)} ${clock(nw[0].time)}`:`وصلك ${nw.length} حجوزات جديدة`)}
 function showUrl(){$('prev').href=$('prev2').href='/'+conf.slug+'?app'}
 async function enter(){let s=(await api('shops?select=*'))[0];if(!s)s=(await api('shops','POST',{name:'',tpl:TPL}))[0];
-  conf={shop:s.name,tpl:s.tpl||TPL,from:s.open_h,to:s.close_h,durs:s.durations,pg:Object.fromEntries(['bio','logo','cover','gallery','accent','theme','insta','map_url'].map(k=>[k,s[k]])),id:s.id,slug:s.slug,code:s.code};
+  conf={shop:s.name,tpl:s.tpl||TPL,from:s.open_h,to:s.close_h,durs:s.durations,prices:s.prices||{},pg:Object.fromEntries(['bio','logo','cover','gallery','accent','theme','insta','map_url'].map(k=>[k,s[k]])),id:s.id,slug:s.slug,code:s.code};
   $('sname').value=conf.shop;$('tpl').value=conf.tpl;$('from').value=conf.from;$('to').value=conf.to;
-  fillPg();showUrl();
+  fillPg();fillPrices();showUrl();
   if(screen==='auth'||screen==='newpw'){screen=location.hash==='#link'?'link':'home';if(!conf.shop.trim()&&!skipped()){screen='start';step=1;fillStart()}};if(location.hash)history.replaceState(null,'',location.pathname);draw();await sync()}
 const bad=()=>toast('ما انحفظ. شيك على النت وجرب مرة ثانية.');
 async function write(f){busy++;try{return await f()}catch{bad();return null}finally{busy--;sync().catch(()=>{})}}
@@ -382,14 +394,44 @@ function draw(){
   $('durs').innerHTML=Object.keys(DUR).map(k=>`<button data-m="${k}" aria-pressed="${conf.durs.includes(+k)}">${DUR[k]}</button>`).join('');
   const inView=k=>view==='all'||k===day(view==='tom'?1:0);
   const locks=shut.filter(b=>inView(b.day)).map(b=>`<li class="shut"><span>${view==='all'?esc(when(b.day))+'، ':''}${b.from_min===0&&b.to_min===1440?'اليوم كامل مقفل':`مقفل من ${at(b.from_min)} إلى ${at(b.to_min)}`}</span><button data-open="${esc(b.id)}">افتحه</button></li>`).join('');
-  $('list').innerHTML=locks+(live.filter(x=>view==='all'||x.date===day(view==='tom'?1:0)).map(x=>`<li><time>${esc(clock(x.time))}<small>${half(x.time)}<br>${DUR[x.mins]||''}${view==='all'?'<br>'+esc(when(x.date)):''}</small></time>
-<div><b>${esc(x.name)}</b><br><span class="tel">${esc(x.phone)}</span><br><span class="st ${x.st==='new'?'new':''}">${names[x.st]||''}${x.web?'، حجز بنفسه':''}</span></div>
-<div class="acts" data-id="${esc(x.id)}">${x.st==='new'?'<button class="main" data-a="remind">تذكير</button>':x.st==='sent'?'<button class="main" data-a="ok">أكد</button>':''}<button data-a="more" aria-expanded="${more===x.id}">${more===x.id?'أقل':'المزيد'}</button>${more!==x.id?'':`${x.st==='new'?'':'<button data-a="remind">أعد التذكير</button>'}<button data-a="edit">تعديل</button><button data-a="no">الزبون اعتذر</button><button data-a="off" class="danger">ما أقدر</button>`}</div></li>`).join('')||(locks?'':'<li class="empty">ما فيه مواعيد هنا. اضغط "موعد جديد" وأضف أول واحد.</li>'));
-  const n=s=>items.filter(x=>x.st===s).length;
-  $('nums').innerHTML=[['كل الحجوزات',items.length],['أكدوا الحضور',n('ok')],['زبائن اعتذروا',items.filter(x=>x.st==='no'&&!x.mine).length],['بدون تذكير',n('new')]].map(([a,b])=>`<div><b>${b}</b><span>${a}</span></div>`).join('');
-  const w=[0,1,2,3,4,5,6].map(i=>[i?fmt(day(i),{weekday:'long'}):'اليوم',live.filter(x=>x.date===day(i)).length]),mx=Math.max(1,...w.map(x=>x[1]));
-  $('bars').innerHTML=w.map(([a,b])=>`<div class="bar"><span>${a}</span><div><i style="width:${b/mx*100}%"></i></div><b>${b}</b></div>`).join('');
+  $('list').innerHTML=locks+((view==='all'?[...live.filter(x=>!gone(x)),...live.filter(gone).reverse()]:live.filter(x=>x.date===day(view==='tom'?1:0))).map(x=>`<li><time>${esc(clock(x.time))}<small>${half(x.time)}<br>${DUR[x.mins]||''}${view==='all'?'<br>'+esc(when(x.date)):''}</small></time>
+<div><b>${esc(x.name)}</b><br><span class="tel">${esc(x.phone)}</span><br><span class="st ${x.missed||x.st==='new'&&!gone(x)?'new':''}">${x.missed?'ما جا':gone(x)?'خلص الموعد':names[x.st]||''}${x.web?'، حجز بنفسه':''}</span></div>
+<div class="acts" data-id="${esc(x.id)}">${gone(x)?(x.missed?'<button data-a="came" style="flex:1">لا، جا</button>':'<button data-a="miss" style="flex:1">ما جا</button>'):x.st==='new'?'<button class="main" data-a="remind">تذكير</button>':x.st==='sent'?'<button class="main" data-a="ok">أكد</button>':''}<button data-a="more" aria-expanded="${more===x.id}">${more===x.id?'أقل':'المزيد'}</button>${more!==x.id?'':`${x.st==='new'?'':'<button data-a="remind">أعد التذكير</button>'}<button data-a="edit">تعديل</button><button data-a="no">الزبون اعتذر</button><button data-a="off" class="danger">ما أقدر</button>`}</div></li>`).join('')||(locks?'':'<li class="empty">ما فيه مواعيد هنا. اضغط "موعد جديد" وأضف أول واحد.</li>'));
+  if(screen==='stats')drawStats();
 }
+const gone=x=>x.date<day(0)||x.date===day(0)&&toMin(x.time)<=toMin(new Date().toTimeString().slice(0,5));
+const val=x=>x.price??(+conf.prices[x.mins]||0),sar=n=>n.toLocaleString('en-US')+' ريال',who=x=>intl(x.phone)||x.phone;
+const count=(n,one,two,few,many)=>n===1?one:n===2?two:n<=10?n+' '+few:n+' '+many;
+const agoT=n=>n===0?'اليوم':n===1?'أمس':n===2?'قبل يومين':n<=10?`قبل ${n} أيام`:`قبل ${n} يوم`;
+let per=7;
+function drawStats(){
+  all('#per button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===per));
+  const live=items.filter(x=>x.st!=='no'),past=live.filter(gone),done=past.filter(x=>!x.missed),inn=(x,a,b)=>x.date>day(a)&&x.date<=day(b);
+  const cur=done.filter(x=>inn(x,-per,0)),old=done.filter(x=>inn(x,-2*per,-per)),miss=past.filter(x=>x.missed&&inn(x,-per,0)),sum=l=>l.reduce((a,x)=>a+val(x),0);
+  const priced=conf.durs.some(m=>+conf.prices[m]>0)||done.some(x=>x.price>0),m=sum(cur),pm=sum(old),next=sum(live.filter(x=>!gone(x)&&x.date<=day(7))),span=per===7?'الأسبوع اللي قبله':'الشهر اللي قبله';
+  $('money').innerHTML=priced?`<span>دخلك من المواعيد</span><b>${m.toLocaleString('en-US')} <small>ريال</small></b><p>${!old.length?'':m===pm?`نفس ${span}`:`${m>pm?'أكثر':'أقل'} من ${span} بـ ${sar(Math.abs(m-pm))}`}${old.length&&next?'<br>':''}${next?`وعندك مواعيد الأسبوع الجاي بـ ${sar(next)}`:''}</p>`:'<strong style="font-size:20px">كم تدخل من مواعيدك؟</strong><p>حط أسعارك مرة وحدة، والتطبيق يحسب دخلك لحاله.</p><button class="main" id="toprice" style="width:100%;margin-top:14px">حط أسعارك</button>';
+  const seen=new Set(cur.map(who)),first={};done.forEach(x=>{const k=who(x);if(!first[k]||x.date<first[k])first[k]=x.date});const back=[...seen].filter(k=>first[k]<=day(-per)||done.filter(x=>who(x)===k).length>1).length;
+  $('nums').innerHTML=[[cur.length,'حلاقة',cur.length&&priced?`متوسط ${sar(Math.round(m/cur.length))}`:'المواعيد اللي خلصت'],[seen.size?Math.round(back/seen.size*100)+'%':'0%','رجعوا لك',seen.size?`${back} من ${seen.size} زبون`:'زبائن جوك أكثر من مرة'],[miss.length,'ما جوا',miss.length&&priced?`ضاع عليك ${sar(sum(miss))}`:'اضغط "ما جا" على الموعد'],[items.filter(x=>x.st==='no'&&!x.mine&&inn(x,-per,0)).length,'اعتذروا','زبائن ألغوا موعدهم']].map(([a,b,c])=>`<div><b>${a}</b><span>${b}</span><small>${c}</small></div>`).join('');
+  const ppl={};done.forEach(x=>{const p=ppl[who(x)]??={k:who(x),n:0,sum:0,last:'',name:''};p.n++;p.sum+=val(x);if(x.date>=p.last){p.last=x.date;p.name=x.name}});
+  const coming=new Set(live.filter(x=>!gone(x)).map(who)),ago=d=>Math.round((new Date(day(0))-new Date(d))/864e5);
+  const lost=Object.values(ppl).filter(p=>ago(p.last)>30&&ago(p.last)<=180&&!coming.has(p.k)).sort((a,b)=>b.n-a.n||a.last.localeCompare(b.last));
+  const txt=p=>encodeURIComponent(`السلام عليكم ${p.name}، وحشتنا${conf.shop.trim()?' في '+conf.shop.trim():''}. إذا ودك بحلاقة، اختر وقتك من هنا:\nhttps://ustavu.netlify.app/${conf.slug}`);
+  $('lost').innerHTML=lost.length?`<div class="people">${lost.slice(0,8).map(p=>`<div><span><b>${esc(p.name)}</b><small>قبل ${ago(p.last)} يوم، ${count(p.n,'زيارة وحدة','زيارتين','زيارات','زيارة')}</small></span>${intl(p.k)?`<a class="go" target="_blank" rel="noopener" href="https://wa.me/${intl(p.k)}?text=${txt(p)}">راسله</a>`:''}</div>`).join('')}</div>${lost.length>8?`<p class="note">وفيه ${lost.length-8} غيرهم.</p>`:''}`:`<p class="note">${done.length?'ممتاز، ما فيه أحد غاب عنك أكثر من شهر.':'يطلعون هنا لما يكون عندك زبائن سابقين.'}</p>`;
+  const rec=live.filter(x=>x.date>day(-60)&&x.date<=day(0)),NEED=10;
+  if(rec.length<NEED){$('busy').textContent=`نحتاج ${NEED} مواعيد على الأقل عشان نعرف. عندك ${rec.length}.`;$('bars').innerHTML=''}
+  else{const wd=d=>{const[y,mo,dd]=d.split('-');return new Date(y,mo-1,dd).getDay()},D=[0,1,2,3,4,5,6].map(i=>[new Date(2026,1,1+i).toLocaleDateString('ar-SA-u-ca-gregory',{weekday:'long'}),rec.filter(x=>wd(x.date)===i).length]),H={};
+    rec.forEach(x=>{const h=+x.time.slice(0,2);H[h]=(H[h]||0)+1});const mx=Math.max(...D.map(x=>x[1])),mn=Math.min(...D.map(x=>x[1])),hh=+Object.entries(H).sort((a,b)=>b[1]-a[1])[0][0],q=D.filter(x=>x[1]===mn).map(x=>x[0]);
+    $('busy').textContent=`أزحم وقت عندك ${D.find(x=>x[1]===mx)[0]}، وأكثر المواعيد حوالي الساعة ${hour(hh)}. ${q.length<=2?`أهدى ${q.length===1?'يوم':'أيامك'}: ${q.join(' و')}.`:''} (آخر شهرين)`;
+    $('bars').innerHTML=D.map(([a,b])=>`<div class="bar ${b===mx?'mx':''}"><span>${a}</span><div><i style="width:${b/mx*100}%"></i></div><b>${b}</b></div>`).join('')}
+  const best=Object.values(ppl).filter(p=>p.n>1).sort((a,b)=>b.n-a.n||b.sum-a.sum).slice(0,5);
+  $('best').innerHTML=best.length?`<div class="people">${best.map(p=>`<div><span><b>${esc(p.name)}</b><small>آخر زيارة ${agoT(ago(p.last))}</small></span><span style="flex:none;text-align:left">${count(p.n,'زيارة','زيارتين','زيارات','زيارة')}${p.sum?`<small>${sar(p.sum)}</small>`:''}</span></div>`).join('')}</div>`:'<p class="note">يطلعون هنا أول ما يجيك زبون أكثر من مرة.</p>';
+}
+$('per').onclick=e=>{const b=e.target.closest('button');if(b){per=+b.dataset.n;drawStats()}};
+$('money').onclick=e=>{if(e.target.id==='toprice'){go('set');$('prices').scrollIntoView({block:'center'});$('prices').querySelector('input').focus({preventScroll:true})}};
+let pt;
+function fillPrices(){$('prices').innerHTML=conf.durs.map(m=>`<label>${DUR[m]}<input data-p="${m}" id="price${m}" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="مثال: 40" value="${+conf.prices[m]||''}"></label>`).join('')}
+$('prices').oninput=e=>{const i=e.target,v=digits(i.value).replace(/\D/g,'').slice(0,5);i.value=v;const p={...conf.prices};if(+v)p[i.dataset.p]=+v;else delete p[i.dataset.p];conf={...conf,prices:p};clearTimeout(pt);pt=setTimeout(()=>saveShop({prices:conf.prices}),700)};
+const setMiss=(x,missed)=>{items=items.map(i=>i.id===x.id?{...i,missed}:i);draw();return write(()=>api('appointments?id=eq.'+x.id,'PATCH',{missed}))};
 function go(s){if(screen==='page'&&s!=='page'&&pgSaved){if(dirty()){leaveTo=s;$('pdlg').showModal();return}sweep(refs(conf.pg));pgSaved=null}screen=s;$('toast').hidden=true;draw();document.querySelector('main').scrollTop=0}
 function toast(m,old){$('toast').lastElementChild.hidden=!old;$('toast').firstElementChild.textContent=m;undo=old;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,7000)}
 function openForm(x){edit=x&&x.id||null;warned='';$('err').hidden=true;$('ft').textContent=edit?'تعديل الموعد':'موعد جديد';
@@ -403,7 +445,7 @@ const addShut=b=>write(async()=>{const q=await api('blocks','POST',{...b,shop_id
 const openShut=id=>{shut=shut.filter(b=>b.id!==id);draw();return write(()=>api('blocks?id=eq.'+id,'DELETE'))};
 $('mins').innerHTML=Object.keys(DUR).map(k=>`<option value="${k}">${DUR[k]}</option>`).join('');
 $('durs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=+b.dataset.m,has=conf.durs.includes(m);if(has&&conf.durs.length===1)return toast('لازم تبقى مدة وحدة على الأقل');
-  conf={...conf,durs:(has?conf.durs.filter(x=>x!==m):conf.durs.concat(m)).sort((a,b)=>a-b)};draw();saveShop({durations:conf.durs})};
+  conf={...conf,durs:(has?conf.durs.filter(x=>x!==m):conf.durs.concat(m)).sort((a,b)=>a-b)};draw();fillPrices();saveShop({durations:conf.durs})};
 const clink=()=>{const p=intl(cur.phone);$('cwa').hidden=!p;if(p)$('cwa').href='https://wa.me/'+p+'?text='+encodeURIComponent($('ctext').value)};
 function askOff(x){cur=x;$('ckeep').checked=true;$('ctext').value=`السلام عليكم ${x.name}، نعتذر منك، ما نقدر نستقبلك ${when(x.date)} الساعة ${clock(x.time)} ${half(x.time)}. تقدر تختار وقت ثاني يناسبك من هنا:\n${location.origin}/${conf.slug}${conf.shop.trim()?'\n'+conf.shop.trim():''}`;clink();$('cdlg').showModal()}
 async function off(){const x=cur,was=x.st,keep=$('ckeep').checked,f=toMin(x.time);$('cdlg').close();
@@ -520,7 +562,7 @@ $('sname').oninput=$('tpl').oninput=()=>{conf={...conf,shop:$('sname').value,tpl
 $('reset').onclick=()=>{$('tpl').value=TPL;$('tpl').oninput()};
 $('toast').lastElementChild.onclick=()=>{$('toast').hidden=true;undo?.()};
 $('list').onclick=e=>{const o=e.target.closest('[data-open]');if(o){openShut(o.dataset.open);return}const b=e.target.closest('[data-a]');if(!b)return;const x=items.find(i=>i.id===b.parentNode.dataset.id);if(!x)return;
-  const a=b.dataset.a;if(a==='more'){more=more===x.id?'':x.id;return draw()}if(a==='remind')remind(x);else if(a==='edit')openForm(x);else if(a==='ok')setSt(x,'ok');else if(a==='off')askOff(x);
+  const a=b.dataset.a;if(a==='more'){more=more===x.id?'':x.id;return draw()}if(a==='remind')remind(x);else if(a==='edit')openForm(x);else if(a==='ok')setSt(x,'ok');else if(a==='off')askOff(x);else if(a==='miss'){setMiss(x,true);toast('سجلنا إن '+x.name+' ما جا',()=>setMiss(x,false))}else if(a==='came')setMiss(x,false);
   else{const was=x.st;setSt(x,'no');toast(`${x.name} اعتذر، والساعة ${clock(x.time)} صارت فاضية`,()=>setSt(x,was))}};
 $('form').onsubmit=e=>{e.preventDefault();
   const n=$('name').value.trim(),p=$('phone').value.trim(),d=$('date').value,t=$('time').value,mm=+$('mins').value;
@@ -530,7 +572,7 @@ $('form').onsubmit=e=>{e.preventDefault();
   const c=items.find(x=>x.id!==edit&&x.st!=='no'&&x.date===d&&toMin(x.time)<toMin(t)+mm&&toMin(x.time)+x.mins>toMin(t)),k=shut.some(b=>b.day===d&&b.from_min<toMin(t)+mm&&b.to_min>toMin(t));
   if((c||k)&&warned!==d+t+mm){warned=d+t+mm;return fail(`${c?c.name+' عنده موعد بنفس الوقت':'هذا الوقت مقفل'}. اضغط حفظ مرة ثانية إذا تبغاه.`,$('time'))}
   const old=items.find(x=>x.id===edit),moved=!old||old.date!==d||old.time!==t;
-  const b={name:n,phone:digits(p),day:d,start:t,mins:mm,status:moved?'new':old.st},id=edit;
+  const b={name:n,phone:digits(p),day:d,start:t,mins:mm,status:moved?'new':old.st,...(moved?{missed:false}:{})},id=edit;
   $('form').querySelector('.main').disabled=true;
   write(()=>id?api('appointments?id=eq.'+id,'PATCH',b):api('appointments','POST',{...b,shop_id:conf.id})).then(q=>{$('form').querySelector('.main').disabled=false;
     if(!q)return fail('ما انحفظ الموعد. شيك على النت وجرب مرة ثانية.',$('name'));
