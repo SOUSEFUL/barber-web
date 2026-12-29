@@ -24,7 +24,7 @@ button,.go{min-height:44px;border-radius:12px;border:1px solid var(--line);backg
 .main{background:#fff;border-color:#fff;color:#000;font-weight:700}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 main{flex:1;overflow:hidden auto;overscroll-behavior:contain}
-section{max-width:720px;margin:auto;padding:24px 16px 64px}
+section{max-width:720px;margin:auto;padding:24px 16px calc(136px + env(safe-area-inset-bottom,0px))}
 .note{color:var(--soft);font-size:14px;margin:8px 0}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -150,7 +150,7 @@ textarea{min-height:130px;resize:vertical}
 <section id="page" hidden>
 <button id="pback">رجوع</button>
 <h1 style="margin-top:16px">صفحة محلك</h1>
-<p class="note">كل شيء هنا يشوفه زبائنك، وينحفظ على طول. ارفع صور لك حق استخدامها.</p>
+<p class="note">عدل على راحتك. الزبون ما يشوف التعديلات إلا بعد ما تضغط "تم" آخر الصفحة. ارفع صور لك حق استخدامها.</p>
 <h2>صورة الغلاف</h2><div class="pic" id="pcover"></div>
 <div class="row"><span class="go up">اختر صورة<input type="file" accept="image/*" id="fcover" aria-label="اختر صورة الغلاف"></span><button id="xcover" style="margin-top:8px">شيلها</button></div>
 <h2>صورتك أو شعار المحل</h2><div class="pic" id="plogo"></div>
@@ -164,7 +164,8 @@ textarea{min-height:130px;resize:vertical}
 <label>حساب الانستقرام<input id="insta" dir="ltr" maxlength="60" autocapitalize="none" autocomplete="off" placeholder="salon.ali"></label>
 <label>رابط الموقع في قوقل ماب<input id="map" type="url" dir="ltr" autocomplete="off" placeholder="https://maps.app.goo.gl/..."></label>
 <p class="err" id="pgerr" role="alert" hidden></p>
-<a class="go main" id="prev2" style="width:100%">شوف صفحة الزبون</a>
+<button class="main" id="pdone" style="width:100%;min-height:54px;font-size:18px">تم</button>
+<a class="go" id="prev2" style="width:100%;margin-top:8px">شوف صفحة الزبون</a>
 </section>
 <section id="set" hidden>
 <h1>الإعدادات</h1>
@@ -177,20 +178,26 @@ textarea{min-height:130px;resize:vertical}
 <label>رسالة التذكير<textarea id="tpl"></textarea></label>
 <p class="note">التطبيق يبدل [الاسم] و[اليوم] و[الوقت] ببيانات الموعد. التعديلات تنحفظ على طول.</p>
 <button id="reset">رجّع الرسالة الأصلية</button>
-<button id="out" class="danger">تسجيل خروج</button>
+<button id="out">تسجيل خروج</button>
+<button id="del" class="danger" style="border:0">حذف الحساب</button>
 </section>
 </main>
 <style>
-nav{flex:none;padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);position:relative;z-index:1;display:flex;background:#0a0a0b;border-top:1px solid var(--line);justify-content:center}
-nav button{flex:1;max-width:170px;flex-direction:column;border:0;border-radius:0;min-height:64px;font-size:13px;color:var(--soft);gap:2px;padding:8px 2px}
+nav{--glass:#1c1c1fa8;position:fixed;z-index:1;inset-inline:max(12px,calc(50% - 230px));bottom:max(12px,calc(env(safe-area-inset-bottom,0px) - 6px));display:flex;padding:6px}
+nav::before,.hub::before{content:"";position:absolute;z-index:-1;background:linear-gradient(180deg,#ffffff24,#ffffff08 45%,#ffffff12),var(--glass);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid #ffffff2e}
+nav::before{inset:0;border-radius:36px;box-shadow:inset 0 1px 0 #ffffff3d,inset 0 -1px 0 #ffffff14,0 10px 34px #000a}
+nav button{flex:1;flex-direction:column;border:0;border-radius:28px;min-height:58px;font-size:12px;color:#d0d0d6;gap:2px;padding:6px 0;white-space:nowrap}
 nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-nav button[aria-current=page]{color:#fff;font-weight:700}
+nav button[aria-current=page]{color:#fff;font-weight:700;background:#ffffff26}
 nav :focus-visible{outline-offset:-4px}
 .hub{flex:0 0 88px;position:relative}
-.hub::before{content:"";position:absolute;top:-25px;left:0;width:88px;height:88px;border-radius:50%;background:#0a0a0b;border:1px solid var(--line);clip-path:inset(0 0 calc(100% - 25px) 0)}
-nav #open{position:absolute;top:-16px;left:12px;width:64px;height:64px;min-height:0;padding:0;border-radius:50%;background:#fff;color:#000}
-nav #open svg{width:50px;height:50px;stroke:none}
-nav #open[aria-current=page]{box-shadow:0 0 0 3px #0a0a0b,0 0 0 5px #fff}
+.hub::before{top:-31px;left:-3px;width:94px;height:94px;border-radius:50%;clip-path:inset(0 0 calc(100% - 25px) 0)}
+nav #open{position:absolute;top:-22px;left:6px;width:76px;height:76px;min-height:0;padding:0;border-radius:50%;background:#fff;color:#000;box-shadow:0 4px 16px #0008}
+@media(max-width:350px){nav button{font-size:10.500px}.hub{flex-basis:80px}.hub::before{left:-7px}nav #open{left:2px}}
+@media(prefers-reduced-transparency:reduce){nav{--glass:#1c1c1f}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){nav{--glass:#1c1c1f}}
+nav #open svg{width:60px;height:60px;stroke:none}
+nav #open[aria-current=page]{background:#fff;box-shadow:0 0 0 3px #1c1c1f,0 0 0 5px #fff}
 nav #open:focus-visible{outline-offset:3px}
 </style>
 <nav aria-label="القائمة">
@@ -210,7 +217,7 @@ dialog h2{margin-bottom:14px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 auto}
 .err{color:var(--red);font-weight:500;margin:0 0 12px}
-#toast{position:fixed;inset-inline:16px;bottom:calc(104px + env(safe-area-inset-bottom,0px));max-width:440px;margin:auto;background:#fff;color:#000;border-radius:14px;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#toast{position:fixed;inset-inline:16px;bottom:calc(116px + env(safe-area-inset-bottom,0px));max-width:440px;margin:auto;background:#fff;color:#000;border-radius:14px;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 #toast button{border-color:#000}
 </style>
 <dialog id="dlg" aria-labelledby="ft"><form id="form" novalidate>
@@ -234,6 +241,18 @@ dialog h2{margin-bottom:14px}
 <label class="check"><input id="ckeep" type="checkbox" checked>خل الوقت مقفل، ما أحد يحجزه</label>
 <div class="row"><a class="go main" id="cwa" target="_blank" rel="noopener">إلغاء وفتح الواتساب</a><button id="cno">إلغاء بدون رسالة</button><button id="cback">رجوع</button></div>
 </dialog>
+<dialog id="pdlg" aria-labelledby="pt">
+<h2 id="pt">عندك تعديلات ما انحفظت</h2>
+<div class="row"><button class="main" id="psave">احفظها</button><button id="pdrop" class="danger">تجاهلها</button><button id="pstay">كمل التعديل</button></div>
+</dialog>
+<dialog id="ddlg" aria-labelledby="dt"><form id="dform" novalidate>
+<h2 id="dt">حذف الحساب</h2>
+<p style="margin:0 0 10px">تنتقل لمحل ثاني؟ <b>ما تحتاج تحذف.</b> غير اسم المحل وصوره، وحجوزاتك والباركود يبقون معك.</p>
+<p style="margin:0 0 14px" id="dwarn"></p>
+<label>اكتب كلمة <b>حذف</b> للتأكيد<input id="dword" autocomplete="off"></label>
+<p class="err" id="derr" role="alert" hidden></p>
+<div class="row"><button type="button" class="main" id="dback">رجوع</button><button class="danger" id="dgo" disabled>احذف حسابي نهائيًا</button></div>
+</form></dialog>
 <dialog id="ldlg" aria-labelledby="lt"><form id="lform" novalidate>
 <h2 id="lt">قفل وقت</h2>
 <label>اليوم<input id="lday" type="date"></label>
@@ -287,7 +306,7 @@ function showUrl(){$('prev').href=$('prev2').href='/'+conf.slug+'?app'}
 async function enter(){let s=(await api('shops?select=*'))[0];if(!s)s=(await api('shops','POST',{name:'',tpl:TPL}))[0];
   conf={shop:s.name,tpl:s.tpl||TPL,from:s.open_h,to:s.close_h,durs:s.durations,pg:Object.fromEntries(['bio','logo','cover','gallery','accent','theme','insta','map_url'].map(k=>[k,s[k]])),id:s.id,slug:s.slug,code:s.code};
   $('sname').value=conf.shop;$('tpl').value=conf.tpl;$('from').value=conf.from;$('to').value=conf.to;
-  $('bio').value=conf.pg.bio;$('insta').value=conf.pg.insta;$('map').value=conf.pg.map_url;showUrl();
+  fillPg();showUrl();
   if(screen==='auth'||screen==='newpw'){screen=location.hash==='#link'?'link':'home';if(!conf.shop.trim()&&!skipped()){screen='start';step=1;fillStart()}};if(location.hash)history.replaceState(null,'',location.pathname);draw();await sync()}
 const bad=()=>toast('ما انحفظ. شيك على النت وجرب مرة ثانية.');
 async function write(f){busy++;try{return await f()}catch{bad();return null}finally{busy--;sync().catch(()=>{})}}
@@ -321,7 +340,7 @@ function draw(){
   const w=[0,1,2,3,4,5,6].map(i=>[i?fmt(day(i),{weekday:'long'}):'اليوم',live.filter(x=>x.date===day(i)).length]),mx=Math.max(1,...w.map(x=>x[1]));
   $('bars').innerHTML=w.map(([a,b])=>`<div class="bar"><span>${a}</span><div><i style="width:${b/mx*100}%"></i></div><b>${b}</b></div>`).join('');
 }
-function go(s){screen=s;$('toast').hidden=true;draw();document.querySelector('main').scrollTop=0}
+function go(s){if(screen==='page'&&s!=='page'&&pgSaved){if(dirty()){leaveTo=s;$('pdlg').showModal();return}sweep(refs(conf.pg));pgSaved=null}screen=s;$('toast').hidden=true;draw();document.querySelector('main').scrollTop=0}
 function toast(m,old){$('toast').lastElementChild.hidden=!old;$('toast').firstElementChild.textContent=m;undo=old;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,7000)}
 function openForm(x){edit=x&&x.id||null;warned='';$('err').hidden=true;$('ft').textContent=edit?'تعديل الموعد':'موعد جديد';
   $('name').value=x?x.name:'';$('phone').value=x?x.phone:'';$('date').value=x?x.date:day(view==='tom'?1:0);$('time').value=x?x.time:'17:00';$('mins').value=x&&x.mins||conf.durs[0];$('dlg').showModal()}
@@ -358,28 +377,48 @@ $('from').innerHTML=[...Array(24).keys()].map(h=>`<option value="${h}">${hour(h)
 $('to').innerHTML=[...Array(24).keys()].map(h=>`<option value="${h+1}">${hour(h+1)}</option>`).join('');
 const saveShop=b=>write(()=>api('shops?id=eq.'+conf.id,'PATCH',b));
 $('from').onchange=$('to').onchange=()=>{const f=+$('from').value,t=+$('to').value,m=t<=f;$('lerr').textContent='وقت الإقفال لازم يكون بعد وقت الفتح، فما انحفظ التغيير.';$('lerr').hidden=!m;if(!m){conf={...conf,from:f,to:t};saveShop({open_h:f,close_h:t})}};
-const savePg=b=>{conf={...conf,pg:{...conf.pg,...b}};draw();return saveShop(b)};
+let pgSaved=null,ups=[],leaveTo='';
+const refs=p=>[p.cover,p.logo,...p.gallery].filter(Boolean),dirty=()=>!!pgSaved&&JSON.stringify(pgSaved)!==JSON.stringify(conf.pg);
+const savePg=b=>{conf={...conf,pg:{...conf.pg,...b}};draw();return true};
+const sweep=keep=>{for(const p of new Set([...refs(pgSaved),...ups]))if(!keep.includes(p))store('DELETE',p).catch(()=>{});ups=[]};
+const fillPg=()=>{$('bio').value=conf.pg.bio;$('insta').value=conf.pg.insta;$('map').value=conf.pg.map_url};
+async function donePg(){if(!$('pgerr').hidden){$('pgerr').scrollIntoView({block:'center'});return false}
+  const p={...conf.pg,bio:conf.pg.bio.trim()};$('pdone').disabled=true;
+  const ok=!dirty()||await write(()=>api('shops?id=eq.'+conf.id,'PATCH',p));$('pdone').disabled=false;if(!ok)return false;
+  sweep(refs(p));conf={...conf,pg:p};pgSaved=null;return true}
 const perr=m=>{$('pgerr').textContent=m;$('pgerr').hidden=!m};
 const shrink=async(file,max,square)=>{const u=URL.createObjectURL(file);try{const im=new Image();im.src=u;await im.decode();let w=im.naturalWidth,h=im.naturalHeight,sx=0,sy=0;if(square){const m=Math.min(w,h);sx=(w-m)/2;sy=(h-m)/2;w=h=m}
   for(const q of[.84,.7,.5]){const k=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,sx,sy,w,h,0,0,c.width,c.height);
     const b=await new Promise(r=>c.toBlob(r,'image/jpeg',q));if(b&&b.size<1500000)return b}throw Error('big')}finally{URL.revokeObjectURL(u)}};
 async function store(method,path,body){await fresh();const q=await fetch(URL_+'/storage/v1/object/shop/'+path,{method,headers:{apikey:KEY,Authorization:'Bearer '+ses.a,...(body?{'Content-Type':'image/jpeg','cache-control':'max-age=31536000'}:{})},body});if(!q.ok)throw Error(q.status)}
-const drop=p=>p&&store('DELETE',p).catch(()=>{});
 async function upload(file,max,square){toast('نرفع الصورة...');let b;try{b=await shrink(file,max,square)}catch{toast('ما قدرنا نفتح هذي الصورة. جرب صورة ثانية.');return ''}
   const p=conf.id+'/'+[...crypto.getRandomValues(new Uint8Array(10))].map(x=>x.toString(16).padStart(2,'0')).join('')+'.jpg';
-  try{await store('POST',p,b);return p}catch{toast('ما انرفعت الصورة. شيك على النت وجرب مرة ثانية.');return ''}}
+  try{await store('POST',p,b);ups.push(p);return p}catch{toast('ما انرفعت الصورة. شيك على النت وجرب مرة ثانية.');return ''}}
 for(const[k,m,s]of[['cover',1600,false],['logo',500,true]]){
-  $('f'+k).onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const p=await upload(f,m,s);if(!p)return;const old=conf.pg[k];if(await savePg({[k]:p})){drop(old);toast('انحفظت الصورة')}else{conf.pg[k]=old;drop(p);draw()}};
-  $('x'+k).onclick=async()=>{const old=conf.pg[k];if(await savePg({[k]:''}))drop(old);else{conf.pg[k]=old;draw()}}}
-$('fgal').onchange=async e=>{const fs=[...e.target.files].slice(0,8-conf.pg.gallery.length);e.target.value='';for(const f of fs){const p=await upload(f,1200,false);if(!p)return;const old=conf.pg.gallery;if(!await savePg({gallery:old.concat(p)})){conf.pg.gallery=old;drop(p);draw();return}}if(fs.length)toast('انحفظت الصور')};
-$('pgal').onclick=async e=>{const b=e.target.closest('[data-g]');if(!b)return;const old=conf.pg.gallery,p=old[+b.dataset.g];if(await savePg({gallery:old.filter(x=>x!==p)}))drop(p);else{conf.pg.gallery=old;draw()}};
+  $('f'+k).onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const p=await upload(f,m,s);if(!p)return;if(savePg({[k]:p})){toast('انضافت الصورة')}};
+  $('x'+k).onclick=async()=>{savePg({[k]:''})}}
+$('fgal').onchange=async e=>{const fs=[...e.target.files].slice(0,8-conf.pg.gallery.length);e.target.value='';for(const f of fs){const p=await upload(f,1200,false);if(!p)return;savePg({gallery:conf.pg.gallery.concat(p)})}if(fs.length)toast('انضافت الصور')};
+$('pgal').onclick=async e=>{const b=e.target.closest('[data-g]');if(!b)return;const old=conf.pg.gallery,p=old[+b.dataset.g];savePg({gallery:old.filter(x=>x!==p)})};
 $('acc').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)savePg({accent:b.dataset.c})});
 $('acc').addEventListener('change',e=>{if(e.target.id==='cc')savePg({accent:e.target.value.toLowerCase()})});
 $('thm').onclick=e=>{const b=e.target.closest('button');if(b)savePg({theme:b.dataset.k})};
-let bt;$('bio').oninput=()=>{conf.pg.bio=$('bio').value;clearTimeout(bt);bt=setTimeout(()=>saveShop({bio:conf.pg.bio.trim()}),700)};
+$('bio').oninput=()=>{conf={...conf,pg:{...conf.pg,bio:$('bio').value}}};
 $('insta').onchange=()=>{const v=$('insta').value.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/^@/,'').replace(/[/?].*$/,'');if(!/^[A-Za-z0-9._]{0,30}$/.test(v))return perr('حساب الانستقرام مو صحيح. اكتب الاسم بس، مثل salon.ali');perr('');$('insta').value=v;savePg({insta:v})};
 $('map').onchange=()=>{const v=($('map').value.match(/https:\/\/\S+/)||[''])[0]||$('map').value.trim();if(v&&!/^https:\/\/(maps\.app\.goo\.gl|goo\.gl|maps\.google\.com|(www\.)?google\.com(\.sa)?|maps\.apple\.com|maps\.apple)\//.test(v)||v.length>600)return perr('انسخ رابط الموقع من قوقل ماب أو خرائط أبل: مشاركة، ثم نسخ الرابط');perr('');$('map').value=v;savePg({map_url:v})};
-$('design').onclick=()=>go('page');$('pback').onclick=()=>go('link');
+$('design').onclick=()=>{pgSaved=structuredClone(conf.pg);ups=[];perr('');fillPg();go('page')};$('pback').onclick=()=>go('link');
+$('pdone').onclick=async()=>{if(await donePg()){go('link');toast('انحفظت التعديلات، وصارت عند زبائنك')}};
+$('prev2').onclick=e=>{if(dirty()){e.preventDefault();toast('اضغط "تم" أول عشان تطلع تعديلاتك في صفحة الزبون')}};
+$('psave').onclick=async()=>{$('pdlg').close();const to=leaveTo;if(await donePg()){go(to);toast('انحفظت التعديلات')}};
+$('pdrop').onclick=()=>{$('pdlg').close();sweep(refs(pgSaved));conf={...conf,pg:pgSaved};pgSaved=null;fillPg();perr('');go(leaveTo)};
+$('pstay').onclick=()=>$('pdlg').close();
+$('del').onclick=()=>{const n=items.filter(x=>x.st!=='no'&&x.date>=day(0)).length;$('dwarn').textContent=(n?`عندك ${n} من المواعيد الجاية، وزبائنها ما راح يوصلهم خبر. `:'')+'إذا حذفت الحساب تنمسح كل حجوزاتك وصورك، ويوقف الباركود المطبوع. وما نقدر نرجعها.';$('dword').value='';$('dgo').disabled=true;$('derr').hidden=true;$('ddlg').showModal()};
+$('dword').oninput=()=>$('dgo').disabled=$('dword').value.trim()!=='حذف';$('dback').onclick=()=>$('ddlg').close();
+$('dform').onsubmit=async e=>{e.preventDefault();if($('dword').value.trim()!=='حذف')return;$('dgo').disabled=$('dback').disabled=true;$('derr').hidden=true;busy++;
+  try{await fresh();const h={apikey:KEY,Authorization:'Bearer '+ses.a,'Content-Type':'application/json'},l=await fetch(URL_+'/storage/v1/object/list/shop',{method:'POST',headers:h,body:JSON.stringify({prefix:conf.id,limit:100})});if(!l.ok)throw Error(l.status);
+    for(const f of await l.json())await store('DELETE',conf.id+'/'+f.name);
+    const q=await fetch(URL_+'/rest/v1/rpc/delete_my_account',{method:'POST',headers:h,body:'{}'});if(!q.ok)throw Error(q.status);
+    try{localStorage.removeItem('ustavu-later')}catch{}$('ddlg').close();$('email').value=$('pass').value='';leave();toast('انحذف حسابك')}
+  catch{$('derr').textContent='ما اكتمل الحذف. شيك على النت وجرب مرة ثانية.';$('derr').hidden=false;$('dgo').disabled=false}finally{busy--;$('dback').disabled=false}};
 const CODE=()=>'https://ustavu.netlify.app/q/'+conf.code;
 let posterKey='',posterBlob=null;
 async function poster(){const key=[conf.code,conf.shop,conf.pg.logo].join('|');if(!conf.code||key===posterKey)return;posterKey=key;posterBlob=null;$('print').disabled=true;
