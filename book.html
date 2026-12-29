@@ -25,6 +25,8 @@ label{display:block;font-weight:500;margin-bottom:14px}
 [aria-pressed=true]{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:700}
 .times button:disabled{background:none;color:var(--soft);cursor:not-allowed;line-height:1.25}
 .times s,.times small{display:block}.times small{font-size:13px}
+#near{width:100%;margin-top:18px;min-height:54px;border-color:var(--ac);font-weight:700}
+#forget{border:0;background:none;color:var(--soft);min-height:44px;padding:0;margin:-8px 0 8px}
 #go{width:100%;background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:700;font-size:18px;min-height:54px}#go:disabled{opacity:.5}
 #back{position:fixed;z-index:5;top:calc(12px + env(safe-area-inset-top,0px));inset-inline-start:16px;display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;background:#000;border:1px solid #fff6;border-radius:12px;color:#fff;text-decoration:none;font-weight:500}
 #cover{display:block;width:100%;height:min(46vw,260px);object-fit:cover}
@@ -49,11 +51,13 @@ label{display:block;font-weight:500;margin-bottom:14px}
 <p id="bio" hidden></p><div id="links" hidden></div><div id="gal" tabindex="0" aria-label="صور المحل" hidden></div></div>
 <form id="f" novalidate hidden>
 <div id="dbox" hidden><h2>مدة الموعد</h2><div class="times" id="durs"></div></div>
+<button type="button" id="near" hidden></button>
 <h2>اختر اليوم</h2><div class="days" id="days"></div>
 <h2>اختر الوقت</h2><div class="times" id="times"></div>
-<h2>بياناتك</h2>
+<h2 id="you">بياناتك</h2>
 <label>الاسم<input id="name" maxlength="60" autocomplete="name"></label>
 <label>رقم الجوال<input id="phone" type="tel" dir="ltr" placeholder="05XXXXXXXX" autocomplete="tel"></label>
+<button type="button" id="forget" hidden>مو أنت؟ امسح البيانات المحفوظة</button>
 <p class="err" id="err" role="alert" hidden></p>
 <button id="go">احجز</button>
 </form>
@@ -62,7 +66,8 @@ label{display:block;font-weight:500;margin-bottom:14px}
 <script>
 {
 const URL_='https://vobppjsfwcrtxrqjiqir.supabase.co',KEY='sb_publishable_mtZmhQ2n1NIz2NdVMZh_QA_SHsmJ15I';
-const $=i=>document.getElementById(i),slug=(new URLSearchParams(location.search).get('s')||location.pathname.replace(/^\/|\/$/g,'')).toLowerCase();
+const $=i=>document.getElementById(i);
+let slug=(new URLSearchParams(location.search).get('s')||location.pathname.replace(/^\/|\/$/g,'')).toLowerCase();
 const rpc=async(f,b)=>{const r=await fetch(`${URL_}/rest/v1/rpc/${f}`,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(b)});if(!r.ok)throw Error(r.status);return r.json()};
 const pad=n=>String(n).padStart(2,'0');
 const add=(s,n)=>{const[y,m,d]=s.split('-');return new Date(Date.UTC(y,m-1,+d+n)).toISOString().slice(0,10)};
@@ -80,9 +85,13 @@ function draw(){
   $('durs').innerHTML=S.durations.map(m=>`<button type="button" data-m="${m}" aria-pressed="${m===M}">${DUR[m]}</button>`).join('');
   const days=[0,1,2,3,4,5,6].map(n=>add(S.today,n)).filter(d=>slots(d).length);if(!days.includes(D)){D=days.find(d=>slots(d).some(x=>!x.busy))||days[0];T=''}
   const l=slots(D);if(!l.some(x=>x.t===T&&!x.busy))T='';
+  let near=null;for(const d of days){const x=slots(d).find(x=>!x.busy);if(x){near={d,t:x.t};break}}
+  $('near').hidden=!near;if(near){$('near').textContent=`أقرب موعد: ${near.d===S.today?'اليوم':near.d===add(S.today,1)?'بكرة':dn(near.d,{weekday:'long'})} ${clock(near.t)}`;$('near').setAttribute('aria-pressed',near.d===D&&near.t===T);$('near').onclick=()=>{D=near.d;T=near.t;err('');draw();$('you').scrollIntoView({block:'start'})}}
   $('days').innerHTML=days.map(d=>`<button type="button" data-d="${d}" aria-pressed="${d===D}">${d===S.today?'اليوم':d===add(S.today,1)?'بكرة':dn(d,{weekday:'long',day:'numeric'})}</button>`).join('');
   $('times').innerHTML=l.map(x=>x.busy?`<button type="button" disabled><s>${clock(x.t)}</s><small>${x.busy}</small></button>`:`<button type="button" data-t="${x.t}" aria-pressed="${x.t===T}">${clock(x.t)}</button>`).join('');
 }
+const ME='ustavu-me';try{const m=JSON.parse(localStorage.getItem(ME));if(m){$('name').value=m.n;$('phone').value=m.p;$('forget').hidden=false}}catch{}
+$('forget').onclick=()=>{try{localStorage.removeItem(ME)}catch{}$('name').value=$('phone').value='';$('forget').hidden=true;$('name').focus()};
 let seen='';
 function look(){const k=JSON.stringify([S.name,S.bio,S.logo,S.cover,S.gallery,S.accent,S.theme,S.insta,S.map]);if(k===seen)return;seen=k;
   const img=p=>URL_+'/storage/v1/object/public/shop/'+encodeURI(p),lum=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
@@ -92,18 +101,18 @@ function look(){const k=JSON.stringify([S.name,S.bio,S.logo,S.cover,S.gallery,S.
   $('shop').textContent=S.name?'احجز عند '+S.name:'احجز موعدك';$('bio').textContent=S.bio;$('bio').hidden=!S.bio;
   $('links').replaceChildren(...[[S.map,'موقعنا'],[S.insta&&'https://instagram.com/'+S.insta,'انستقرام']].filter(x=>x[0]).map(([h,t])=>{const a=document.createElement('a');a.href=h;a.target='_blank';a.rel='noopener';a.textContent=t;return a}));$('links').hidden=!S.map&&!S.insta;
   $('gal').replaceChildren(...S.gallery.map(p=>{const i=new Image();i.src=img(p);i.alt='';i.loading='lazy';return i}));$('gal').hidden=!S.gallery.length;$('head').hidden=false}
-async function load(){S=await rpc('shop_info',{p_slug:slug});if(!S)throw Error('none');look();draw();$('wait').hidden=true;$('f').hidden=false}
+async function load(){const q=/^q\/([a-z0-9]{8})$/.exec(slug);if(q){const s=await rpc('shop_by_code',{p_code:q[1]});if(!s)throw Error('none');slug=s}S=await rpc('shop_info',{p_slug:slug});if(!S)throw Error('none');look();draw();$('wait').hidden=true;$('f').hidden=false}
 $('f').addEventListener('click',e=>{const b=e.target.closest('[data-d],[data-t],[data-m]');if(!b)return;if(b.dataset.m){M=+b.dataset.m;err('');return draw()}if(b.dataset.d){D=b.dataset.d;T=''}else T=b.dataset.t;err('');draw()});
 $('f').onsubmit=async e=>{e.preventDefault();
   let p=$('phone').value.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/\D/g,'').replace(/^00/,'').replace(/^0?5/,'9665');const n=$('name').value.trim();
   if(!T)return err('اختر الوقت أول');if(!n)return err('اكتب اسمك');if(!/^9665\d{8}$/.test(p))return err('الرقم مو صحيح. اكتبه كذا: 05 وبعدها 8 أرقام');
   err('');$('go').disabled=true;
   try{const r=await rpc('book',{p_slug:slug,p_name:n,p_phone:p,p_day:D,p_time:T,p_mins:M});
-    if(r==='ok'){$('what').textContent=`${dn(D,{weekday:'long',day:'numeric',month:'long'})}، ${clock(T)}`;$('f').hidden=$('gal').hidden=true;$('shop').hidden=true;$('bio').hidden=true;$('done').hidden=false;scrollTo(0,0);return}
+    if(r==='ok'){try{localStorage.setItem(ME,JSON.stringify({n,p:'0'+p.slice(3)}))}catch{}$('what').textContent=`${dn(D,{weekday:'long',day:'numeric',month:'long'})}، ${clock(T)}`;$('f').hidden=$('gal').hidden=true;$('shop').hidden=true;$('bio').hidden=true;$('done').hidden=false;scrollTo(0,0);return}
     if(r==='taken'||r==='bad_time'){await load();err('هذا الوقت راح قبل شوي. اختر وقت ثاني.')}
     else err({too_many:'عندك حجزين بهذا الرقم. كلم المحل إذا تبغى زيادة.',busy:'فيه ضغط على الحجوزات الآن. جرب بعد شوي.'}[r]||'ما انحجز الموعد. تأكد من بياناتك وجرب مرة ثانية.');
   }catch{err('ما قدرنا نتأكد من الحجز. شيك على النت وجرب مرة ثانية.')}finally{$('go').disabled=false}};
-load().catch(e=>{$('wait').textContent=e.message==='none'?'الرابط مو صحيح. اطلب الرابط من المحل.':'ما قدرنا نفتح المواعيد. شيك على النت وحدّث الصفحة.'});
+load().catch(e=>{$('wait').textContent=e.message==='none'?'هذا الباركود أو الرابط مو صحيح. اسأل المحل.':'ما قدرنا نفتح المواعيد. شيك على النت وحدّث الصفحة.'});
 setInterval(()=>{if(!document.hidden&&!$('f').hidden)load().catch(()=>{})},30000);
 }
 </script>
