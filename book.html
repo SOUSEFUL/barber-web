@@ -26,9 +26,10 @@ label{display:block;font-weight:500;margin-bottom:14px}
 .times button:disabled{background:none;color:var(--soft);cursor:not-allowed;line-height:1.25}
 .times s,.times small{display:block}.times small{font-size:13px}
 #go{width:100%;background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:700;font-size:18px;min-height:54px}#go:disabled{opacity:.5}
-#back{display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;margin-bottom:20px;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;font-weight:500}
+#back{position:fixed;z-index:5;top:calc(12px + env(safe-area-inset-top,0px));inset-inline-start:16px;display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;background:#000;border:1px solid #fff6;border-radius:12px;color:#fff;text-decoration:none;font-weight:500}
 #cover{display:block;width:100%;height:min(46vw,260px);object-fit:cover}
 #logo{display:block;width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--bg);margin-bottom:12px}
+#back:not([hidden])~#cover[hidden]~main{padding-top:76px}
 #cover:not([hidden])~main #logo{margin-top:-76px;position:relative}
 #bio{white-space:pre-line;overflow-wrap:anywhere;margin:-10px 0 14px}
 #links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}#links a{display:inline-flex;align-items:center;min-height:44px;padding:4px 16px;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;font-weight:500}
@@ -39,9 +40,9 @@ label{display:block;font-weight:500;margin-bottom:14px}
 </style>
 </head>
 <body>
+<a id="back" href="/#link" hidden>رجوع للتطبيق</a>
 <img id="cover" alt="" hidden>
 <main>
-<a id="back" href="/#link" hidden>رجوع للتطبيق</a>
 <p id="wait">لحظة، نجيب المواعيد...</p>
 <div id="head" hidden><img id="logo" alt="" hidden>
 <h1 id="shop">احجز موعدك</h1>
