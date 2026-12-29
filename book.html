@@ -38,6 +38,11 @@ label{display:block;font-weight:500;margin-bottom:14px}
 #gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory}#gal img{flex:none;height:150px;max-width:80%;border-radius:12px;object-fit:cover;scroll-snap-align:start}
 .err{color:var(--err);font-weight:500}
 #done{text-align:center;padding-top:6vh}#done b{display:block;font-size:26px;margin:8px 0}
+
+/* press feedback */
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .22s cubic-bezier(.3,1.7,.5,1),filter .22s,background-color .15s}
+button:active:not(:disabled),#links a:active,#back:active{transform:scale(.94);filter:brightness(.72);transition-duration:.05s}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -66,6 +71,8 @@ label{display:block;font-weight:500;margin-bottom:14px}
 <script>
 {
 const URL_='https://vobppjsfwcrtxrqjiqir.supabase.co',KEY='sb_publishable_mtZmhQ2n1NIz2NdVMZh_QA_SHsmJ15I';
+document.addEventListener('touchstart',()=>{},{passive:true});
+document.addEventListener('click',e=>{if(e.target.closest('button'))try{navigator.vibrate?.(8)}catch{}},true);
 const $=i=>document.getElementById(i);
 let slug=(new URLSearchParams(location.search).get('s')||location.pathname.replace(/^\/|\/$/g,'')).toLowerCase();
 const rpc=async(f,b)=>{const r=await fetch(`${URL_}/rest/v1/rpc/${f}`,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(b)});if(!r.ok)throw Error(r.status);return r.json()};
