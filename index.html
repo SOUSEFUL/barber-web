@@ -189,7 +189,7 @@ async function enter(){let s=(await api('shops?select=*'))[0];if(!s)s=(await api
   conf={shop:s.name,tpl:s.tpl||TPL,from:s.open_h,to:s.close_h,id:s.id,slug:s.slug};
   $('sname').value=conf.shop;$('tpl').value=conf.tpl;$('from').value=conf.from;$('to').value=conf.to;
   showUrl();
-  if(screen==='auth')screen=location.hash==='#link'?'link':'home';draw();await sync()}
+  if(screen==='auth')screen=location.hash==='#link'?'link':'home';if(location.hash)history.replaceState(null,'',location.pathname);draw();await sync()}
 const bad=()=>toast('ما انحفظ. شيك على النت وجرب مرة ثانية.');
 async function write(f){busy++;try{return await f()}catch{bad();return null}finally{busy--;sync().catch(()=>{})}}
 const names={new:'ما انرسل تذكير',sent:'انرسل، ننتظر رده',ok:'أكد الحضور'};
