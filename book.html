@@ -36,6 +36,7 @@ label{display:block;font-weight:500;margin-bottom:14px}
 <p id="wait">لحظة، نجيب المواعيد...</p>
 <form id="f" novalidate hidden>
 <h1 id="shop">احجز موعدك</h1>
+<div id="dbox" hidden><h2>مدة الموعد</h2><div class="times" id="durs"></div></div>
 <h2>اختر اليوم</h2><div class="days" id="days"></div>
 <h2>اختر الوقت</h2><div class="times" id="times"></div>
 <h2>بياناتك</h2>
@@ -57,23 +58,27 @@ const dn=(s,o)=>new Date(s+'T00:00:00Z').toLocaleDateString('ar-SA-u-ca-gregory-
 const clock=t=>(t.slice(0,2)%12||12)+t.slice(2)+(+t.slice(0,2)<12?' ص':' م');
 const mins=t=>t.slice(0,2)*60+ +t.slice(3);
 $('back').hidden=!new URLSearchParams(location.search).has('app');
-let S=null,D='',T='';
-const slots=d=>{const o=[];for(let h=S.open;h<S.close;h++)for(const m of['00','30']){const t=pad(h)+':'+m;if(d!==S.today||t>S.now)o.push({t,busy:S.busy.some(b=>b.d===d&&Math.abs(mins(b.t)-mins(t))<30)})}return o};
+const DUR={30:'نص ساعة',60:'ساعة',120:'ساعتين',180:'3 ساعات'};
+let S=null,D='',T='',M=0;
+const slots=d=>{const o=[],step=Math.min(...S.durations);for(let m=S.open*60;m+M<=S.close*60;m+=step){const t=pad(Math.floor(m/60))+':'+pad(m%60);if(d===S.today&&t<=S.now)continue;
+  o.push({t,busy:S.busy.some(b=>b.d===d&&mins(b.t)<m+M&&mins(b.t)+b.m>m)?'محجوز':S.blocks.some(b=>b.d===d&&b.a<m+M&&b.b>m)?'غير متاح':''})}return o};
 const err=m=>{$('err').textContent=m;$('err').hidden=!m};
 function draw(){
-  const days=[0,1,2,3,4,5,6].map(n=>add(S.today,n)).filter(d=>slots(d).length);if(!days.includes(D)){D=days[0];T=''}
+  if(!S.durations.includes(M))M=S.durations[0];$('dbox').hidden=S.durations.length<2;
+  $('durs').innerHTML=S.durations.map(m=>`<button type="button" data-m="${m}" aria-pressed="${m===M}">${DUR[m]}</button>`).join('');
+  const days=[0,1,2,3,4,5,6].map(n=>add(S.today,n)).filter(d=>slots(d).length);if(!days.includes(D)){D=days.find(d=>slots(d).some(x=>!x.busy))||days[0];T=''}
   const l=slots(D);if(!l.some(x=>x.t===T&&!x.busy))T='';
   $('shop').textContent=S.name?'احجز عند '+S.name:'احجز موعدك';
   $('days').innerHTML=days.map(d=>`<button type="button" data-d="${d}" aria-pressed="${d===D}">${d===S.today?'اليوم':d===add(S.today,1)?'بكرة':dn(d,{weekday:'long',day:'numeric'})}</button>`).join('');
-  $('times').innerHTML=l.map(x=>x.busy?`<button type="button" disabled><s>${clock(x.t)}</s><small>محجوز</small></button>`:`<button type="button" data-t="${x.t}" aria-pressed="${x.t===T}">${clock(x.t)}</button>`).join('');
+  $('times').innerHTML=l.map(x=>x.busy?`<button type="button" disabled><s>${clock(x.t)}</s><small>${x.busy}</small></button>`:`<button type="button" data-t="${x.t}" aria-pressed="${x.t===T}">${clock(x.t)}</button>`).join('');
 }
 async function load(){S=await rpc('shop_info',{p_slug:slug});if(!S)throw Error('none');draw();$('wait').hidden=true;$('f').hidden=false}
-$('f').addEventListener('click',e=>{const b=e.target.closest('[data-d],[data-t]');if(!b)return;if(b.dataset.d){D=b.dataset.d;T=''}else T=b.dataset.t;err('');draw()});
+$('f').addEventListener('click',e=>{const b=e.target.closest('[data-d],[data-t],[data-m]');if(!b)return;if(b.dataset.m){M=+b.dataset.m;err('');return draw()}if(b.dataset.d){D=b.dataset.d;T=''}else T=b.dataset.t;err('');draw()});
 $('f').onsubmit=async e=>{e.preventDefault();
   let p=$('phone').value.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/\D/g,'').replace(/^00/,'').replace(/^0?5/,'9665');const n=$('name').value.trim();
   if(!T)return err('اختر الوقت أول');if(!n)return err('اكتب اسمك');if(!/^9665\d{8}$/.test(p))return err('الرقم مو صحيح. اكتبه كذا: 05 وبعدها 8 أرقام');
   err('');$('go').disabled=true;
-  try{const r=await rpc('book',{p_slug:slug,p_name:n,p_phone:p,p_day:D,p_time:T});
+  try{const r=await rpc('book',{p_slug:slug,p_name:n,p_phone:p,p_day:D,p_time:T,p_mins:M});
     if(r==='ok'){$('what').textContent=`${dn(D,{weekday:'long',day:'numeric',month:'long'})}، ${clock(T)}`;$('f').hidden=true;$('done').hidden=false;scrollTo(0,0);return}
     if(r==='taken'||r==='bad_time'){await load();err('هذا الوقت راح قبل شوي. اختر وقت ثاني.')}
     else err({too_many:'عندك حجزين بهذا الرقم. كلم المحل إذا تبغى زيادة.',busy:'فيه ضغط على الحجوزات الآن. جرب بعد شوي.'}[r]||'ما انحجز الموعد. تأكد من بياناتك وجرب مرة ثانية.');
