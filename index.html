@@ -37,7 +37,29 @@ section{max-width:720px;margin:auto;padding:24px 16px 64px}
 <form id="af"><label>الإيميل<input id="email" type="email" dir="ltr" autocomplete="username" required></label>
 <label>كلمة السر<input id="pass" type="password" dir="ltr" autocomplete="current-password" minlength="8" required></label>
 <p class="err" id="aerr" role="alert" hidden></p>
-<div class="row"><button class="main" value="in">دخول</button><button value="up">حساب جديد</button></div></form>
+<div class="row"><button class="main" value="in">دخول</button><button value="up">حساب جديد</button></div>
+<button type="button" id="forgot" style="width:100%;margin-top:8px;border:0;color:var(--soft)">نسيت كلمة السر؟</button></form>
+</section>
+<section id="newpw" hidden>
+<h1 style="margin:8vh 0 20px">كلمة سر جديدة</h1>
+<form id="nf"><label>اكتب كلمة السر الجديدة<input id="pass2" type="password" dir="ltr" autocomplete="new-password" minlength="8" required></label>
+<p class="note" style="margin-top:-6px">8 أحرف أو أكثر.</p>
+<p class="err" id="nerr" role="alert" hidden></p>
+<button class="main" style="width:100%">حفظ ودخول</button></form>
+</section>
+<section id="start" hidden>
+<p class="note" id="sstep" style="margin-top:5vh"></p>
+<div id="s1"><h1>وش اسم محلك؟</h1><p class="note" style="margin-bottom:20px">هذا الاسم اللي يشوفه زبائنك.</p>
+<label>اسم المحل<input id="oname" maxlength="40" placeholder="مثال: صالون الأناقة" autocomplete="off"></label></div>
+<div id="s2"><h1>متى تستقبل زبائنك؟</h1><p class="note" style="margin-bottom:20px">الزبون يشوف هذي الأوقات بس.</p>
+<div class="two"><label>يفتح<select id="ofrom"></select></label><label>يقفل<select id="oto"></select></label></div>
+<label>كم ياخذ الموعد؟<select id="omins"></select></label></div>
+<div id="s3"><h1>رابطك جاهز</h1><p class="note" style="margin-bottom:20px">اختر اسمه بالإنجليزي، وأرسله لزبائنك. الأفضل تختاره مرة وحدة.</p>
+<label>اسم الرابط<input id="oslug" dir="ltr" maxlength="30" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="salon-ali"></label>
+<p class="note" dir="ltr" id="ourl" style="text-align:right;overflow-wrap:anywhere"></p></div>
+<p class="err" id="oerr" role="alert" hidden></p>
+<button class="main" id="onext" style="width:100%;margin-top:8px"></button>
+<button id="oskip" style="width:100%;margin-top:8px;border:0;color:var(--soft)">أكملها بعدين</button>
 </section>
 <style>
 #home h1{overflow-wrap:anywhere}
@@ -238,7 +260,7 @@ const DUR={30:'نص ساعة',60:'ساعة',120:'ساعتين',180:'3 ساعات
 const at=m=>m===1440?'12:00 بالليل':clock(toTime(m))+' '+half(toTime(m));
 let conf={shop:'',tpl:TPL,from:10,to:23,durs:[30],pg:{bio:'',logo:'',cover:'',gallery:[],accent:'#ffffff',theme:'dark',insta:'',map_url:''},id:'',slug:''},screen='auth',view='today',edit=null,cur=null,warned='',undo=null,timer;
 const URL_='https://vobppjsfwcrtxrqjiqir.supabase.co',KEY='sb_publishable_mtZmhQ2n1NIz2NdVMZh_QA_SHsmJ15I';
-let ses=null,known=null,busy=0,refreshing=null;
+let step=1,more='',ses=null,known=null,busy=0,refreshing=null;
 try{ses=JSON.parse(localStorage.getItem('barber-ses'))}catch{}
 const setSes=s=>{ses=s;try{s?localStorage.setItem('barber-ses',JSON.stringify(s)):localStorage.removeItem('barber-ses')}catch{}};
 const post=async(p,b)=>{const q=await fetch(URL_+'/auth/v1/'+p,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(b)}),j=await q.json().catch(()=>({}));if(!q.ok)throw Object.assign(Error(j.error_code||j.msg||q.status),{status:q.status});return j};
@@ -247,7 +269,11 @@ async function fresh(){if(ses.x>Date.now())return;refreshing??=post('token?grant
   try{await refreshing}catch(e){if(e.status>=400&&e.status<500)leave();throw e}}
 async function api(path,method='GET',body){await fresh();const q=await fetch(URL_+'/rest/v1/'+path,{method,headers:{apikey:KEY,Authorization:'Bearer '+ses.a,'Content-Type':'application/json',Prefer:'return=representation'},body:body&&JSON.stringify(body)});if(!q.ok)throw Error(q.status);return q.json()}
 const row=a=>({id:a.id,name:a.name,phone:a.phone,date:a.day,time:a.start.slice(0,5),st:a.status,web:a.source==='web',mins:a.mins,mine:a.by_shop});
-function leave(){setSes(null);items=[];shut=[];known=null;conf={...conf,id:'',slug:''};screen='auth';draw()}
+const back=new URLSearchParams(location.hash.slice(1));let fromMail='';
+if(back.get('access_token')){setSes({a:back.get('access_token'),r:back.get('refresh_token'),x:Date.now()+((+back.get('expires_in')||3600)-60)*1000});fromMail=back.get('type')||'';history.replaceState(null,'',location.pathname)}
+else if(back.get('error_code')||back.get('error')){fromMail='bad';history.replaceState(null,'',location.pathname)}
+const skipped=()=>{try{return localStorage.getItem('ustavu-later')===conf.id}catch{return false}};
+function leave(){more='';setSes(null);items=[];shut=[];known=null;conf={...conf,id:'',slug:''};screen='auth';draw()}
 async function sync(){if(!ses||busy)return;
   const [la,sh]=await Promise.all([api(`appointments?select=*&shop_id=eq.${conf.id}&order=day.desc,start.desc&limit=1000`),api(`blocks?select=*&shop_id=eq.${conf.id}&day=gte.${day(0)}&order=day,from_min&limit=500`)]),l=la.map(row);if(busy||!ses)return;shut=sh;
   const nw=known?l.filter(x=>x.web&&!known.has(x.id)):[];items=l;known=new Set(l.map(x=>x.id));draw();
@@ -257,14 +283,14 @@ async function enter(){let s=(await api('shops?select=*'))[0];if(!s)s=(await api
   conf={shop:s.name,tpl:s.tpl||TPL,from:s.open_h,to:s.close_h,durs:s.durations,pg:Object.fromEntries(['bio','logo','cover','gallery','accent','theme','insta','map_url'].map(k=>[k,s[k]])),id:s.id,slug:s.slug};
   $('sname').value=conf.shop;$('tpl').value=conf.tpl;$('from').value=conf.from;$('to').value=conf.to;
   $('bio').value=conf.pg.bio;$('insta').value=conf.pg.insta;$('map').value=conf.pg.map_url;showUrl();
-  if(screen==='auth')screen=location.hash==='#link'?'link':'home';if(location.hash)history.replaceState(null,'',location.pathname);draw();await sync()}
+  if(screen==='auth'||screen==='newpw'){screen=location.hash==='#link'?'link':'home';if(!conf.shop.trim()&&!skipped()){screen='start';step=1;fillStart()}};if(location.hash)history.replaceState(null,'',location.pathname);draw();await sync()}
 const bad=()=>toast('ما انحفظ. شيك على النت وجرب مرة ثانية.');
 async function write(f){busy++;try{return await f()}catch{bad();return null}finally{busy--;sync().catch(()=>{})}}
 const names={new:'ما انرسل تذكير',sent:'انرسل، ننتظر رده',ok:'أكد الحضور'};
 const by=(a,b)=>(a.date+a.time).localeCompare(b.date+b.time);
 function draw(){
-  for(const s of['auth','home','book','stats','link','page','set'])$(s).hidden=s!==screen;
-  document.querySelector('nav').hidden=screen==='auth';
+  for(const s of['auth','newpw','start','home','book','stats','link','page','set'])$(s).hidden=s!==screen;
+  document.querySelector('nav').hidden=['auth','newpw','start'].includes(screen);
   all('nav button').forEach(b=>b.dataset.s===(screen==='page'?'link':screen)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   all('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
   const live=items.filter(x=>x.st!=='no').sort(by),td=live.filter(x=>x.date===day(0));
@@ -275,6 +301,7 @@ function draw(){
   $('dayl').innerHTML=td.map(x=>`<div class="day"><b>${clock(x.time)} ${half(x.time)}</b><span>${esc(x.name)}</span><i class="st ${x.st==='new'?'new':''}">${names[x.st]||''}</i></div>`).join('');
   const pic=p=>p?`url("${URL_}/storage/v1/object/public/shop/${encodeURI(p)}")`:'';
   for(const k of['cover','logo']){$('p'+k).style.backgroundImage=pic(conf.pg[k]);$('x'+k).hidden=!conf.pg[k]}
+  for(const n of[1,2,3])$('s'+n).hidden=step!==n;$('sstep').textContent=`خطوة ${step} من 3`;$('onext').textContent=step===3?'انسخ الرابط وابدأ':'التالي';
   $('pgal').innerHTML=conf.pg.gallery.map((p,i)=>`<div class="pic" style='background-image:${pic(p)}'><button data-g="${i}" aria-label="احذف الصورة ${i+1}">حذف</button></div>`).join('');$('gup').hidden=conf.pg.gallery.length>=8;
   $('acc').innerHTML=ACC.map(([c,n])=>`<button data-c="${c}" style="background:${c}" aria-label="${n}" aria-pressed="${c===conf.pg.accent}"></button>`).join('')+`<input type="color" id="cc" value="${conf.pg.accent}" aria-label="لون ثاني من اختيارك">`;
   $('thm').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===conf.pg.theme));
@@ -283,7 +310,7 @@ function draw(){
   const locks=shut.filter(b=>inView(b.day)).map(b=>`<li class="shut"><span>${view==='all'?esc(when(b.day))+'، ':''}${b.from_min===0&&b.to_min===1440?'اليوم كامل مقفل':`مقفل من ${at(b.from_min)} إلى ${at(b.to_min)}`}</span><button data-open="${esc(b.id)}">افتحه</button></li>`).join('');
   $('list').innerHTML=locks+(live.filter(x=>view==='all'||x.date===day(view==='tom'?1:0)).map(x=>`<li><time>${esc(clock(x.time))}<small>${half(x.time)}<br>${DUR[x.mins]||''}${view==='all'?'<br>'+esc(when(x.date)):''}</small></time>
 <div><b>${esc(x.name)}</b><br><span class="tel">${esc(x.phone)}</span><br><span class="st ${x.st==='new'?'new':''}">${names[x.st]||''}${x.web?'، حجز من الرابط':''}</span></div>
-<div class="acts" data-id="${esc(x.id)}">${x.st==='new'?'<button class="main" data-a="remind">تذكير</button>':x.st==='sent'?'<button class="main" data-a="ok">أكد</button>':''}${x.st==='new'?'':'<button data-a="remind">أعد التذكير</button>'}<button data-a="edit">تعديل</button><button data-a="no">الزبون اعتذر</button><button data-a="off" class="danger">ما أقدر</button></div></li>`).join('')||(locks?'':'<li class="empty">ما فيه مواعيد هنا. اضغط "موعد جديد" وأضف أول واحد.</li>'));
+<div class="acts" data-id="${esc(x.id)}">${x.st==='new'?'<button class="main" data-a="remind">تذكير</button>':x.st==='sent'?'<button class="main" data-a="ok">أكد</button>':''}<button data-a="more" aria-expanded="${more===x.id}">${more===x.id?'أقل':'المزيد'}</button>${more!==x.id?'':`${x.st==='new'?'':'<button data-a="remind">أعد التذكير</button>'}<button data-a="edit">تعديل</button><button data-a="no">الزبون اعتذر</button><button data-a="off" class="danger">ما أقدر</button>`}</div></li>`).join('')||(locks?'':'<li class="empty">ما فيه مواعيد هنا. اضغط "موعد جديد" وأضف أول واحد.</li>'));
   const n=s=>items.filter(x=>x.st===s).length;
   $('nums').innerHTML=[['كل الحجوزات',items.length],['أكدوا الحضور',n('ok')],['زبائن اعتذروا',items.filter(x=>x.st==='no'&&!x.mine).length],['بدون تذكير',n('new')]].map(([a,b])=>`<div><b>${b}</b><span>${a}</span></div>`).join('');
   const w=[0,1,2,3,4,5,6].map(i=>[i?fmt(day(i),{weekday:'long'}):'اليوم',live.filter(x=>x.date===day(i)).length]),mx=Math.max(1,...w.map(x=>x[1]));
@@ -355,9 +382,29 @@ $('map').onchange=()=>{const v=($('map').value.match(/https:\/\/\S+/)||[''])[0]|
 $('design').onclick=()=>go('page');$('pback').onclick=()=>go('link');
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('url').value);toast('انتسخ الرابط')}catch{$('url').focus();$('url').select();toast('حدد الرابط وانسخه بيدك')}};
 $('af').onsubmit=async e=>{e.preventDefault();const up=e.submitter?.value==='up',c={email:$('email').value.trim(),password:$('pass').value},say=m=>{$('aerr').textContent=m;$('aerr').hidden=!m};say('');all('#af button').forEach(b=>b.disabled=true);
-  try{const j=await post(up?'signup':'token?grant_type=password',c);if(!j.access_token)return say('أرسلنا لك إيميل تأكيد. افتح الرابط اللي فيه، وبعدها ارجع واضغط دخول.');take(j);$('pass').value='';await enter()}
-  catch(x){say({invalid_credentials:'الإيميل أو كلمة السر غلط.',email_not_confirmed:'أكد إيميلك أول من الرسالة اللي وصلتك.',user_already_exists:'عندك حساب بهذا الإيميل. اضغط دخول.',weak_password:'كلمة السر ضعيفة. خلها أطول.',over_email_send_rate_limit:'أرسلنا إيميلات كثيرة. جرب بعد ساعة.'}[x.message]||'ما ضبط. شيك على النت وجرب مرة ثانية.')}
+  try{const j=await post(up?'signup?redirect_to='+encodeURIComponent(location.origin+'/'):'token?grant_type=password',c);if(!j.access_token)return say('أرسلنا لك إيميل تأكيد. افتح الرابط اللي فيه، وبعدها ارجع واضغط دخول.');take(j);$('pass').value='';await enter()}
+  catch(x){say({invalid_credentials:'الإيميل أو كلمة السر غلط.',email_not_confirmed:'أكد إيميلك أول من الرسالة اللي وصلتك.',user_already_exists:'عندك حساب بهذا الإيميل. اضغط دخول.',weak_password:'كلمة السر ضعيفة. خلها أطول.',over_email_send_rate_limit:'أرسلنا إيميلات كثيرة. جرب بعد ساعة.',email_address_not_authorized:'التسجيل مو مفتوح للكل للحين. تواصل مع Ustavu.'}[x.message]||'ما ضبط. شيك على النت وجرب مرة ثانية.')}
   finally{all('#af button').forEach(b=>b.disabled=false)}};
+$('forgot').onclick=async()=>{const m=$('email').value.trim(),say=t=>{$('aerr').textContent=t;$('aerr').hidden=false};if(!$('email').checkValidity())return say('اكتب إيميلك فوق أول، وبعدها اضغط "نسيت كلمة السر".');
+  $('forgot').disabled=true;try{await post('recover?redirect_to='+encodeURIComponent(location.origin+'/'),{email:m});say('إذا هذا الإيميل مسجل عندنا، بيوصلك رابط لتغيير كلمة السر. شيك على البريد غير المهم بعد.')}catch(x){say(x.status===429?'طلبت أكثر من مرة. انتظر شوي وجرب.':'ما ضبط. شيك على النت وجرب مرة ثانية.')}finally{$('forgot').disabled=false}};
+$('nf').onsubmit=async e=>{e.preventDefault();const b=$('nf').querySelector('button'),say=t=>{$('nerr').textContent=t;$('nerr').hidden=!t};say('');b.disabled=true;
+  try{await fresh();const q=await fetch(URL_+'/auth/v1/user',{method:'PUT',headers:{apikey:KEY,Authorization:'Bearer '+ses.a,'Content-Type':'application/json'},body:JSON.stringify({password:$('pass2').value})}),j=await q.json().catch(()=>({}));if(!q.ok)throw Error(j.error_code||q.status);$('pass2').value='';await enter();toast('تغيرت كلمة السر')}
+  catch(x){say({same_password:'هذي نفس كلمة السر القديمة. اختر وحدة ثانية.',weak_password:'كلمة السر ضعيفة. خلها أطول.'}[x.message]||'ما ضبط. ممكن الرابط قديم، اطلب رابط جديد من صفحة الدخول.')}finally{b.disabled=false}};
+const auto=()=>/^[0-9a-f]{10}$/.test(conf.slug);
+function fillStart(){$('ofrom').innerHTML=$('from').innerHTML;$('oto').innerHTML=$('to').innerHTML;$('omins').innerHTML=$('mins').innerHTML;$('oname').value=conf.shop;$('ofrom').value=conf.from;$('oto').value=conf.to;$('omins').value=conf.durs[0];$('oslug').value=auto()?'':conf.slug;ourl()}
+const cleanSlug=v=>v.trim().toLowerCase().replace(/[\s_]+/g,'-');
+const ourl=()=>$('ourl').textContent=location.host+'/'+(cleanSlug($('oslug').value)||'salon-ali');
+$('oslug').oninput=ourl;
+$('oskip').onclick=()=>{try{localStorage.setItem('ustavu-later',conf.id)}catch{}go('home')};
+$('onext').onclick=async()=>{const say=t=>{$('oerr').textContent=t;$('oerr').hidden=!t},no='ما انحفظ. شيك على النت وجرب مرة ثانية.';say('');$('onext').disabled=true;
+  try{if(step===1){const v=$('oname').value.trim();if(!v)return say('اكتب اسم المحل');await api('shops?id=eq.'+conf.id,'PATCH',{name:v});conf={...conf,shop:v};$('sname').value=v;step=2}
+    else if(step===2){const f=+$('ofrom').value,t=+$('oto').value,m=+$('omins').value;if(t<=f)return say('وقت الإقفال لازم يكون بعد وقت الفتح');if(m>(t-f)*60)return say('مدة الموعد أطول من الدوام');
+      const d=conf.durs.includes(m)?conf.durs:[m];await api('shops?id=eq.'+conf.id,'PATCH',{open_h:f,close_h:t,durations:d});conf={...conf,from:f,to:t,durs:d};$('from').value=f;$('to').value=t;step=3}
+    else{const v=cleanSlug($('oslug').value);if(!/^[a-z0-9][a-z0-9-]{1,28}[a-z0-9]$/.test(v))return say('اكتب من 3 إلى 30 حرف إنجليزي أو رقم، وتقدر تستخدم الشرطة -');
+      if(v!==conf.slug){await api('shops?id=eq.'+conf.id,'PATCH',{slug:v});conf={...conf,slug:v};showUrl()}
+      let ok=true;try{await navigator.clipboard.writeText($('url').value)}catch{ok=false}go('home');toast(ok?'انتسخ رابطك. أرسله لزبائنك':'محلك جاهز. رابطك في "رابط الحجز"');return}
+    draw()}
+  catch(x){say(step===3&&x.message==='409'?'هذا الاسم محجوز لمحل ثاني. جرب اسم غيره.':step===3&&x.message==='400'?'هذا الاسم ما ينفع. جرب اسم غيره.':no)}finally{$('onext').disabled=false}};
 $('out').onclick=()=>{fetch(URL_+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+ses.a}}).catch(()=>{});leave()};
 $('cancel').onclick=()=>$('dlg').close();
 $('close').onclick=()=>$('msg').close();
@@ -368,7 +415,7 @@ $('sname').oninput=$('tpl').oninput=()=>{conf={...conf,shop:$('sname').value,tpl
 $('reset').onclick=()=>{$('tpl').value=TPL;$('tpl').oninput()};
 $('toast').lastElementChild.onclick=()=>{$('toast').hidden=true;undo?.()};
 $('list').onclick=e=>{const o=e.target.closest('[data-open]');if(o){openShut(o.dataset.open);return}const b=e.target.closest('[data-a]');if(!b)return;const x=items.find(i=>i.id===b.parentNode.dataset.id);if(!x)return;
-  const a=b.dataset.a;if(a==='remind')remind(x);else if(a==='edit')openForm(x);else if(a==='ok')setSt(x,'ok');else if(a==='off')askOff(x);
+  const a=b.dataset.a;if(a==='more'){more=more===x.id?'':x.id;return draw()}if(a==='remind')remind(x);else if(a==='edit')openForm(x);else if(a==='ok')setSt(x,'ok');else if(a==='off')askOff(x);
   else{const was=x.st;setSt(x,'no');toast(`${x.name} اعتذر، والساعة ${clock(x.time)} صارت فاضية`,()=>setSt(x,was))}};
 $('form').onsubmit=e=>{e.preventDefault();
   const n=$('name').value.trim(),p=$('phone').value.trim(),d=$('date').value,t=$('time').value,mm=+$('mins').value;
@@ -384,7 +431,9 @@ $('form').onsubmit=e=>{e.preventDefault();
     if(!q)return fail('ما انحفظ الموعد. شيك على النت وجرب مرة ثانية.',$('name'));
     items=items.filter(i=>i.id!==q[0].id).concat(row(q[0]));view=d===day(0)?'today':d===day(1)?'tom':'all';screen='book';$('dlg').close();draw()})};
 draw();
-if(ses)enter().catch(()=>{if(ses){$('aerr').textContent='ما قدرنا نفتح حسابك. شيك على النت وحدّث الصفحة.';$('aerr').hidden=false}});
+if(fromMail==='bad'){$('aerr').textContent='هذا الرابط قديم أو مستخدم. اطلب رابط جديد.';$('aerr').hidden=false}
+if(ses&&fromMail==='recovery'){screen='newpw';draw()}
+else if(ses)enter().catch(()=>{if(ses){$('aerr').textContent='ما قدرنا نفتح حسابك. شيك على النت وحدّث الصفحة.';$('aerr').hidden=false}});
 const tick=()=>{if(!document.hidden&&ses&&conf.id)sync().catch(()=>{})};
 setInterval(tick,15000);document.addEventListener('visibilitychange',tick);
 }
