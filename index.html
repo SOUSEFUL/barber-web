@@ -105,13 +105,10 @@ if(location.hash)i.remove();else{const calm=matchMedia('(prefers-reduced-motion:
 <section id="auth" hidden>
 <div class="hey"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M21.500 17H38.500V53a11.500 11.500 0 0 0 23 0V46.360L78.500 34.220V53a28.500 28.500 0 0 1-57 0zM61.500 39.640V21.430L67.700 17H78.500V27.500z"/></svg><h1>حياك في <span dir="ltr">Ustavu</span></h1><p class="note" id="asub">سجل دخولك، أو سو حساب جديد.</p></div>
 <p class="err" id="aerr" role="alert" hidden></p>
-<div id="ways"><button id="wgoogle" hidden>كمل بحساب Google</button><button id="wapple" hidden>كمل بحساب Apple</button><button id="wphone" hidden>كمل برقم الجوال</button><button class="main" id="wmail">كمل بالإيميل</button><hr><button id="wguest" style="border:0">ادخل كضيف</button></div>
-<form id="pf" hidden><label id="pl1">رقم الجوال<input id="ph" type="tel" dir="ltr" placeholder="05XXXXXXXX" autocomplete="tel"></label><label id="pl2" hidden>الرمز اللي وصلك<input id="otp" dir="ltr" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label>
-<button class="main" id="pgo" style="width:100%">أرسل الرمز</button><button type="button" class="bk" data-ways>رجوع لطرق الدخول</button></form>
-<form id="af" hidden><label>الإيميل<input id="email" type="email" dir="ltr" autocomplete="username" required></label>
+<form id="af"><label>الإيميل<input id="email" type="email" dir="ltr" autocomplete="username" required></label>
 <label>كلمة السر<input id="pass" type="password" dir="ltr" autocomplete="current-password" minlength="8" required></label>
 <div class="row"><button class="main" value="in">دخول</button><button value="up">حساب جديد</button></div>
-<button type="button" id="forgot" style="width:100%;margin-top:8px;border:0;color:var(--soft)">نسيت كلمة السر؟</button><button type="button" class="bk" data-ways style="margin-top:0">رجوع لطرق الدخول</button></form>
+<button type="button" id="forgot" style="width:100%;margin-top:8px;border:0;color:var(--soft)">نسيت كلمة السر؟</button><hr><button type="button" id="wguest" style="width:100%;min-height:54px">ادخل كضيف</button></form>
 </section>
 <section id="newpw" hidden>
 <h1 style="margin:8vh 0 20px">كلمة سر جديدة</h1>
@@ -268,7 +265,7 @@ textarea{padding:14px 18px;min-height:130px;resize:vertical}
 #tskip{position:absolute;z-index:2;top:calc(10px + env(safe-area-inset-top,0px));inset-inline-end:14px;border:0;background:none;color:var(--soft)}
 /* sign in */
 #auth{display:flex;flex-direction:column;min-height:100%}#auth .hey{margin:auto 0 28px;padding-top:5vh;text-align:center}.hey svg{display:block;width:92px;margin:0 auto 12px;color:var(--ac)}.hey h1{color:var(--ink);margin:0}.hey p{margin:4px 0 0}
-#ways{display:grid;gap:10px;margin-bottom:auto}#ways button{width:100%;min-height:54px;font-size:17px}#ways hr{width:100%;border:0;border-top:1px solid var(--line);margin:8px 0}#auth form{margin-bottom:auto}.bk{border:0;color:var(--soft);width:100%;margin-top:8px}
+#auth form{margin-bottom:auto}#auth hr{border:0;border-top:1px solid var(--line);margin:14px 0 18px}
 #auth .err{text-align:center}
 /* guest */
 .gb{display:flex;align-items:center;gap:12px;margin:-8px 0 18px;padding:8px 8px 8px 18px;padding-inline:18px 8px;border:1px solid color-mix(in srgb,var(--ac) 45%,var(--line));border-radius:99px;background:color-mix(in srgb,var(--ac) 10%,var(--card));font-size:14px;line-height:1.4}.gb span{flex:1}.gb button{min-height:40px;padding:0 20px}
@@ -518,9 +515,9 @@ async function api(path,method='GET',body){if(G)return local(path,method,body);a
 const row=a=>({id:a.id,name:a.name,phone:a.phone,date:a.day,time:a.start.slice(0,5),st:a.status,web:a.source==='web',mins:a.mins,mine:a.by_shop,missed:a.missed,price:a.price,token:a.token,guest:a.guest||''});
 const back=new URLSearchParams(location.hash.slice(1));let fromMail='';
 if(back.get('access_token')){setSes({a:back.get('access_token'),r:back.get('refresh_token'),x:Date.now()+((+back.get('expires_in')||3600)-60)*1000});fromMail=back.get('type')||'';history.replaceState(null,'',location.pathname)}
-else if(back.get('error_code')||back.get('error')){fromMail=back.get('error')==='access_denied'&&!back.get('error_code')?'stop':'bad';history.replaceState(null,'',location.pathname)}
+else if(back.get('error_code')||back.get('error')){fromMail='bad';history.replaceState(null,'',location.pathname)}
 const skipped=()=>{try{return localStorage.getItem('ustavu-later')===conf.id}catch{return false}};
-function leave(){more='';setSes(null);items=[];shut=[];known=null;conf={...conf,id:'',slug:''};screen='auth';ways('');draw()}
+function leave(){more='';setSes(null);items=[];shut=[];known=null;conf={...conf,id:'',slug:''};screen='auth';draw()}
 async function sync(){if(!ses||busy)return;
   const [la,sh]=await Promise.all([api(`appointments?select=*&shop_id=eq.${conf.id}&order=day.desc,start.desc&limit=1000`),api(`blocks?select=*&shop_id=eq.${conf.id}&day=gte.${day(0)}&order=day,from_min&limit=500`)]),l=la.map(row);if(busy||!ses)return;shut=sh;const was=known?new Map(items.map(x=>[x.id,x])):new Map(),did=l.filter(x=>was.has(x.id)&&x.guest&&!gone(x)&&(x.guest!==was.get(x.id).guest||x.guest==='moved'&&x.date+x.time!==was.get(x.id).date+was.get(x.id).time));
   const nw=known?l.filter(x=>x.web&&!known.has(x.id)):[];items=l;if(!known)aim=true;known=new Set(l.map(x=>x.id));draw();
@@ -566,7 +563,7 @@ function draw(){
 <div class="acts" data-id="${esc(x.id)}">${gone(x)?(x.missed?'<button data-a="came" style="flex:1">لا، جا</button>':'<button data-a="miss" style="flex:1">ما جا</button>'):x.st==='new'?'<button class="main" data-a="remind">تذكير</button>':x.st==='sent'?'<button class="main" data-a="ok">أكد</button>':''}<button data-a="more" aria-expanded="${more===x.id}">${more===x.id?'أقل':'المزيد'}</button>${more!==x.id?'':`${x.st==='new'?'':'<button data-a="remind">أعد التذكير</button>'}<button data-a="edit">تعديل</button><button data-a="no">الزبون اعتذر</button><button data-a="off" class="danger">ما أقدر</button>`}</div></li>`).join('')||(locks||outs?'':'<li class="empty">ما فيه مواعيد هنا. اضغط "موعد جديد" وأضف أول واحد.</li>'));
   $('me').style.backgroundImage=pic(conf.pg.logo);$('me').textContent=conf.pg.logo?'':[...called()][0]||'U';
   for(const d of all('#set [data-sub]'))d.hidden=d.dataset.sub!==sub;$('sx').hidden=!!sub;$('sb').hidden=!sub;
-  if(base==='stats')drawStats();if(base==='auth')findWays();
+  if(base==='stats')drawStats();
 }
 const HR=64;let hday=day(0),slot=null,aim=true;
 const isFull=b=>b.from_min===0&&b.to_min===1440;
@@ -779,23 +776,9 @@ $('af').onsubmit=async e=>{e.preventDefault();const up=e.submitter?.value==='up'
   try{const j=await post(up?'signup?redirect_to='+encodeURIComponent(location.origin+'/'):'token?grant_type=password',c);if(!j.access_token)return say('أرسلنا لك إيميل تأكيد. افتح الرابط اللي فيه، وبعدها ارجع واضغط دخول.');take(j);$('pass').value='';await enter()}
   catch(x){say({invalid_credentials:'الإيميل أو كلمة السر غلط.',email_not_confirmed:'أكد إيميلك أول من الرسالة اللي وصلتك.',user_already_exists:'عندك حساب بهذا الإيميل. اضغط دخول.',weak_password:'كلمة السر ضعيفة. خلها أطول.',over_email_send_rate_limit:'أرسلنا إيميلات كثيرة. جرب بعد ساعة.',email_address_not_authorized:'التسجيل مو مفتوح للكل للحين. تواصل مع Ustavu.'}[x.message]||'ما ضبط. شيك على النت وجرب مرة ثانية.')}
   finally{all('#af button').forEach(b=>b.disabled=false)}};
-const ways=k=>{$('ways').hidden=k!=='';$('af').hidden=k!=='mail';$('pf').hidden=k!=='phone';$('aerr').hidden=true;if(k==='mail')$('email').focus();if(k==='phone'){$('pl1').hidden=false;$('pl2').hidden=true;$('otp').value='';$('pgo').textContent='أرسل الرمز';$('ph').focus()}};
-const oops=m=>{$('aerr').textContent=m;$('aerr').hidden=false};
-all('[data-ways]').forEach(b=>b.onclick=()=>ways(''));$('wmail').onclick=()=>ways('mail');
-// A way to sign in shows once it is turned on in Supabase. Test versions show them all.
-const trial=location.hostname.startsWith('deploy-preview'),onW={},W={google:'Google',apple:'Apple',phone:'رقم الجوال'};
-const drawWays=()=>{for(const k in W)$('w'+k).hidden=!onW[k]&&!trial};
-let askedW=false;async function findWays(){drawWays();if(askedW)return;askedW=true;try{const e=(await(await fetch(URL_+'/auth/v1/settings',{headers:{apikey:KEY}})).json()).external;for(const k in W)onW[k]=!!e?.[k];drawWays()}catch{askedW=false}}
-const notYet=k=>onW[k]?false:(oops(`الدخول بـ${k==='phone'?'رقم الجوال':W[k]} مبني وجاهز، وباقي تفعيله في Supabase.`),true);
-for(const k of['google','apple'])$('w'+k).onclick=()=>{if(!notYet(k))location.href=`${URL_}/auth/v1/authorize?provider=${k}&redirect_to=${encodeURIComponent(location.origin+'/')}`};
-$('wphone').onclick=()=>{if(!notYet('phone'))ways('phone')};
-$('pf').onsubmit=async e=>{e.preventDefault();$('aerr').hidden=true;const p=digits($('ph').value).replace(/\D/g,'').replace(/^00/,'').replace(/^0?5/,'9665');if(!/^9665\d{8}$/.test(p))return oops('الرقم مو صحيح. اكتبه كذا: 05 وبعدها 8 أرقام');
-  $('pgo').disabled=true;try{if($('pl2').hidden){await post('otp',{phone:p,create_user:true});$('pl1').hidden=true;$('pl2').hidden=false;$('pgo').textContent='دخول';$('otp').focus()}
-    else{const j=await post('verify',{type:'sms',phone:p,token:digits($('otp').value).replace(/\D/g,'')});take(j);await enter();ways('')}}
-  catch(x){oops(x.status===429?'طلبت أكثر من مرة. انتظر دقيقة وجرب.':$('pl2').hidden?'ما قدرنا نرسل الرمز. شيك على الرقم والنت وجرب مرة ثانية.':'الرمز غلط أو انتهى. جرب مرة ثانية.')}finally{$('pgo').disabled=false}};
 async function beGuest(){G=gread()||gnew();{const n=gnew().ap;if(G.ap.some(a=>a.id==='ex1'&&a.day!==day(0)))G.ap=G.ap.filter(a=>a.id[0]==='g').concat(n)}G.on=true;gsave();ses={g:1,x:Infinity};screen='auth';await enter()}
 $('wguest').onclick=beGuest;
-function toSign(want=''){try{sessionStorage.setItem('ustavu-want',want)}catch{}G.on=false;gsave();G=null;$('toast').hidden=true;ses=null;items=[];shut=[];known=null;conf={...conf,id:'',slug:''};screen='auth';ways('');draw()}
+function toSign(want=''){try{sessionStorage.setItem('ustavu-want',want)}catch{}G.on=false;gsave();G=null;$('toast').hidden=true;ses=null;items=[];shut=[];known=null;conf={...conf,id:'',slug:''};screen='auth';$('aerr').hidden=true;draw()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sign]');if(b)toSign(b.dataset.sign)});
 // slides
 {const t=$('tour'),sl=[...t.querySelectorAll('.sl')],ar='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';let at_=0;
@@ -809,9 +792,7 @@ $('forgot').onclick=async()=>{const m=$('email').value.trim(),say=t=>{$('aerr').
 $('nf').onsubmit=async e=>{e.preventDefault();const b=$('nf').querySelector('button'),say=t=>{$('nerr').textContent=t;$('nerr').hidden=!t};say('');b.disabled=true;
   try{await fresh();const q=await fetch(URL_+'/auth/v1/user',{method:'PUT',headers:{apikey:KEY,Authorization:'Bearer '+ses.a,'Content-Type':'application/json'},body:JSON.stringify({password:$('pass2').value})}),j=await q.json().catch(()=>({}));if(!q.ok)throw Error(j.error_code||q.status);$('pass2').value='';await enter();toast('تغيرت كلمة السر')}
   catch(x){say({same_password:'هذي نفس كلمة السر القديمة. اختر وحدة ثانية.',weak_password:'كلمة السر ضعيفة. خلها أطول.'}[x.message]||'ما ضبط. ممكن الرابط قديم، اطلب رابط جديد من صفحة الدخول.')}finally{b.disabled=false}};
-// Google and Apple send the name with the sign-in.
-function metaName(){try{const m=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(ses.a.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))).user_metadata||{};return(m.full_name||m.name||'').slice(0,40)}catch{return ''}}
-function fillStart(){$('ofrom').innerHTML=$('from').innerHTML;$('oto').innerHTML=$('to').innerHTML;$('omins').innerHTML=$('mins').innerHTML;$('obar').value=conf.barber||metaName();$('oname').value=conf.shop;$('ofrom').value=conf.from;$('oto').value=conf.to;$('omins').value=conf.durs[0]}
+function fillStart(){$('ofrom').innerHTML=$('from').innerHTML;$('oto').innerHTML=$('to').innerHTML;$('omins').innerHTML=$('mins').innerHTML;$('obar').value=conf.barber;$('oname').value=conf.shop;$('ofrom').value=conf.from;$('oto').value=conf.to;$('omins').value=conf.durs[0]}
 $('oskip').onclick=()=>{try{localStorage.setItem('ustavu-later',conf.id)}catch{}go('home')};
 $('onext').onclick=async()=>{const say=t=>{$('oerr').textContent=t;$('oerr').hidden=!t},no='ما انحفظ. شيك على النت وجرب مرة ثانية.';say('');$('onext').disabled=true;
   try{if(step===1){const b=$('obar').value.trim(),v=$('oname').value.trim();if(!b)return say('اكتب اسمك');await api('shops?id=eq.'+conf.id,'PATCH',{barber:b,name:v});conf={...conf,barber:b,shop:v};$('bname').value=b;$('sname').value=v;step=2}
@@ -847,10 +828,9 @@ $('form').onsubmit=e=>{e.preventDefault();
     items=items.filter(i=>i.id!==q[0].id).concat(row(q[0]));view=d===day(0)?'today':d===day(1)?'tom':'all';if(screen==='home'&&d>=day(0)&&d<=day(6))hday=d;else screen='book';$('dlg').close();draw()})};
 draw();
 if(fromMail==='bad'){$('aerr').textContent='هذا الرابط قديم أو مستخدم. اطلب رابط جديد.';$('aerr').hidden=false}
-if(fromMail==='stop')oops('ما كمل الدخول. جرب مرة ثانية.');
 if(!ses&&!fromMail){if(gread()?.on)beGuest().finally(()=>window.introDone?.());else if(!gread())tour()}
 if(ses&&fromMail==='recovery'){screen='newpw';draw()}
-else if(ses&&!G)enter().finally(()=>window.introDone?.()).catch(()=>{if(ses){ways('');$('aerr').textContent='ما قدرنا نفتح حسابك. شيك على النت وحدّث الصفحة.';$('aerr').hidden=false}});
+else if(ses&&!G)enter().finally(()=>window.introDone?.()).catch(()=>{if(ses){$('aerr').textContent='ما قدرنا نفتح حسابك. شيك على النت وحدّث الصفحة.';$('aerr').hidden=false}});
 if(!ses||fromMail)window.introDone?.();
 const tick=()=>{if(!document.hidden&&ses&&conf.id)sync().catch(()=>{})};
 setInterval(tick,15000);document.addEventListener('visibilitychange',tick);
