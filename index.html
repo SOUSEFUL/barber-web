@@ -519,7 +519,7 @@ let pt;
 function fillPrices(){$('prices').innerHTML=conf.durs.map(m=>`<label>${DUR[m]}<input data-p="${m}" id="price${m}" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="مثال: 40" value="${+conf.prices[m]||''}"></label>`).join('')}
 $('prices').oninput=e=>{const i=e.target,v=digits(i.value).replace(/\D/g,'').slice(0,5);i.value=v;const p={...conf.prices};if(+v)p[i.dataset.p]=+v;else delete p[i.dataset.p];conf={...conf,prices:p};clearTimeout(pt);pt=setTimeout(()=>saveShop({prices:conf.prices}),700)};
 const setMiss=(x,missed)=>{items=items.map(i=>i.id===x.id?{...i,missed}:i);draw();return write(()=>api('appointments?id=eq.'+x.id,'PATCH',{missed}))};
-function go(s){still();fold(false);if(screen==='page'&&s!=='page'&&pgSaved){if(dirty()){leaveTo=s;$('pdlg').showModal();return}sweep(refs(conf.pg));pgSaved=null}screen=s;$('toast').hidden=true;document.querySelector('main').scrollTop=0;if(s==='home'){hday=day(0);atNow=true}draw();if(s!=='home')document.querySelector('main').scrollTop=0}
+function go(s){still();pinned=false;fold(false);if(screen==='page'&&s!=='page'&&pgSaved){if(dirty()){leaveTo=s;$('pdlg').showModal();return}sweep(refs(conf.pg));pgSaved=null}screen=s;$('toast').hidden=true;document.querySelector('main').scrollTop=0;if(s==='home'){hday=day(0);atNow=true}draw();if(s!=='home')document.querySelector('main').scrollTop=0}
 function toast(m,old){$('toast').lastElementChild.hidden=!old;$('toast').firstElementChild.textContent=m;undo=old;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,7000)}
 function openForm(x){edit=x&&x.id||null;warned='';$('err').hidden=true;$('ft').textContent=edit?'تعديل الموعد':'موعد جديد';
   $('name').value=x?x.name:'';$('phone').value=x?x.phone:'';$('date').value=x?x.date:day(view==='tom'?1:0);$('time').value=x?x.time:'17:00';$('mins').value=x&&x.mins||conf.durs[0];$('dlg').showModal()}
@@ -560,13 +560,19 @@ if(!navigator.vibrate&&'switch' in HTMLInputElement.prototype)all('nav button').
 const sheet=on=>{for(const i of['sheet','scrim'])$(i).classList.toggle('on',on);$('plus').setAttribute('aria-expanded',on);$('plus').setAttribute('aria-label',on?'إغلاق':'إضافة')};
 $('scrim').onclick=()=>sheet(false);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sheet').classList.contains('on')){sheet(false);$('plus').focus()}});
 // Scrolling down folds the bar into the U on the left. It opens again only at the very top or by tapping the U.
-const nav=document.querySelector('nav'),mn=document.querySelector('main');let last=0,run=0,hold=0;
+const nav=document.querySelector('nav'),mn=document.querySelector('main');let last=0,run=0,hold=0,moved=-1e4,pinned=false,eaten='';
 function fold(on){if(nav.classList.contains('mini')===on)return;nav.classList.toggle('mini',on);$('open').setAttribute('aria-label',on?'افتح القائمة':'الباركود')}
 function still(){hold=performance.now()+250;run=0}
-mn.addEventListener('scroll',()=>{const y=mn.scrollTop,d=y-last,max=mn.scrollHeight-mn.clientHeight;last=y;if(performance.now()<hold)return;
+mn.addEventListener('scroll',()=>{const y=mn.scrollTop,d=y-last,max=mn.scrollHeight-mn.clientHeight;last=y;moved=performance.now();if(moved<hold)return;
   if(y<24){run=0;return fold(false)}if(y>max-2||d===0)return;
-  run=Math.sign(d)===Math.sign(run)?run+d:d;if(run>14)fold(true)},{passive:true});
-nav.onclick=e=>{const b=e.target.closest('button');if(b?.id==='open'&&nav.classList.contains('mini'))return fold(false);if(b?.id==='plus')return sheet(!$('sheet').classList.contains('on'));if(b){sheet(false);if(b.dataset.s==='book')view='today';go(b.dataset.s)}};
+  run=Math.sign(d)===Math.sign(run)?run+d:d;if(run>14&&!pinned)fold(true)},{passive:true});
+// While the page is still gliding, iPhone spends the first tap on stopping it and sends no click, so the U and the plus answer the touch itself.
+// "eaten" skips the click that may follow that touch. "pinned" keeps the bar open until the next scroll the barber starts himself.
+const unfold=()=>{pinned=true;fold(false)};
+nav.addEventListener('touchstart',e=>{eaten='';if(e.target.closest('.hub')&&nav.classList.contains('mini')){eaten='open';unfold()}
+  else if(performance.now()-moved<150&&(e.target.closest('#plus')||e.target.closest('.tap.one'))){eaten='plus';sheet(!$('sheet').classList.contains('on'))}},{passive:true});
+mn.addEventListener('touchstart',()=>{pinned=false;run=0},{passive:true});mn.addEventListener('wheel',()=>{if(performance.now()-moved>150)pinned=false},{passive:true});
+nav.onclick=e=>{const b=e.target.closest('button');if(eaten&&b?.id===eaten){eaten='';return}if(b?.id==='open'&&nav.classList.contains('mini'))return unfold();if(b?.id==='plus')return sheet(!$('sheet').classList.contains('on'));if(b){sheet(false);if(b.dataset.s==='book')view='today';go(b.dataset.s)}};
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b){view=b.dataset.v;draw()}};
 $('add').onclick=()=>openForm();
 const pad=n=>String(n).padStart(2,'0'),hour=h=>h===24?'12 بالليل':clock(pad(h)+':00')+' '+half(pad(h)+':00');
