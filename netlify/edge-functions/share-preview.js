@@ -23,7 +23,8 @@ export default async (request, context) => {
     });
     const s = r.ok ? await r.json() : null;
     if (s) {
-      const title = s.name ? 'احجز عند ' + s.name : 'احجز موعدك';
+      const who = [s.barber, s.name].filter(Boolean).join('، ');
+      const title = who ? 'احجز عند ' + who : 'احجز موعدك';
       const pic = s.cover || s.logo || (s.gallery || [])[0];
       const image = pic ? API + '/storage/v1/object/public/shop/' + pic : url.origin + '/icon-512.png';
       const tags = [
