@@ -38,7 +38,7 @@ section{max-width:720px;margin:auto;padding:24px 16px calc(124px + env(safe-area
 button,.go,.up{-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .22s cubic-bezier(.3,1.7,.5,1),filter .22s,background-color .15s}
 button:active:not(:disabled),.go:active,.up:active{transform:scale(.94);filter:brightness(.72);transition-duration:.05s}
 nav button:active:not(:disabled){filter:none;transform:scale(.88)}
-nav #open:active:not(:disabled),.hub:active>#open{transform:scale(.86);filter:brightness(.8)}
+nav #open:active:not(:disabled),nav .hub:active>#open{transform:scale(.78);filter:brightness(.8)}
 .tap{flex:1;position:relative;display:flex}.tap:active>button{transform:scale(.88)}
 .hx{position:absolute;z-index:2;inset:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .hub>.hx{inset:auto;top:-14px;left:2px;width:62px;height:62px;border-radius:50%}
@@ -283,7 +283,11 @@ textarea{padding:14px 18px;min-height:130px;resize:vertical}
 <style>
 nav,#sheet{--glass:var(--bar);--b:max(14px,calc(env(safe-area-inset-bottom,0px) - 6px));position:fixed;z-index:1;inset-inline:max(16px,calc(50% - 200px))}
 nav{bottom:var(--b);display:flex;gap:8px}
-.pill{position:relative;flex:1;display:flex;padding:5px}
+nav{pointer-events:none}nav>*{pointer-events:auto}
+.pill{--e:.42s cubic-bezier(.3,1.18,.4,1);position:relative;flex:none;width:calc(100% - 70px);margin-inline-start:auto;display:flex;padding:5px;transition:width var(--e),padding var(--e)}
+.pill>:not(.hub){transition:opacity .22s .12s,visibility .3s,transform .22s}
+.mini .pill{width:62px;padding:5px 0}
+.mini .pill>:not(.hub){overflow:hidden;opacity:0;visibility:hidden;transition:opacity .12s,visibility .12s;pointer-events:none}
 .pill::before,.hub::before,#plus,#sheet{background:linear-gradient(180deg,#ffffff24,#ffffff08 45%,#ffffff12),var(--glass);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid #ffffff2e}
 .pill::before,.hub::before{content:"";position:absolute;z-index:-1}
 .pill::before,#plus,#sheet{box-shadow:inset 0 1px 0 #ffffff3d,inset 0 -1px 0 #ffffff14,0 10px 30px #0008}
@@ -292,9 +296,11 @@ nav button{flex:1;flex-direction:column;border:0;border-radius:26px;min-height:5
 nav svg{width:23px;height:23px;fill:currentColor;stroke:currentColor;stroke-width:0;stroke-linecap:round;stroke-linejoin:round}
 nav button[aria-current=page]{color:var(--ac);font-weight:700;background:#0006}
 nav :focus-visible{outline-offset:-4px}
-.hub{flex:0 0 66px;position:relative}
+.hub{flex:0 0 66px;position:relative;transition:flex-basis var(--e)}.mini .hub{flex-basis:62px}
+.hub::before{transition:opacity .16s .2s}.mini .hub::before{opacity:0;transition-delay:0s}
 .hub::before{top:-21px;left:-5px;width:76px;height:76px;border-radius:50%;clip-path:inset(0 0 calc(100% - 17px) 0)}
-nav #open{position:absolute;top:-14px;left:2px;width:62px;height:62px;min-height:0;border-radius:50%;background:var(--ac);color:var(--on);box-shadow:0 4px 14px #0008}
+nav #open{position:absolute;top:-14px;left:2px;width:62px;height:62px;min-height:0;border-radius:50%;background:var(--ac);color:var(--on);box-shadow:0 4px 14px #0008;transition:top var(--e),left var(--e),transform .28s cubic-bezier(.3,1.5,.5,1),filter .22s}
+nav.mini #open{top:-5px;left:0;transform:scale(.87)}nav.mini .hub>.hx{top:-5px;left:0}
 nav #open svg{width:50px;height:50px}
 nav #open[aria-current=page]{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ac)}
 nav #open:focus-visible,#plus:focus-visible{outline-offset:3px}
@@ -305,7 +311,7 @@ nav #plus{flex:none;width:62px;height:62px;border:1px solid #ffffff2e;border-rad
 #sheet:not(.on){opacity:0;visibility:hidden;transform:translateY(24px) scale(.6)}
 #scrim{position:fixed;z-index:1;inset:0;background:#0007;transition:opacity .2s,visibility .2s}#scrim:not(.on){opacity:0;visibility:hidden}
 @media(max-width:380px){nav button{font-size:10.400px}}
-@media(max-width:350px){nav,#sheet{inset-inline:8px}nav{gap:6px}nav button{font-size:9.500px}.hub{flex-basis:62px}.hub::before{left:-7px}nav #open{left:0}nav #plus{width:52px;height:52px;align-self:center}}
+@media(max-width:350px){nav,#sheet{inset-inline:8px}nav{gap:6px}nav button{font-size:9.500px}.hub{flex-basis:62px}.hub::before{left:-7px}nav #open{left:0}nav #plus{width:52px;height:52px;align-self:center}nav:not(.mini) .pill{width:calc(100% - 58px)}}
 @media(prefers-reduced-transparency:reduce){nav,#sheet{--glass:var(--card)}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){nav,#sheet{--glass:var(--card)}}
 </style>
@@ -469,7 +475,7 @@ function drawDay(live){
     +shut.filter(b=>b.day===hday&&b.to_min>h0*60&&b.from_min<h1*60).map(b=>`<div class="off" style="${box(Math.max(b.from_min,h0*60),Math.min(b.to_min,h1*60))}inset-inline:64px 0"><span>مقفل</span><button data-open="${esc(b.id)}">افتحه</button></div>`).join('')
     +l.map(x=>`<button class="ev ${gone(x)?'old':x.st}${x.missed?' miss':''}${x.n>1?' slim':''}" data-ev="${esc(x.id)}" style="${box(x.a,x.z)}inset-inline-start:calc(64px + ${W}*${x.c}/${x.n});width:calc(${W}/${x.n} - ${x.n>1?4:0}px)"><time>${clock(x.time)}</time><b>${esc(x.name)}</b><small>${x.missed?'ما جا':gone(x)?'خلص':x.st==='ok'?'أكد':x.st==='sent'?'ننتظر رده':'ما انرسل تذكير'}</small></button>`).join('')
     +(hday===day(0)&&n>=h0*60&&n<=h1*60?`<div class="now" style="top:${y(n)-1}px"></div>`:'');
-  if(atNow&&conf.id){atNow=false;const w=$('cal').querySelector('.now'),m=document.querySelector('main');if(w)m.scrollTop=Math.max(0,w.getBoundingClientRect().top-m.getBoundingClientRect().top+m.scrollTop-m.clientHeight*.4)}
+  if(atNow&&conf.id){atNow=false;const w=$('cal').querySelector('.now'),m=document.querySelector('main');if(w)still(),m.scrollTop=Math.max(0,w.getBoundingClientRect().top-m.getBoundingClientRect().top+m.scrollTop-m.clientHeight*.4)}
 }
 $('week').onclick=e=>{const b=e.target.closest('button');if(b){hday=b.dataset.d;draw()}};
 $('cal').onclick=e=>{const o=e.target.closest('[data-open]'),v=e.target.closest('[data-ev]'),h=e.target.closest('button[data-h]');
@@ -513,7 +519,7 @@ let pt;
 function fillPrices(){$('prices').innerHTML=conf.durs.map(m=>`<label>${DUR[m]}<input data-p="${m}" id="price${m}" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="مثال: 40" value="${+conf.prices[m]||''}"></label>`).join('')}
 $('prices').oninput=e=>{const i=e.target,v=digits(i.value).replace(/\D/g,'').slice(0,5);i.value=v;const p={...conf.prices};if(+v)p[i.dataset.p]=+v;else delete p[i.dataset.p];conf={...conf,prices:p};clearTimeout(pt);pt=setTimeout(()=>saveShop({prices:conf.prices}),700)};
 const setMiss=(x,missed)=>{items=items.map(i=>i.id===x.id?{...i,missed}:i);draw();return write(()=>api('appointments?id=eq.'+x.id,'PATCH',{missed}))};
-function go(s){if(screen==='page'&&s!=='page'&&pgSaved){if(dirty()){leaveTo=s;$('pdlg').showModal();return}sweep(refs(conf.pg));pgSaved=null}screen=s;$('toast').hidden=true;document.querySelector('main').scrollTop=0;if(s==='home'){hday=day(0);atNow=true}draw();if(s!=='home')document.querySelector('main').scrollTop=0}
+function go(s){still();fold(false);if(screen==='page'&&s!=='page'&&pgSaved){if(dirty()){leaveTo=s;$('pdlg').showModal();return}sweep(refs(conf.pg));pgSaved=null}screen=s;$('toast').hidden=true;document.querySelector('main').scrollTop=0;if(s==='home'){hday=day(0);atNow=true}draw();if(s!=='home')document.querySelector('main').scrollTop=0}
 function toast(m,old){$('toast').lastElementChild.hidden=!old;$('toast').firstElementChild.textContent=m;undo=old;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,7000)}
 function openForm(x){edit=x&&x.id||null;warned='';$('err').hidden=true;$('ft').textContent=edit?'تعديل الموعد':'موعد جديد';
   $('name').value=x?x.name:'';$('phone').value=x?x.phone:'';$('date').value=x?x.date:day(view==='tom'?1:0);$('time').value=x?x.time:'17:00';$('mins').value=x&&x.mins||conf.durs[0];$('dlg').showModal()}
@@ -553,7 +559,14 @@ if(!navigator.vibrate&&'switch' in HTMLInputElement.prototype)all('nav button').
   l.addEventListener('click',e=>{e.stopPropagation();if(e.target!==i)b.click()})});
 const sheet=on=>{for(const i of['sheet','scrim'])$(i).classList.toggle('on',on);$('plus').setAttribute('aria-expanded',on);$('plus').setAttribute('aria-label',on?'إغلاق':'إضافة')};
 $('scrim').onclick=()=>sheet(false);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sheet').classList.contains('on')){sheet(false);$('plus').focus()}});
-document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b?.id==='plus')return sheet(!$('sheet').classList.contains('on'));if(b){sheet(false);if(b.dataset.s==='book')view='today';go(b.dataset.s)}};
+// Scrolling down folds the bar into the U on the left. Scrolling up, reaching the top or tapping the U opens it again.
+const nav=document.querySelector('nav'),mn=document.querySelector('main');let last=0,run=0,hold=0;
+function fold(on){if(nav.classList.contains('mini')===on)return;nav.classList.toggle('mini',on);$('open').setAttribute('aria-label',on?'افتح القائمة':'الباركود')}
+function still(){hold=performance.now()+250;run=0}
+mn.addEventListener('scroll',()=>{const y=mn.scrollTop,d=y-last,max=mn.scrollHeight-mn.clientHeight;last=y;if(performance.now()<hold)return;
+  if(y<24){run=0;return fold(false)}if(y>max-2||d===0)return;
+  run=Math.sign(d)===Math.sign(run)?run+d:d;if(run>14)fold(true);else if(run<-14)fold(false)},{passive:true});
+nav.onclick=e=>{const b=e.target.closest('button');if(b?.id==='open'&&nav.classList.contains('mini'))return fold(false);if(b?.id==='plus')return sheet(!$('sheet').classList.contains('on'));if(b){sheet(false);if(b.dataset.s==='book')view='today';go(b.dataset.s)}};
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b){view=b.dataset.v;draw()}};
 $('add').onclick=()=>openForm();
 const pad=n=>String(n).padStart(2,'0'),hour=h=>h===24?'12 بالليل':clock(pad(h)+':00')+' '+half(pad(h)+':00');
