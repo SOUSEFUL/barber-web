@@ -559,13 +559,13 @@ if(!navigator.vibrate&&'switch' in HTMLInputElement.prototype)all('nav button').
   l.addEventListener('click',e=>{e.stopPropagation();if(e.target!==i)b.click()})});
 const sheet=on=>{for(const i of['sheet','scrim'])$(i).classList.toggle('on',on);$('plus').setAttribute('aria-expanded',on);$('plus').setAttribute('aria-label',on?'إغلاق':'إضافة')};
 $('scrim').onclick=()=>sheet(false);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sheet').classList.contains('on')){sheet(false);$('plus').focus()}});
-// Scrolling down folds the bar into the U on the left. Scrolling up, reaching the top or tapping the U opens it again.
+// Scrolling down folds the bar into the U on the left. It opens again only at the very top or by tapping the U.
 const nav=document.querySelector('nav'),mn=document.querySelector('main');let last=0,run=0,hold=0;
 function fold(on){if(nav.classList.contains('mini')===on)return;nav.classList.toggle('mini',on);$('open').setAttribute('aria-label',on?'افتح القائمة':'الباركود')}
 function still(){hold=performance.now()+250;run=0}
 mn.addEventListener('scroll',()=>{const y=mn.scrollTop,d=y-last,max=mn.scrollHeight-mn.clientHeight;last=y;if(performance.now()<hold)return;
   if(y<24){run=0;return fold(false)}if(y>max-2||d===0)return;
-  run=Math.sign(d)===Math.sign(run)?run+d:d;if(run>14)fold(true);else if(run<-14)fold(false)},{passive:true});
+  run=Math.sign(d)===Math.sign(run)?run+d:d;if(run>14)fold(true)},{passive:true});
 nav.onclick=e=>{const b=e.target.closest('button');if(b?.id==='open'&&nav.classList.contains('mini'))return fold(false);if(b?.id==='plus')return sheet(!$('sheet').classList.contains('on'));if(b){sheet(false);if(b.dataset.s==='book')view='today';go(b.dataset.s)}};
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b){view=b.dataset.v;draw()}};
 $('add').onclick=()=>openForm();
