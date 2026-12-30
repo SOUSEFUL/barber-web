@@ -557,7 +557,7 @@ $('lform').onsubmit=async e=>{e.preventDefault();const d=$('lday').value,al=$('l
 if(!navigator.vibrate&&'switch' in HTMLInputElement.prototype)all('nav button').forEach(b=>{let w=b.parentNode;if(!w.classList.contains('hub')){w=document.createElement('span');w.className=b.id==='plus'?'tap one':'tap';b.replaceWith(w);w.append(b)}
   const l=document.createElement('label'),i=document.createElement('input');l.className='hx';l.setAttribute('aria-hidden','true');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;l.append(i);w.append(l);
   l.addEventListener('click',e=>{e.stopPropagation();if(e.target!==i)b.click()})});
-const sheet=on=>{for(const i of['sheet','scrim'])$(i).classList.toggle('on',on);$('plus').setAttribute('aria-expanded',on);$('plus').setAttribute('aria-label',on?'إغلاق':'إضافة')};
+const sheet=on=>{if(on)unfold();for(const i of['sheet','scrim'])$(i).classList.toggle('on',on);$('plus').setAttribute('aria-expanded',on);$('plus').setAttribute('aria-label',on?'إغلاق':'إضافة')};
 $('scrim').onclick=()=>sheet(false);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sheet').classList.contains('on')){sheet(false);$('plus').focus()}});
 // Scrolling down folds the bar into the U on the left. It opens again only at the very top or by tapping the U.
 const nav=document.querySelector('nav'),mn=document.querySelector('main');let last=0,run=0,hold=0,moved=-1e4,pinned=false,eaten='';
