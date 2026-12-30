@@ -311,6 +311,8 @@ textarea{padding:14px 18px;min-height:130px;resize:vertical}
 <div class="chips three" id="share"><button data-w="all">كله لي</button><button data-w="part">نسبة</button><button data-w="pay">راتب ثابت</button></div>
 <label id="pctl" hidden>نسبتك من كل حلاقة (%)<input id="pct" inputmode="numeric" maxlength="3" autocomplete="off"></label>
 <label id="pbox">سعر الحلاقة الواحدة (ريال)<input id="price" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="مثال: 40"></label><p class="note" id="snote" style="margin:-6px 0 20px"></p>
+<p style="font-weight:500;margin:0 0 6px">لين متى يقدر الزبون يلغي أو يغير موعده؟</p>
+<div class="chips three" id="can"><button data-h="1">قبله بساعة</button><button data-h="2">قبله بساعتين</button><button data-h="24">قبله بيوم</button></div><p class="note" style="margin:-6px 0 20px">بعدها لازم يكلمك.</p>
 </div>
 <div data-sub="msg" hidden><h1>رسالة التذكير</h1>
 <label>اكتبها بطريقتك<textarea id="tpl"></textarea></label>
@@ -455,21 +457,21 @@ const take=j=>setSes({a:j.access_token,r:j.refresh_token,x:Date.now()+(j.expires
 async function fresh(){if(ses.x>Date.now())return;refreshing??=post('token?grant_type=refresh_token',{refresh_token:ses.r}).then(take).finally(()=>refreshing=null);
   try{await refreshing}catch(e){if(e.status>=400&&e.status<500)leave();throw e}}
 async function api(path,method='GET',body){await fresh();const q=await fetch(URL_+'/rest/v1/'+path,{method,headers:{apikey:KEY,Authorization:'Bearer '+ses.a,'Content-Type':'application/json',Prefer:'return=representation'},body:body&&JSON.stringify(body)});if(!q.ok)throw Error(q.status);return q.json()}
-const row=a=>({id:a.id,name:a.name,phone:a.phone,date:a.day,time:a.start.slice(0,5),st:a.status,web:a.source==='web',mins:a.mins,mine:a.by_shop,missed:a.missed,price:a.price});
+const row=a=>({id:a.id,name:a.name,phone:a.phone,date:a.day,time:a.start.slice(0,5),st:a.status,web:a.source==='web',mins:a.mins,mine:a.by_shop,missed:a.missed,price:a.price,token:a.token,guest:a.guest||''});
 const back=new URLSearchParams(location.hash.slice(1));let fromMail='';
 if(back.get('access_token')){setSes({a:back.get('access_token'),r:back.get('refresh_token'),x:Date.now()+((+back.get('expires_in')||3600)-60)*1000});fromMail=back.get('type')||'';history.replaceState(null,'',location.pathname)}
 else if(back.get('error_code')||back.get('error')){fromMail='bad';history.replaceState(null,'',location.pathname)}
 const skipped=()=>{try{return localStorage.getItem('ustavu-later')===conf.id}catch{return false}};
 function leave(){more='';setSes(null);items=[];shut=[];known=null;conf={...conf,id:'',slug:''};screen='auth';draw()}
 async function sync(){if(!ses||busy)return;
-  const [la,sh]=await Promise.all([api(`appointments?select=*&shop_id=eq.${conf.id}&order=day.desc,start.desc&limit=1000`),api(`blocks?select=*&shop_id=eq.${conf.id}&day=gte.${day(0)}&order=day,from_min&limit=500`)]),l=la.map(row);if(busy||!ses)return;shut=sh;
+  const [la,sh]=await Promise.all([api(`appointments?select=*&shop_id=eq.${conf.id}&order=day.desc,start.desc&limit=1000`),api(`blocks?select=*&shop_id=eq.${conf.id}&day=gte.${day(0)}&order=day,from_min&limit=500`)]),l=la.map(row);if(busy||!ses)return;shut=sh;const was=known?new Map(items.map(x=>[x.id,x])):new Map(),did=l.filter(x=>was.has(x.id)&&x.guest&&!gone(x)&&(x.guest!==was.get(x.id).guest||x.guest==='moved'&&x.date+x.time!==was.get(x.id).date+was.get(x.id).time));
   const nw=known?l.filter(x=>x.web&&!known.has(x.id)):[];items=l;if(!known)aim=true;known=new Set(l.map(x=>x.id));draw();
-  if(nw.length)toast(nw.length===1?`حجز جديد: ${nw[0].name}، ${when(nw[0].date)} ${clock(nw[0].time)}`:`وصلك ${nw.length} حجوزات جديدة`)}
+  if(nw.length)toast(nw.length===1?`حجز جديد: ${nw[0].name}، ${when(nw[0].date)} ${clock(nw[0].time)}`:`وصلك ${nw.length} حجوزات جديدة`);else if(did.length){const x=did[0],o=was.get(x.id);toast(did.length>1?`${did.length} زبائن غيروا أو ألغوا مواعيدهم`:x.guest==='no'?`${x.name} ألغى موعده، ${when(o.date)} ${clock(o.time)}`:`${x.name} غيّر موعده إلى ${when(x.date)} ${clock(x.time)}`)}}
 function showUrl(){$('prev').href=$('prev2').href='/'+conf.slug+'?app'}
 async function enter(){let s=(await api('shops?select=*'))[0];if(!s)s=(await api('shops','POST',{name:'',tpl:TPL}))[0];
-  conf={barber:s.barber||'',share:s.share??null,shop:s.name,tpl:s.tpl||TPL,from:s.open_h,to:s.close_h,durs:s.durations,prices:s.prices||{},pg:Object.fromEntries(['bio','logo','cover','gallery','accent','theme','insta','map_url'].map(k=>[k,s[k]])),id:s.id,slug:s.slug,code:s.code};
+  conf={barber:s.barber||'',share:s.share??null,cancel:s.cancel_h||2,shop:s.name,tpl:s.tpl||TPL,from:s.open_h,to:s.close_h,durs:s.durations,prices:s.prices||{},pg:Object.fromEntries(['bio','logo','cover','gallery','accent','theme','insta','map_url'].map(k=>[k,s[k]])),id:s.id,slug:s.slug,code:s.code};
   $('bname').value=conf.barber;$('sname').value=conf.shop;$('tpl').value=conf.tpl;$('from').value=conf.from;$('to').value=conf.to;
-  fillPg();fillPrices();fillShare();showUrl();
+  fillPg();fillPrices();fillShare();fillCan();showUrl();
   if(screen==='auth'||screen==='newpw'){screen=location.hash==='#link'?'link':'home';if(!called()&&!skipped()){screen='start';step=1;fillStart()}};if(location.hash)history.replaceState(null,'',location.pathname);draw();const p=fee()||Math.max(0,...Object.values(conf.prices).map(Number));if(p&&Object.keys(DUR).some(k=>+conf.prices[k]!==p)){conf={...conf,prices:same(p)};fillPrices();saveShop({prices:conf.prices})}
   await sync()}
 const bad=()=>toast('ما انحفظ. شيك على النت وجرب مرة ثانية.');
@@ -496,9 +498,10 @@ function draw(){
   $('lock').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="${lk?'M8 11V7.500a4 4 0 0 1 8 0V11':'M8 11V7a4 4 0 0 1 7.700-1.500'}M12 15v2"/></svg>`;
   const inView=k=>view==='all'||k===day(view==='tom'?1:0);
   const locks=shut.filter(b=>inView(b.day)).map(b=>`<li class="shut"><span>${view==='all'?esc(when(b.day))+'، ':''}${b.from_min===0&&b.to_min===1440?'اليوم كامل مقفل':`مقفل من ${at(b.from_min)} إلى ${at(b.to_min)}`}</span><button data-open="${esc(b.id)}">افتحه</button></li>`).join('');
-  $('list').innerHTML=locks+((view==='all'?[...live.filter(x=>!gone(x)),...live.filter(gone).reverse()]:live.filter(x=>x.date===day(view==='tom'?1:0))).map(x=>`<li><time class="clk">${esc(clock(x.time))}<small>${half(x.time)}</small></time>
-<div><b>${esc(x.name)}</b><span class="sub">${view==='all'?esc(when(x.date))+'، ':''}${DUR[x.mins]||''}</span><span class="tel">${esc(x.phone)}</span><br><span class="st ${x.missed||x.st==='new'&&!gone(x)?'new':''}">${x.missed?'ما جا':gone(x)?'خلص الموعد':names[x.st]||''}${x.web?'، حجز بنفسه':''}</span></div>
-<div class="acts" data-id="${esc(x.id)}">${gone(x)?(x.missed?'<button data-a="came" style="flex:1">لا، جا</button>':'<button data-a="miss" style="flex:1">ما جا</button>'):x.st==='new'?'<button class="main" data-a="remind">تذكير</button>':x.st==='sent'?'<button class="main" data-a="ok">أكد</button>':''}<button data-a="more" aria-expanded="${more===x.id}">${more===x.id?'أقل':'المزيد'}</button>${more!==x.id?'':`${x.st==='new'?'':'<button data-a="remind">أعد التذكير</button>'}<button data-a="edit">تعديل</button><button data-a="no">الزبون اعتذر</button><button data-a="off" class="danger">ما أقدر</button>`}</div></li>`).join('')||(locks?'':'<li class="empty">ما فيه مواعيد هنا. اضغط "موعد جديد" وأضف أول واحد.</li>'));
+  const outs=items.filter(x=>x.st==='no'&&x.guest==='no'&&!gone(x)&&inView(x.date)).sort(by).map(x=>`<li class="shut"><span><b>${esc(x.name)}</b> ألغى موعده<br>${view==='all'?esc(when(x.date))+'، ':''}${esc(clock(x.time))} ${half(x.time)}</span></li>`).join('');
+  $('list').innerHTML=outs+locks+((view==='all'?[...live.filter(x=>!gone(x)),...live.filter(gone).reverse()]:live.filter(x=>x.date===day(view==='tom'?1:0))).map(x=>`<li><time class="clk">${esc(clock(x.time))}<small>${half(x.time)}</small></time>
+<div><b>${esc(x.name)}</b><span class="sub">${view==='all'?esc(when(x.date))+'، ':''}${DUR[x.mins]||''}</span><span class="tel">${esc(x.phone)}</span><br><span class="st ${x.missed||x.st==='new'&&!gone(x)?'new':''}">${x.missed?'ما جا':gone(x)?'خلص الموعد':names[x.st]||''}${!gone(x)&&x.st==='new'&&x.guest==='moved'?'، غيّر وقته بنفسه':x.web?'، حجز بنفسه':''}</span></div>
+<div class="acts" data-id="${esc(x.id)}">${gone(x)?(x.missed?'<button data-a="came" style="flex:1">لا، جا</button>':'<button data-a="miss" style="flex:1">ما جا</button>'):x.st==='new'?'<button class="main" data-a="remind">تذكير</button>':x.st==='sent'?'<button class="main" data-a="ok">أكد</button>':''}<button data-a="more" aria-expanded="${more===x.id}">${more===x.id?'أقل':'المزيد'}</button>${more!==x.id?'':`${x.st==='new'?'':'<button data-a="remind">أعد التذكير</button>'}<button data-a="edit">تعديل</button><button data-a="no">الزبون اعتذر</button><button data-a="off" class="danger">ما أقدر</button>`}</div></li>`).join('')||(locks||outs?'':'<li class="empty">ما فيه مواعيد هنا. اضغط "موعد جديد" وأضف أول واحد.</li>'));
   $('me').style.backgroundImage=pic(conf.pg.logo);$('me').textContent=conf.pg.logo?'':[...called()][0]||'U';
   for(const d of all('#set [data-sub]'))d.hidden=d.dataset.sub!==sub;$('sx').hidden=!!sub;$('sb').hidden=!sub;
   if(base==='stats')drawStats();
@@ -579,6 +582,8 @@ const setShare=n=>{conf={...conf,share:n};fillShare();clearTimeout(sht);sht=setT
 $('share').onclick=e=>{const b=e.target.closest('button');if(!b)return;const part=conf.share>0&&conf.share<100;if(b.dataset.w==='part'){if(!part)setShare(50)}else setShare(b.dataset.w==='pay'?0:100)};
 $('pct').oninput=()=>{const v=digits($('pct').value).replace(/\D/g,'').slice(0,3);$('pct').value=v;if(+v>0&&+v<100)setShare(+v)};$('pct').onblur=()=>fillShare();
 const setMiss=(x,missed)=>{items=items.map(i=>i.id===x.id?{...i,missed}:i);draw();return write(()=>api('appointments?id=eq.'+x.id,'PATCH',{missed}))};
+const fillCan=()=>$('can').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.h===conf.cancel));
+$('can').onclick=e=>{const b=e.target.closest('button');if(!b)return;conf={...conf,cancel:+b.dataset.h};fillCan();saveShop({cancel_h:conf.cancel})};
 let sub='',under='home';
 function openSet(to=''){if(screen!=='set')under=screen;sub=to;screen='set';$('toast').hidden=true;$('set').classList.remove('bye');$('veil').classList.remove('bye');$('set').style.transform='';draw();$('set').scrollTop=0}
 function closeSet(){if(screen!=='set'||$('set').classList.contains('bye'))return;$('set').classList.add('bye');$('veil').classList.add('bye');setTimeout(()=>{$('set').classList.remove('bye');$('veil').classList.remove('bye');$('set').style.transform='';if(screen==='set'){screen=under;draw();if(under==='home')$('me').focus({preventScroll:true})}},260)}
@@ -588,7 +593,7 @@ function openForm(x){edit=x&&x.id||null;warned='';$('err').hidden=true;$('ft').t
   $('name').value=x?x.name:'';$('phone').value=x?x.phone:'';$('date').value=x?x.date:day(view==='tom'?1:0);$('time').value=x?x.time:'17:00';$('mins').value=x&&x.mins||conf.durs[0];$('dlg').showModal()}
 function fail(m,el){$('err').textContent=m;$('err').hidden=false;el.focus()}
 function link(){const p=intl(cur.phone);$('wa').hidden=!p;if(p)$('wa').href='https://wa.me/'+p+'?text='+encodeURIComponent($('text').value)}
-function remind(x){cur=x;$('text').value=conf.tpl.split('[الاسم]').join(x.name).split('[اليوم]').join(when(x.date)).split('[الوقت]').join(clock(x.time)+' '+half(x.time))+sign();
+function remind(x){cur=x;$('text').value=conf.tpl.split('[الاسم]').join(x.name).split('[اليوم]').join(when(x.date)).split('[الوقت]').join(clock(x.time)+' '+half(x.time))+sign()+(x.token&&conf.code?`\n\nتبي تلغي أو تغير الوقت؟ من هنا:\n${location.origin}/q/${conf.code}?m=${x.token}`:'');
   $('mnote').textContent='بعد ما ترسلها في الواتساب، ارجع واضغط "أرسلتها".';link();$('msg').showModal()}
 const setSt=(x,st,mine=false)=>{items=items.map(i=>i.id===x.id?{...i,st,mine}:i);draw();return write(()=>api('appointments?id=eq.'+x.id,'PATCH',{status:st,by_shop:mine}))};
 const addShut=b=>write(async()=>{const q=await api('blocks','POST',{...b,shop_id:conf.id});shut=shut.concat(q);draw();return q[0]});
@@ -746,7 +751,7 @@ $('form').onsubmit=e=>{e.preventDefault();
   const c=items.find(x=>x.id!==edit&&x.st!=='no'&&x.date===d&&toMin(x.time)<toMin(t)+mm&&toMin(x.time)+x.mins>toMin(t)),k=shut.some(b=>b.day===d&&b.from_min<toMin(t)+mm&&b.to_min>toMin(t));
   if((c||k)&&warned!==d+t+mm){warned=d+t+mm;return fail(`${c?c.name+' عنده موعد بنفس الوقت':'هذا الوقت مقفل'}. اضغط حفظ مرة ثانية إذا تبغاه.`,$('time'))}
   const old=items.find(x=>x.id===edit),moved=!old||old.date!==d||old.time!==t;
-  const b={name:n,phone:digits(p),day:d,start:t,mins:mm,status:moved?'new':old.st,...(moved?{missed:false}:{})},id=edit;
+  const b={name:n,phone:digits(p),day:d,start:t,mins:mm,status:moved?'new':old.st,...(moved?{missed:false,...(edit?{guest:''}:{})}:{})},id=edit;
   $('form').querySelector('.main').disabled=true;
   write(()=>id?api('appointments?id=eq.'+id,'PATCH',b):api('appointments','POST',{...b,shop_id:conf.id})).then(q=>{$('form').querySelector('.main').disabled=false;
     if(!q)return fail('ما انحفظ الموعد. شيك على النت وجرب مرة ثانية.',$('name'));
