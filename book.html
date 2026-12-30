@@ -4,72 +4,151 @@
 <meta charset="utf-8">
 <title>احجز موعدك | Ustavu</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#000000">
-<link rel="icon" href="/icon-192.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<meta name="theme-color" content="#0c0f13">
+<link rel="icon" href="/icon-192.png?v=2">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=El+Messiri:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
 <style>
 *{box-sizing:border-box;min-width:0}
-:root{--bg:#000;--ink:#fff;--card:#121214;--line:#2c2c30;--soft:#85858c;--ac:#fff;--on:#000;--err:#ff4d57}
-body.light{--bg:#fff;--ink:#111;--card:#f4f4f5;--line:#d0d0d5;--soft:#707078;--err:#c81e2b;color-scheme:light}
-body{color-scheme:dark;margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif}
-main{max-width:560px;margin:auto;padding:28px 16px 48px}
-h1{font-size:30px;line-height:1.25;margin:0 0 22px;overflow-wrap:anywhere}h2{font-size:18px;margin:26px 0 8px}
+:root{--bg:#0c0f13;--ink:#f7f5f0;--card:#181d24;--line:#323a45;--soft:#a7afb9;--ac:#cfae45;--on:#000;--tx:#cfae45;--err:#ff7078;--name:"El Messiri","IBM Plex Sans Arabic",Tahoma,sans-serif;--pen:"Aref Ruqaa","El Messiri",serif}
+body.light{--bg:#f6f4f0;--ink:#15181c;--card:#fff;--line:#d9d5cc;--soft:#646a72;--err:#b81d2a;color-scheme:light}
+html{background:var(--bg)}
+body{color-scheme:dark;margin:0;min-height:100svh;color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;-webkit-text-size-adjust:100%}
+/* light that falls across the page in the barber's own color, in the slant of a barber pole */
+#glow{position:fixed;z-index:-1;inset:0;overflow:hidden;background:var(--bg)}
+#glow::before{content:"";position:absolute;inset:-20%;background:linear-gradient(122deg,transparent 30%,color-mix(in srgb,var(--ac) 34%,transparent) 41%,transparent 50%,transparent 60%,color-mix(in srgb,var(--ac) 20%,transparent) 68%,transparent 76%);filter:blur(34px)}
+#glow::after{content:"";position:absolute;inset:0;background:linear-gradient(color-mix(in srgb,var(--bg) 75%,transparent),transparent 35%,color-mix(in srgb,var(--bg) 55%,transparent))}
+body.light #glow::before{opacity:.55}
 button,input{font:inherit;color:inherit;border:1px solid var(--line);border-radius:99px;background:var(--card);min-height:50px}
 button{cursor:pointer;font-weight:500}
-input{display:block;width:100%;padding:8px 20px;margin-top:4px}
-label{display:block;font-weight:500;margin-bottom:14px}
+h1,h2,h3{margin:0;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 ::placeholder{color:var(--soft);opacity:.85}
-:focus-visible{outline:3px solid #ff4d57;outline-offset:2px}
-.days{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 8px}
-.days button{flex:none;padding:6px 16px}
-.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
-[aria-pressed=true]{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:700}
-.times button:disabled{background:none;color:var(--soft);cursor:not-allowed;line-height:1.25}
-.times s,.times small{display:block}.times small{font-size:13px}
-#near{width:100%;margin-top:18px;min-height:54px;border-color:var(--ac);font-weight:700}
-#forget{border:0;background:none;color:var(--soft);min-height:44px;padding:0;margin:-8px 0 8px}
-#go{width:100%;background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:700;font-size:18px;min-height:54px}#go:disabled{opacity:.5}
-#back{position:fixed;z-index:5;top:calc(12px + env(safe-area-inset-top,0px));inset-inline-start:16px;display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;background:#000;border:1px solid #fff6;border-radius:99px;color:#fff;text-decoration:none;font-weight:500}
-#cover{display:block;width:100%;height:min(46vw,260px);object-fit:cover}
-#logo{display:block;width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--bg);margin-bottom:12px}
-#back:not([hidden])~#cover[hidden]~main{padding-top:76px}
-#cover:not([hidden])~main #logo{margin-top:-76px;position:relative}
-#at{margin:-16px 0 20px;color:var(--soft);overflow-wrap:anywhere}
-#bio{white-space:pre-line;overflow-wrap:anywhere;margin:-10px 0 14px}
-#links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}#links a{display:inline-flex;align-items:center;min-height:44px;padding:4px 16px;border:1px solid var(--line);border-radius:99px;color:var(--ink);text-decoration:none;font-weight:500}
-#gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory}#gal img{flex:none;height:150px;max-width:80%;border-radius:28px;object-fit:cover;scroll-snap-align:start}
-.err{color:var(--err);font-weight:500}
-#done{text-align:center;padding-top:6vh}#done b{display:block;font-size:26px;margin:8px 0}
+main{display:flex;flex-direction:column;max-width:480px;min-height:100svh;margin:auto;padding:calc(14px + env(safe-area-inset-top,0px)) 14px 0}
+#wait{margin:auto;text-align:center}
+.main{width:100%;min-height:58px;border:1px solid color-mix(in srgb,var(--ac) 60%,#fff);background:linear-gradient(100deg,color-mix(in srgb,var(--ac) 78%,#000),var(--ac) 45%,color-mix(in srgb,var(--ac) 88%,#fff));color:var(--on);font-size:18px;font-weight:700;box-shadow:0 10px 34px color-mix(in srgb,var(--ac) 32%,transparent)}
+.main:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
+.rnd{display:grid;place-content:center;flex:none;width:46px;height:46px;min-height:0;padding:0;border:1px solid #ffffff38;border-radius:50%;background:#0e1217b0;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff}
+.rnd svg,.ln svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* first screen */
+#head{flex:1;display:flex;flex-direction:column}
+#card{position:relative;flex:1;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:38px;overflow:hidden;background:linear-gradient(170deg,color-mix(in srgb,var(--card) 82%,transparent),color-mix(in srgb,var(--ac) 9%,var(--card)))}
+#hero{position:relative;flex:1 0 auto;height:min(54svh,500px);min-height:270px;overflow:hidden}
+#card.many #hero{height:min(42svh,400px)}
+#cover{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+#hero.pic{-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+#mono{position:absolute;inset:0;display:grid;place-items:center;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+#mono::before{content:"";position:absolute;inset:-10%;background:repeating-linear-gradient(122deg,color-mix(in srgb,var(--ac) 20%,transparent) 0 34px,transparent 34px 92px,color-mix(in srgb,var(--ink) 5%,transparent) 92px 126px,transparent 126px 184px);-webkit-mask-image:radial-gradient(closest-side,transparent 34%,#000 95%);mask-image:radial-gradient(closest-side,transparent 34%,#000 95%)}
+#mono::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--ac) 42%,transparent),transparent)}
+#seal{position:relative;z-index:1;display:grid;place-items:center;width:min(218px,29svh);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 24%,color-mix(in srgb,var(--ac) 22%,var(--card)),var(--bg) 78%);box-shadow:0 0 0 2px var(--ac),0 0 0 11px color-mix(in srgb,var(--bg) 60%,transparent),0 0 0 12px color-mix(in srgb,var(--ac) 55%,transparent),0 24px 60px #0009;overflow:hidden}
+#seal b{font:700 min(118px,16svh)/1.5 var(--name);background:linear-gradient(160deg,color-mix(in srgb,var(--tx) 55%,#fff),var(--tx) 55%,color-mix(in srgb,var(--tx) 70%,#000));-webkit-background-clip:text;background-clip:text;color:transparent}
+body.light #seal b{background:var(--tx);-webkit-background-clip:text;background-clip:text}
+#logo{position:relative;display:block;width:100%;height:100%;object-fit:cover}
+#badge{position:absolute;z-index:1;bottom:26px;inset-inline-start:20px;width:62px;height:62px;border-radius:50%;object-fit:cover;border:2px solid var(--ac)}
+#bar{position:absolute;z-index:2;top:14px;inset-inline:14px;display:flex;gap:8px;justify-content:flex-end}
+#back{margin-inline-end:auto;display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border:1px solid #ffffff38;border-radius:99px;background:#0e1217d0;color:#fff;text-decoration:none;font-weight:500}
+#links{display:flex;gap:8px}
+#txt{position:relative;padding:4px 22px 24px}
+#shop{font:700 38px/1.3 var(--name)}
+#at{margin:0;font:400 24px/1.5 var(--pen);color:var(--tx);overflow-wrap:anywhere}
+#bio{white-space:pre-line;overflow-wrap:anywhere;margin:8px 0 0;color:color-mix(in srgb,var(--ink) 82%,transparent)}
+#gal{display:flex;gap:10px;margin:18px -22px 0;padding:0 22px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:22px;scrollbar-width:none}#gal::-webkit-scrollbar{display:none}
+#gal button{flex:none;width:104px;height:132px;padding:0;border-radius:22px;overflow:hidden;scroll-snap-align:start}#gal img{display:block;width:100%;height:100%;object-fit:cover}
+#cta{position:sticky;bottom:0;z-index:2;padding:12px 0 calc(14px + env(safe-area-inset-bottom,0px))}
+#cta::before{content:"";position:absolute;z-index:-1;inset:-26px -14px 0;background:linear-gradient(transparent,var(--bg) 34%);pointer-events:none}
+#near{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin-bottom:6px;border:0;background:none;color:var(--ink)}#near::before{content:"";width:9px;height:9px;border-radius:50%;background:#46c27a;box-shadow:0 0 0 4px #46c27a33}
+#near b{color:var(--tx)}
+/* his own booking */
+.mine{margin-bottom:10px;padding:14px 18px;border:1px solid color-mix(in srgb,var(--ac) 55%,var(--line));border-radius:28px;background:color-mix(in srgb,var(--ac) 12%,var(--card))}
+.mine small{display:block;color:var(--soft);font-size:14px}.mine b{display:block;font-size:20px;line-height:1.4}.mine p{margin:4px 0 0;color:var(--soft);font-size:15px}
+.two{display:flex;gap:8px;margin-top:10px}.two button{flex:1;min-height:46px}.no{color:var(--err)}
+#say{position:fixed;z-index:9;bottom:calc(142px + env(safe-area-inset-bottom,0px));inset-inline:20px;max-width:440px;margin:auto;padding:14px 20px;border-radius:26px;background:var(--ink);color:var(--bg);font-weight:500;text-align:center;box-shadow:0 10px 30px #0007}
+#ask{width:min(360px,calc(100% - 32px));padding:24px 20px 18px;border:1px solid var(--line);border-radius:34px;background:var(--bg);color:var(--ink);text-align:center}#ask::backdrop{background:#000a}#ask h2{font:700 24px/1.4 var(--name)}#ask p{margin:6px 0 18px;color:var(--soft)}#ask button{width:100%;margin-top:8px}#ask .no{border-color:currentColor}
+/* booking sheet */
+#veil{position:fixed;z-index:5;inset:0;background:#000a;animation:dim .3s}@keyframes dim{from{opacity:0}}
+#sheet{position:fixed;z-index:6;inset:auto 0 0;display:flex;flex-direction:column;max-width:520px;max-height:92%;margin:auto;border:1px solid var(--line);border-bottom:0;border-radius:36px 36px 0 0;background:linear-gradient(190deg,color-mix(in srgb,var(--ac) 11%,var(--bg)),var(--bg) 40%);box-shadow:0 -14px 50px #000a;animation:rise .38s cubic-bezier(.2,.9,.25,1)}@keyframes rise{from{transform:translateY(100%)}}
+.bye{pointer-events:none}#sheet.bye{transform:translateY(100%);transition:transform .24s cubic-bezier(.5,0,.8,.4)}#veil.bye{opacity:0;transition:opacity .24s}
+.top{display:flex;align-items:center;gap:12px;padding:16px 18px 6px}.top h2{flex:1;font:700 24px/1.4 var(--name)}
+.top .rnd,.ln .rnd{border-color:var(--line);background:var(--card);color:var(--ink)}
+#f{display:contents}
+.body{flex:1;overflow:hidden auto;overscroll-behavior:contain;padding:8px 18px 18px}
+.foot{padding:12px 18px calc(16px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+h3{margin:22px 0 10px;font-size:16px;font-weight:500;color:var(--soft)}h3:first-child{margin-top:4px}#times h3:first-child{margin-top:20px}
+#durs{display:flex;gap:8px;flex-wrap:wrap}#durs button{flex:1;padding:6px 10px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.days button{display:grid;justify-items:center;gap:4px;padding:2px 0;border:0;border-radius:22px;background:none;font-size:12px;color:var(--soft)}
+.days i{display:grid;place-content:center;width:min(44px,100%);aspect-ratio:1;border:1px solid var(--line);border-radius:50%;background:var(--card);font-style:normal;font-size:17px;font-weight:700;color:var(--ink)}
+.days [aria-pressed=true]{color:var(--tx);font-weight:700}.days [aria-pressed=true] i{background:var(--ac);border-color:var(--ac);color:var(--on)}
+.days .none i{background:none;border-style:dashed;color:var(--soft);font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.grid [aria-pressed=true],#durs [aria-pressed=true]{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:700}
+#full{margin:22px 0;text-align:center;color:var(--soft)}
+#sum{display:flex;align-items:center;gap:14px;margin-bottom:20px;padding:14px 18px;border:1px solid color-mix(in srgb,var(--ac) 50%,var(--line));border-radius:26px;background:color-mix(in srgb,var(--ac) 10%,var(--card))}#sum b{display:block;font-size:19px;line-height:1.4}#sum span{color:var(--soft)}
+input{display:block;width:100%;padding:8px 20px;margin-top:6px}label{display:block;font-weight:500;margin-bottom:14px}
+#forget{border:0;background:none;color:var(--soft);min-height:44px;padding:0;margin:-8px 0 0}
+.err{color:var(--err);font-weight:500;margin:0 0 10px}
+/* confirmation ticket */
+#done{margin:auto 0;padding:24px 0 calc(24px + env(safe-area-inset-bottom,0px))}
+.tk{filter:drop-shadow(0 20px 40px #0008)}
+.t1,.t2{--r:13px}
+.t1{padding:30px 24px 44px;border-radius:34px 34px 0 0;text-align:center;color:var(--on);background:linear-gradient(150deg,color-mix(in srgb,var(--ac) 86%,#fff),var(--ac) 45%,color-mix(in srgb,var(--ac) 72%,#000));-webkit-mask:radial-gradient(circle var(--r) at 0 100%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle var(--r) at 100% 100%,#0000 98%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle var(--r) at 0 100%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle var(--r) at 100% 100%,#0000 98%,#000) 100% 0/51% 100% no-repeat}
+.t1 h1{font:700 34px/1.4 var(--name)}.t1 p{margin:2px 0 0;font-weight:500}
+.t2{position:relative;padding:46px 24px 22px;border-radius:0 0 34px 34px;background:var(--card);-webkit-mask:radial-gradient(circle var(--r) at 0 0,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle var(--r) at 100% 0,#0000 98%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle var(--r) at 0 0,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle var(--r) at 100% 0,#0000 98%,#000) 100% 0/51% 100% no-repeat}
+.t2::before{content:"";position:absolute;top:0;inset-inline:22px;border-top:2px dashed var(--line)}
+.tk{position:relative}.ok{position:absolute;z-index:1;top:var(--y,150px);left:50%;display:grid;place-content:center;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--bg);border:2px solid var(--ac);color:var(--tx);animation:pop .5s .15s cubic-bezier(.3,1.7,.5,1) backwards}@keyframes pop{from{transform:scale(0)}}
+.ok svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2.800;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;animation:tick .4s .5s backwards}@keyframes tick{from{stroke-dashoffset:24}}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;margin:0}dt{font-size:14px;color:var(--soft)}dd{margin:0;font-size:19px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}dl .w{grid-column:1/-1}
+.ln{display:flex;align-items:center;gap:14px;margin:12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:99px;background:color-mix(in srgb,var(--card) 80%,transparent);color:var(--ink);text-decoration:none;font-weight:500}.ln .rnd{background:var(--ac);color:var(--on);border:0}.ln span:last-child{flex:1}
+a.main{display:grid;place-content:center;border-radius:99px;text-decoration:none}
+#done>p{margin:14px 0 0;text-align:center;color:var(--soft)}
+/* photos, full screen */
+#view{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:#000f}
+#strip{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}#strip::-webkit-scrollbar{display:none}#strip img{flex:none;width:100%;height:100%;object-fit:contain;scroll-snap-align:center}
+#vx{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));inset-inline-start:14px}
 
-/* press feedback */
 button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .22s cubic-bezier(.3,1.7,.5,1),filter .22s,background-color .15s}
-button:active:not(:disabled),#links a:active,#back:active{transform:scale(.94);filter:brightness(.72);transition-duration:.05s}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+button:active:not(:disabled),a:active{transform:scale(.95);filter:brightness(.78);transition-duration:.05s}
+#head,#done{animation:in .5s cubic-bezier(.2,.8,.3,1)}@keyframes in{from{opacity:0;transform:translateY(16px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
-<a id="back" href="/#link" hidden>رجوع للتطبيق</a>
-<img id="cover" alt="" hidden>
-<main>
+<div id="glow" aria-hidden="true"></div>
+<main id="page">
 <p id="wait">لحظة، نجيب المواعيد...</p>
-<div id="head" hidden><img id="logo" alt="" hidden>
-<h1 id="shop">احجز موعدك</h1><p id="at" hidden></p>
-<p id="bio" hidden></p><div id="links" hidden></div><div id="gal" tabindex="0" aria-label="صور المحل" hidden></div></div>
-<form id="f" novalidate hidden>
-<div id="dbox" hidden><h2>مدة الموعد</h2><div class="times" id="durs"></div></div>
-<button type="button" id="near" hidden></button>
-<h2>اختر اليوم</h2><div class="days" id="days"></div>
-<h2>اختر الوقت</h2><div class="times" id="times"></div>
-<h2 id="you">بياناتك</h2>
+<div id="head" hidden>
+<div id="mine"></div>
+<div id="card">
+<div id="bar"><a id="back" href="/#link" hidden>رجوع للتطبيق</a><div id="links" hidden></div></div>
+<div id="hero"><img id="cover" alt="" hidden><div id="mono" aria-hidden="true"><div id="seal"><img id="logo" alt="" hidden><b id="ini"></b></div></div><img id="badge" alt="" hidden></div>
+<div id="txt"><h1 id="shop"></h1><p id="at" hidden></p><p id="bio" hidden></p><div id="gal" hidden></div></div>
+</div>
+<div id="cta"><button type="button" id="near" hidden></button><button type="button" class="main" id="book">احجز موعدك</button></div>
+</div>
+<div id="done" role="status" tabindex="-1" hidden>
+<div class="tk"><div class="t1"><h1 id="tt">تم الحجز</h1><p id="hi"></p></div><span class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></span>
+<div class="t2"><dl><div><dt>اليوم</dt><dd id="what"></dd></div><div><dt>الوقت</dt><dd id="when"></dd></div><div class="w"><dt>عند</dt><dd id="with"></dd></div></dl></div></div>
+<a class="ln" id="go2" target="_blank" rel="noopener" hidden><span class="rnd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></span><span>الطريق للمحل</span></a>
+<a class="main" id="ics" style="margin-top:14px">أضف للتقويم</a>
+<div class="two" id="tact" hidden><button type="button" data-mv>غيّر الوقت</button><button type="button" class="no" data-no>ألغِ الموعد</button></div>
+<p id="rule"></p></div>
+</main>
+<div id="veil" hidden></div>
+<section id="sheet" role="dialog" aria-modal="true" aria-labelledby="st" hidden>
+<div class="top"><button type="button" class="rnd" id="prev" aria-label="رجوع لاختيار الوقت" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><h2 id="st" tabindex="-1">متى يناسبك؟</h2><button type="button" class="rnd" id="x" aria-label="إغلاق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<form id="f" novalidate>
+<div class="body" id="s1"><div id="dbox" hidden><h3 style="margin-top:4px">مدة الموعد</h3><div id="durs"></div></div>
+<h3>اليوم</h3><div class="days" id="days"></div><div id="times"></div></div>
+<div class="body" id="s2" hidden><div id="sum"><div><b id="sb"></b><span id="ss"></span></div></div>
 <label>الاسم<input id="name" maxlength="60" autocomplete="name"></label>
 <label>رقم الجوال<input id="phone" type="tel" dir="ltr" placeholder="05XXXXXXXX" autocomplete="tel"></label>
-<button type="button" id="forget" hidden>مو أنت؟ امسح البيانات المحفوظة</button>
-<p class="err" id="err" role="alert" hidden></p>
-<button id="go">احجز</button>
-</form>
-<div id="done" role="status" hidden><h1>تم الحجز</h1><b id="what"></b><p>ننتظرك. إذا ما تقدر تجي، بلّغ المحل.</p></div>
-</main>
+<button type="button" id="forget" hidden>مو أنت؟ امسح البيانات المحفوظة</button></div>
+<div class="foot"><p class="err" id="err" role="alert" hidden></p><button type="button" class="main" id="next" disabled>اختر الوقت</button><button class="main" id="go" hidden>أكد الحجز</button></div>
+</form></section>
+<dialog id="ask" aria-labelledby="at1"><h2 id="at1">تلغي موعدك؟</h2><p id="at2"></p><button type="button" class="no" id="yes">إيه، ألغِه</button><button type="button" id="keep" autofocus>لا، خله</button></dialog>
+<div id="say" role="status" hidden></div>
+<dialog id="view" aria-label="الصور"><div id="strip"></div><button type="button" class="rnd" id="vx" aria-label="إغلاق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></dialog>
 <script>
 {
 const URL_='https://vobppjsfwcrtxrqjiqir.supabase.co',KEY='sb_publishable_mtZmhQ2n1NIz2NdVMZh_QA_SHsmJ15I';
@@ -85,44 +164,97 @@ const clock=t=>(t.slice(0,2)%12||12)+t.slice(2)+(+t.slice(0,2)<12?' ص':' م');
 const mins=t=>t.slice(0,2)*60+ +t.slice(3);
 $('back').hidden=!new URLSearchParams(location.search).has('app');
 const DUR={30:'نص ساعة',60:'ساعة',120:'ساعتين',180:'3 ساعات'};
-let S=null,D='',T='',M=0;
+let S=null,D='',T='',M=0,MV=null,tk=null;
 const slots=d=>{const o=[],step=Math.min(...S.durations);for(let m=S.open*60;m+M<=S.close*60;m+=step){const t=pad(Math.floor(m/60))+':'+pad(m%60);if(d===S.today&&t<=S.now)continue;
-  o.push({t,busy:S.busy.some(b=>b.d===d&&mins(b.t)<m+M&&mins(b.t)+b.m>m)?'محجوز':S.blocks.some(b=>b.d===d&&b.a<m+M&&b.b>m)?'غير متاح':''})}return o};
+  o.push({t,busy:MV&&d===MV.d&&t===MV.t?'موعدك':S.busy.some(b=>!(MV&&b.d===MV.d&&b.t===MV.t&&b.m===MV.m)&&b.d===d&&mins(b.t)<m+M&&mins(b.t)+b.m>m)?'محجوز':S.blocks.some(b=>b.d===d&&b.a<m+M&&b.b>m)?'غير متاح':''})}return o};
 const err=m=>{$('err').textContent=m;$('err').hidden=!m};
+const word=d=>d===S.today?'اليوم':d===add(S.today,1)?'بكرة':dn(d,{weekday:'long'}),who=()=>S.barber||S.name;
+let step=0;
 function draw(){
-  if(!S.durations.includes(M))M=S.durations[0];$('dbox').hidden=S.durations.length<2;
+  if(MV)M=MV.m;else if(!S.durations.includes(M))M=S.durations[0];$('dbox').hidden=!!MV||S.durations.length<2;
   $('durs').innerHTML=S.durations.map(m=>`<button type="button" data-m="${m}" aria-pressed="${m===M}">${DUR[m]}</button>`).join('');
-  const days=[0,1,2,3,4,5,6].map(n=>add(S.today,n)).filter(d=>slots(d).length);if(!days.includes(D)){D=days.find(d=>slots(d).some(x=>!x.busy))||days[0];T=''}
-  const l=slots(D);if(!l.some(x=>x.t===T&&!x.busy))T='';
-  let near=null;for(const d of days){const x=slots(d).find(x=>!x.busy);if(x){near={d,t:x.t};break}}
-  $('near').hidden=!near;if(near){$('near').textContent=`أقرب موعد: ${near.d===S.today?'اليوم':near.d===add(S.today,1)?'بكرة':dn(near.d,{weekday:'long'})} ${clock(near.t)}`;$('near').setAttribute('aria-pressed',near.d===D&&near.t===T);$('near').onclick=()=>{D=near.d;T=near.t;err('');draw();$('you').scrollIntoView({block:'start'})}}
-  $('days').innerHTML=days.map(d=>`<button type="button" data-d="${d}" aria-pressed="${d===D}">${d===S.today?'اليوم':d===add(S.today,1)?'بكرة':dn(d,{weekday:'long',day:'numeric'})}</button>`).join('');
-  $('times').innerHTML=l.map(x=>x.busy?`<button type="button" disabled><s>${clock(x.t)}</s><small>${x.busy}</small></button>`:`<button type="button" data-t="${x.t}" aria-pressed="${x.t===T}">${clock(x.t)}</button>`).join('');
+  const days=[0,1,2,3,4,5,6].map(n=>add(S.today,n)),open=d=>slots(d).filter(x=>!x.busy);if(!days.includes(D)){D=days.find(d=>open(d).length)||days[0];T=''}
+  const l=open(D);if(!l.some(x=>x.t===T))T='';
+  const nd=days.find(d=>open(d).length),near=nd&&{d:nd,t:open(nd)[0].t};
+  $('near').hidden=!near;if(near){$('near').innerHTML=`<span>أقرب وقت: <b>${word(near.d)} ${clock(near.t)}</b></span>`;$('near').onclick=()=>{D=near.d;T=near.t;err('');draw();show(2)}}
+  $('book').disabled=!near;$('book').textContent=near?'احجز موعدك':'ما فيه مواعيد هذا الأسبوع';
+  $('days').innerHTML=days.map(d=>{const n=open(d).length;return `<button type="button" data-d="${d}" class="${n?'':'none'}" aria-pressed="${d===D}" aria-label="${dn(d,{weekday:'long',day:'numeric',month:'long'})}${n?'':'، ما فيه وقت فاضي'}">${d===S.today?'اليوم':dn(d,{weekday:'long'}).replace(/^ال/,'')}<i>${+d.slice(8)}</i></button>`}).join('');
+  $('times').innerHTML=l.length?[['الصبح',0,12],['العصر',12,17],['المساء',17,24]].map(([n,a,z])=>{const p=l.filter(x=>+x.t.slice(0,2)>=a&&+x.t.slice(0,2)<z);return p.length?`<h3>${n}</h3><div class="grid">${p.map(x=>`<button type="button" data-t="${x.t}" aria-pressed="${x.t===T}">${clock(x.t)}</button>`).join('')}</div>`:''}).join(''):'<p id="full">ما فيه وقت فاضي هذا اليوم. جرب يوم ثاني.</p>';
+  $('next').disabled=!T;$('next').textContent=T?`${MV?'غيّره إلى':'التالي'}: ${word(D)} ${clock(T)}`:'اختر الوقت';
+  $('sb').textContent=T?`${word(D)}، ${clock(T)}`:'';$('ss').textContent=[D&&dn(D,{day:'numeric',month:'long'}),S.durations.length>1&&DUR[M],who()&&'عند '+who()].filter(Boolean).join(' · ');
+  if(step===2&&!T){show(1);err('هذا الوقت راح قبل شوي. اختر وقت ثاني.')}
 }
+// step 0: the barber's page, 1: day and time, 2: name and number. The phone's back button walks the same steps.
+function show(n,push=true){const was=step;step=n;const on=n>0;
+  if(on&&push&&!was)history.pushState({b:1},'');
+  if(!on&&MV){MV=null;T='';draw()}$('page').inert=on;document.documentElement.style.overflow=on?'hidden':'';
+  if(!on){for(const i of['sheet','veil'])$(i).classList.add('bye');setTimeout(()=>{if(!step)for(const i of['sheet','veil']){$(i).hidden=true;$(i).classList.remove('bye')}},240);($('done').hidden?$('book'):$('done')).focus({preventScroll:true});return}
+  for(const i of['sheet','veil']){$(i).hidden=false;$(i).classList.remove('bye')}
+  $('s1').hidden=$('next').hidden=n!==1;$('s2').hidden=$('go').hidden=$('prev').hidden=n!==2;$('st').textContent=n===1?(MV?'اختر الوقت الجديد':'متى يناسبك؟'):'مين نحجز له؟';
+  if(was!==n)$('st').focus({preventScroll:true});
+}
+const shut=()=>{if(step)history.back()};
+addEventListener('popstate',()=>{if(step===2){history.pushState({b:1},'');show(1,false)}else if(step===1)show(0,false)});
+$('book').onclick=()=>{err('');show(1)};$('next').onclick=()=>{err('');if(MV)move();else show(2)};$('prev').onclick=()=>{err('');show(1)};
+$('x').onclick=$('veil').onclick=()=>{if(step===2)step=1;shut()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&step)$('x').click()});
 const ME='ustavu-me';try{const m=JSON.parse(localStorage.getItem(ME));if(m){$('name').value=m.n;$('phone').value=m.p;$('forget').hidden=false}}catch{}
 $('forget').onclick=()=>{try{localStorage.removeItem(ME)}catch{}$('name').value=$('phone').value='';$('forget').hidden=true;$('name').focus()};
 let seen='';
 function look(){const k=JSON.stringify([S.barber,S.name,S.bio,S.logo,S.cover,S.gallery,S.accent,S.theme,S.insta,S.map]);if(k===seen)return;seen=k;
   const img=p=>URL_+'/storage/v1/object/public/shop/'+encodeURI(p),lum=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
-  const light=S.theme==='light',bg=light?1:0;let ac=/^#[0-9a-f]{6}$/.test(S.accent)?S.accent:'#ffffff';if((Math.max(lum(ac),bg)+.05)/(Math.min(lum(ac),bg)+.05)<1.6)ac=light?'#111111':'#ffffff';
-  document.body.classList.toggle('light',light);document.body.style.setProperty('--ac',ac);document.body.style.setProperty('--on',lum(ac)>.3?'#000':'#fff');document.querySelector('meta[name=theme-color]').content=light?'#ffffff':'#000000';
-  for(const i of['cover','logo']){$(i).hidden=!S[i];if(S[i])$(i).src=img(S[i])}
-  $('shop').textContent=S.barber||S.name?'احجز عند '+(S.barber||S.name):'احجز موعدك';$('at').textContent=S.name;$('at').hidden=!(S.barber&&S.name);$('bio').textContent=S.bio;$('bio').hidden=!S.bio;
-  $('links').replaceChildren(...[[S.map,'موقعنا'],[S.insta&&'https://instagram.com/'+S.insta,'انستقرام']].filter(x=>x[0]).map(([h,t])=>{const a=document.createElement('a');a.href=h;a.target='_blank';a.rel='noopener';a.textContent=t;return a}));$('links').hidden=!S.map&&!S.insta;
-  $('gal').replaceChildren(...S.gallery.map(p=>{const i=new Image();i.src=img(p);i.alt='';i.loading='lazy';return i}));$('gal').hidden=!S.gallery.length;$('head').hidden=false}
-async function load(){const q=/^q\/([a-z0-9]{8})$/.exec(slug);if(q){const s=await rpc('shop_by_code',{p_code:q[1]});if(!s)throw Error('none');slug=s}S=await rpc('shop_info',{p_slug:slug});if(!S)throw Error('none');look();draw();$('wait').hidden=true;$('f').hidden=false}
+  const light=S.theme==='light',bg=light?.9:.005;let ac=/^#[0-9a-f]{6}$/.test(S.accent)?S.accent:'#ffffff';if((Math.max(lum(ac),bg)+.05)/(Math.min(lum(ac),bg)+.05)<1.6)ac=light?'#111111':'#ffffff';
+  document.body.classList.toggle('light',light);document.body.style.setProperty('--ac',ac);document.body.style.setProperty('--on',lum(ac)>.3?'#000':'#fff');
+  // the same color, moved toward the ink until words in it are easy to read
+  let tx=ac;for(let k=0;k<20&&(Math.max(lum(tx),bg)+.05)/(Math.min(lum(tx),bg)+.05)<5;k++)tx='#'+[1,3,5].map(i=>Math.round(parseInt(tx.slice(i,i+2),16)+((light?0:255)-parseInt(tx.slice(i,i+2),16))*.12).toString(16).padStart(2,'0')).join('');document.body.style.setProperty('--tx',tx);document.querySelector('meta[name=theme-color]').content=light?'#f6f4f0':'#0c0f13';
+  // With a photo it fills the top. Without one the logo, or the first letter of his name, takes its place.
+  const face=S.cover;$('cover').hidden=!face;$('mono').hidden=!!face;$('hero').classList.toggle('pic',!!face);if(face)$('cover').src=img(face);
+  $('logo').hidden=!S.logo;$('ini').hidden=!!S.logo;$('badge').hidden=!(face&&S.logo);if(S.logo)$('logo').src=$('badge').src=img(S.logo);
+  const n=who();$('ini').textContent=[...n.replace(/^ال(?=..)/,'')][0]||'U';
+  $('shop').textContent=n||'احجز موعدك';$('at').textContent=S.name;$('at').hidden=!(S.barber&&S.name);$('bio').textContent=S.bio;$('bio').hidden=!S.bio;
+  const IC={map:'<path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>',insta:'<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.600"/><path d="M16.500 7.500h.010"/>'};
+  $('links').replaceChildren(...[[S.map,'الموقع','map'],[S.insta&&'https://instagram.com/'+S.insta,'انستقرام','insta']].filter(x=>x[0]).map(([h,t,k])=>{const a=document.createElement('a');a.href=h;a.target='_blank';a.rel='noopener';a.className='rnd';a.setAttribute('aria-label',t);a.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;return a}));$('links').hidden=!S.map&&!S.insta;
+  $('gal').replaceChildren(...S.gallery.map((p,k)=>{const x=document.createElement('button'),i=new Image();x.type='button';x.setAttribute('aria-label',`كبّر الصورة ${k+1}`);i.src=img(p);i.alt='';i.loading='lazy';x.append(i);x.onclick=()=>{$('strip').replaceChildren(...S.gallery.map(g=>{const f=new Image();f.src=img(g);f.alt='';return f}));$('view').showModal();$('strip').children[k].scrollIntoView({inline:'center',behavior:'instant'})};return x}));$('gal').hidden=!S.gallery.length;$('head').hidden=false}
+$('vx').onclick=()=>$('view').close();
+async function load(force){const q=/^q\/([a-z0-9]{8})$/.exec(slug);if(q){const s=await rpc('shop_by_code',{p_code:q[1]});if(!s)throw Error('none');slug=s}S=await rpc('shop_info',{p_slug:slug});if(!S)throw Error('none');if(!$('done').hidden&&!force)return;look();draw();$('head').hidden=!$('done').hidden;$('wait').hidden=true;$('card').classList.toggle('many',S.gallery.length>0||mine.length>0);await loadMine().catch(()=>{})}
+// Each booking has a secret key, kept on this phone. Only the key can cancel or move it, not the phone number.
+const MY='ustavu-my',HRS={1:'ساعة',2:'ساعتين',24:'يوم'};let keys=[],mine=[],hush;
+try{keys=(JSON.parse(localStorage.getItem(MY))||[]).filter(k=>typeof k==='string')}catch{}
+const keep=()=>{try{localStorage.setItem(MY,JSON.stringify(keys))}catch{}},hrs=()=>HRS[S.cancel]||HRS[2];
+{const u=new URL(location.href),k=u.searchParams.get('m');if(k!==null){if(/^[0-9a-f-]{36}$/i.test(k)&&!keys.includes(k)){keys.push(k);keep()}u.searchParams.delete('m');history.replaceState(null,'',u)}}
+const say=t=>{$('say').textContent=t;$('say').hidden=false;clearTimeout(hush);hush=setTimeout(()=>$('say').hidden=true,6000)};
+async function loadMine(){if(keys.length){keys=keys.slice(-10);const l=await rpc('my_bookings',{p_keys:keys});keys=l.map(x=>x.key);keep();mine=l.filter(x=>x.slug===slug)}else mine=[];
+  $('mine').innerHTML=mine.map(x=>{const w=`${word(x.d)}، ${clock(x.t)}`;return x.off?`<div class="mine"><small>المحل ألغى موعدك</small><b>${w}</b><p>اختر وقت ثاني يناسبك من تحت.</p></div>`:`<div class="mine"><small>موعدك</small><b>${w}</b>${x.can?`<div class="two"><button type="button" data-mv="${x.key}">غيّر الوقت</button><button type="button" class="no" data-no="${x.key}">ألغِه</button></div>`:`<p>باقي أقل من ${hrs()}. إذا ما تقدر تجي، كلم المحل.</p>`}</div>`}).join('');
+  $('card').classList.toggle('many',S.gallery.length>0||mine.length>0);
+  if(tk){const x=mine.find(x=>x.key===tk);$('tact').hidden=!x?.can;$('rule').textContent=x?.can?`تقدر تلغي أو تغير الوقت من هذا الجوال، قبل الموعد ب${hrs()} على الأقل.`:'إذا ما تقدر تجي، كلم المحل.'}}
+function ticket(t,b){tk=b.key;$('tt').textContent=t;$('what').textContent=dn(b.d,{weekday:'long',day:'numeric',month:'long'});$('when').textContent=clock(b.t);$('with').textContent=[S.barber,S.name].filter(Boolean).join('، ')||'المحل';$('hi').textContent=b.name?`ننتظرك يا ${b.name}`:'ننتظرك';
+  $('tact').hidden=true;$('rule').textContent='';$('go2').hidden=!S.map;if(S.map)$('go2').href=S.map;$('ics').href='/api/ics?'+new URLSearchParams({s:slug,d:b.d,t:b.t,m:b.m});
+  $('head').hidden=true;$('done').hidden=false;if(step){step=1;shut()}scrollTo(0,0);const k=document.querySelector('.tk'),fit=()=>k.style.setProperty('--y',document.querySelector('.t1').offsetHeight+'px');fit();document.fonts?.ready.then(fit);setTimeout(()=>$('done').focus({preventScroll:true}),300);
+  loadMine().catch(()=>{$('rule').textContent='إذا ما تقدر تجي، كلم المحل.'})}
+const home=()=>{tk=null;$('done').hidden=true;$('head').hidden=false;scrollTo(0,0)};
+$('page').addEventListener('click',async e=>{const m=e.target.closest('[data-mv]'),n=e.target.closest('[data-no]');if(!m&&!n)return;const x=mine.find(x=>x.key===(m?m.dataset.mv:n.dataset.no||'')||x.key===tk&&!(m||n).dataset[m?'mv':'no']);if(!x)return;
+  if(n){$('at2').textContent=`${dn(x.d,{weekday:'long',day:'numeric',month:'long'})}، ${clock(x.t)}`;$('yes').onclick=()=>drop(x);$('ask').showModal();return}
+  m.disabled=true;try{await load(true);MV=x;D=x.d;T='';err('');draw();show(1)}catch{say('ما قدرنا نجيب الأوقات. شيك على النت وجرب مرة ثانية.')}finally{m.disabled=false}});
+$('keep').onclick=()=>$('ask').close();
+async function drop(x){$('yes').disabled=true;try{const r=await rpc('cancel_booking',{p_key:x.key});$('ask').close();if(r==='late')say(`ما ينلغي قبل الموعد بأقل من ${hrs()}. كلم المحل.`);else{home();say(r==='ok'?'انلغى موعدك. نشوفك وقت ثاني.':'هذا الموعد ملغي من قبل.')}await load(true)}
+  catch{$('ask').close();say('ما قدرنا نتأكد من الإلغاء. شيك على النت وجرب مرة ثانية.')}finally{$('yes').disabled=false}}
+async function move(){const x=MV,d=D,t=T;$('next').disabled=true;try{const r=await rpc('move_booking',{p_key:x.key,p_day:d,p_time:t});
+    if(r==='ok')return ticket('تغير موعدك',{...x,d,t});
+    if(r==='taken'||r==='bad_time'){await load(true);return err('هذا الوقت راح قبل شوي. اختر وقت ثاني.')}
+    shut();say({late:`ما يتغير قبل الموعد بأقل من ${hrs()}. كلم المحل.`,too_many:'غيرت الموعد أكثر من مرة. كلم المحل.'}[r]||'هذا الموعد ملغي من قبل.');await load(true)
+  }catch{err('ما قدرنا نغير الموعد. شيك على النت وجرب مرة ثانية.')}finally{$('next').disabled=!T}}
 $('f').addEventListener('click',e=>{const b=e.target.closest('[data-d],[data-t],[data-m]');if(!b)return;if(b.dataset.m){M=+b.dataset.m;err('');return draw()}if(b.dataset.d){D=b.dataset.d;T=''}else T=b.dataset.t;err('');draw()});
 $('f').onsubmit=async e=>{e.preventDefault();
   let p=$('phone').value.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/\D/g,'').replace(/^00/,'').replace(/^0?5/,'9665');const n=$('name').value.trim();
-  if(!T)return err('اختر الوقت أول');if(!n)return err('اكتب اسمك');if(!/^9665\d{8}$/.test(p))return err('الرقم مو صحيح. اكتبه كذا: 05 وبعدها 8 أرقام');
+  if(!T||step!==2)return;if(!n)return err('اكتب اسمك');if(!/^9665\d{8}$/.test(p))return err('الرقم مو صحيح. اكتبه كذا: 05 وبعدها 8 أرقام');
   err('');$('go').disabled=true;
-  try{const r=await rpc('book',{p_slug:slug,p_name:n,p_phone:p,p_day:D,p_time:T,p_mins:M});
-    if(r==='ok'){try{localStorage.setItem(ME,JSON.stringify({n,p:'0'+p.slice(3)}))}catch{}$('what').textContent=`${dn(D,{weekday:'long',day:'numeric',month:'long'})}، ${clock(T)}`;$('f').hidden=$('gal').hidden=true;$('shop').hidden=$('at').hidden=true;$('bio').hidden=true;$('done').hidden=false;scrollTo(0,0);return}
-    if(r==='taken'||r==='bad_time'){await load();err('هذا الوقت راح قبل شوي. اختر وقت ثاني.')}
+  try{const{r,key}=await rpc('book_key',{p_slug:slug,p_name:n,p_phone:p,p_day:D,p_time:T,p_mins:M});
+    if(r==='ok'){try{localStorage.setItem(ME,JSON.stringify({n,p:'0'+p.slice(3)}))}catch{}if(key){keys.push(key);keep()}ticket('تم الحجز',{key,d:D,t:T,m:M,name:n});return}
+    if(r==='taken'||r==='bad_time'){await load();show(1);err('هذا الوقت راح قبل شوي. اختر وقت ثاني.')}
     else err({too_many:'عندك حجزين بهذا الرقم. كلم المحل إذا تبغى زيادة.',busy:'فيه ضغط على الحجوزات الآن. جرب بعد شوي.'}[r]||'ما انحجز الموعد. تأكد من بياناتك وجرب مرة ثانية.');
   }catch{err('ما قدرنا نتأكد من الحجز. شيك على النت وجرب مرة ثانية.')}finally{$('go').disabled=false}};
-load().catch(e=>{$('wait').textContent=e.message==='none'?'هذا الباركود أو الرابط مو صحيح. اسأل المحل.':'ما قدرنا نفتح المواعيد. شيك على النت وحدّث الصفحة.'});
-setInterval(()=>{if(!document.hidden&&!$('f').hidden)load().catch(()=>{})},30000);
+load().catch(e=>{$('wait').hidden=false;$('wait').textContent=e.message==='none'?'هذا الباركود أو الرابط مو صحيح. اسأل المحل.':'ما قدرنا نفتح المواعيد. شيك على النت وحدّث الصفحة.'});
+setInterval(()=>{if(!document.hidden&&S&&$('done').hidden)load().catch(()=>{})},30000);
 }
 </script>
 </body>
