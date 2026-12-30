@@ -14,10 +14,11 @@ body.light{--bg:#fff;--ink:#111;--card:#f4f4f5;--line:#d0d0d5;--soft:#707078;--e
 body{color-scheme:dark;margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif}
 main{max-width:560px;margin:auto;padding:28px 16px 48px}
 h1{font-size:30px;line-height:1.25;margin:0 0 22px;overflow-wrap:anywhere}h2{font-size:18px;margin:26px 0 8px}
-button,input{font:inherit;color:inherit;border:1px solid var(--line);border-radius:12px;background:var(--card);min-height:48px}
+button,input{font:inherit;color:inherit;border:1px solid var(--line);border-radius:99px;background:var(--card);min-height:50px}
 button{cursor:pointer;font-weight:500}
-input{display:block;width:100%;padding:8px 12px;margin-top:4px}
+input{display:block;width:100%;padding:8px 20px;margin-top:4px}
 label{display:block;font-weight:500;margin-bottom:14px}
+::placeholder{color:var(--soft);opacity:.85}
 :focus-visible{outline:3px solid #ff4d57;outline-offset:2px}
 .days{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 8px}
 .days button{flex:none;padding:6px 16px}
@@ -28,14 +29,15 @@ label{display:block;font-weight:500;margin-bottom:14px}
 #near{width:100%;margin-top:18px;min-height:54px;border-color:var(--ac);font-weight:700}
 #forget{border:0;background:none;color:var(--soft);min-height:44px;padding:0;margin:-8px 0 8px}
 #go{width:100%;background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:700;font-size:18px;min-height:54px}#go:disabled{opacity:.5}
-#back{position:fixed;z-index:5;top:calc(12px + env(safe-area-inset-top,0px));inset-inline-start:16px;display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;background:#000;border:1px solid #fff6;border-radius:12px;color:#fff;text-decoration:none;font-weight:500}
+#back{position:fixed;z-index:5;top:calc(12px + env(safe-area-inset-top,0px));inset-inline-start:16px;display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;background:#000;border:1px solid #fff6;border-radius:99px;color:#fff;text-decoration:none;font-weight:500}
 #cover{display:block;width:100%;height:min(46vw,260px);object-fit:cover}
 #logo{display:block;width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--bg);margin-bottom:12px}
 #back:not([hidden])~#cover[hidden]~main{padding-top:76px}
 #cover:not([hidden])~main #logo{margin-top:-76px;position:relative}
+#at{margin:-16px 0 20px;color:var(--soft);overflow-wrap:anywhere}
 #bio{white-space:pre-line;overflow-wrap:anywhere;margin:-10px 0 14px}
-#links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}#links a{display:inline-flex;align-items:center;min-height:44px;padding:4px 16px;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;font-weight:500}
-#gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory}#gal img{flex:none;height:150px;max-width:80%;border-radius:12px;object-fit:cover;scroll-snap-align:start}
+#links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}#links a{display:inline-flex;align-items:center;min-height:44px;padding:4px 16px;border:1px solid var(--line);border-radius:99px;color:var(--ink);text-decoration:none;font-weight:500}
+#gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory}#gal img{flex:none;height:150px;max-width:80%;border-radius:28px;object-fit:cover;scroll-snap-align:start}
 .err{color:var(--err);font-weight:500}
 #done{text-align:center;padding-top:6vh}#done b{display:block;font-size:26px;margin:8px 0}
 
@@ -52,7 +54,7 @@ button:active:not(:disabled),#links a:active,#back:active{transform:scale(.94);f
 <main>
 <p id="wait">لحظة، نجيب المواعيد...</p>
 <div id="head" hidden><img id="logo" alt="" hidden>
-<h1 id="shop">احجز موعدك</h1>
+<h1 id="shop">احجز موعدك</h1><p id="at" hidden></p>
 <p id="bio" hidden></p><div id="links" hidden></div><div id="gal" tabindex="0" aria-label="صور المحل" hidden></div></div>
 <form id="f" novalidate hidden>
 <div id="dbox" hidden><h2>مدة الموعد</h2><div class="times" id="durs"></div></div>
@@ -100,12 +102,12 @@ function draw(){
 const ME='ustavu-me';try{const m=JSON.parse(localStorage.getItem(ME));if(m){$('name').value=m.n;$('phone').value=m.p;$('forget').hidden=false}}catch{}
 $('forget').onclick=()=>{try{localStorage.removeItem(ME)}catch{}$('name').value=$('phone').value='';$('forget').hidden=true;$('name').focus()};
 let seen='';
-function look(){const k=JSON.stringify([S.name,S.bio,S.logo,S.cover,S.gallery,S.accent,S.theme,S.insta,S.map]);if(k===seen)return;seen=k;
+function look(){const k=JSON.stringify([S.barber,S.name,S.bio,S.logo,S.cover,S.gallery,S.accent,S.theme,S.insta,S.map]);if(k===seen)return;seen=k;
   const img=p=>URL_+'/storage/v1/object/public/shop/'+encodeURI(p),lum=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
   const light=S.theme==='light',bg=light?1:0;let ac=/^#[0-9a-f]{6}$/.test(S.accent)?S.accent:'#ffffff';if((Math.max(lum(ac),bg)+.05)/(Math.min(lum(ac),bg)+.05)<1.6)ac=light?'#111111':'#ffffff';
   document.body.classList.toggle('light',light);document.body.style.setProperty('--ac',ac);document.body.style.setProperty('--on',lum(ac)>.3?'#000':'#fff');document.querySelector('meta[name=theme-color]').content=light?'#ffffff':'#000000';
   for(const i of['cover','logo']){$(i).hidden=!S[i];if(S[i])$(i).src=img(S[i])}
-  $('shop').textContent=S.name?'احجز عند '+S.name:'احجز موعدك';$('bio').textContent=S.bio;$('bio').hidden=!S.bio;
+  $('shop').textContent=S.barber||S.name?'احجز عند '+(S.barber||S.name):'احجز موعدك';$('at').textContent=S.name;$('at').hidden=!(S.barber&&S.name);$('bio').textContent=S.bio;$('bio').hidden=!S.bio;
   $('links').replaceChildren(...[[S.map,'موقعنا'],[S.insta&&'https://instagram.com/'+S.insta,'انستقرام']].filter(x=>x[0]).map(([h,t])=>{const a=document.createElement('a');a.href=h;a.target='_blank';a.rel='noopener';a.textContent=t;return a}));$('links').hidden=!S.map&&!S.insta;
   $('gal').replaceChildren(...S.gallery.map(p=>{const i=new Image();i.src=img(p);i.alt='';i.loading='lazy';return i}));$('gal').hidden=!S.gallery.length;$('head').hidden=false}
 async function load(){const q=/^q\/([a-z0-9]{8})$/.exec(slug);if(q){const s=await rpc('shop_by_code',{p_code:q[1]});if(!s)throw Error('none');slug=s}S=await rpc('shop_info',{p_slug:slug});if(!S)throw Error('none');look();draw();$('wait').hidden=true;$('f').hidden=false}
@@ -115,7 +117,7 @@ $('f').onsubmit=async e=>{e.preventDefault();
   if(!T)return err('اختر الوقت أول');if(!n)return err('اكتب اسمك');if(!/^9665\d{8}$/.test(p))return err('الرقم مو صحيح. اكتبه كذا: 05 وبعدها 8 أرقام');
   err('');$('go').disabled=true;
   try{const r=await rpc('book',{p_slug:slug,p_name:n,p_phone:p,p_day:D,p_time:T,p_mins:M});
-    if(r==='ok'){try{localStorage.setItem(ME,JSON.stringify({n,p:'0'+p.slice(3)}))}catch{}$('what').textContent=`${dn(D,{weekday:'long',day:'numeric',month:'long'})}، ${clock(T)}`;$('f').hidden=$('gal').hidden=true;$('shop').hidden=true;$('bio').hidden=true;$('done').hidden=false;scrollTo(0,0);return}
+    if(r==='ok'){try{localStorage.setItem(ME,JSON.stringify({n,p:'0'+p.slice(3)}))}catch{}$('what').textContent=`${dn(D,{weekday:'long',day:'numeric',month:'long'})}، ${clock(T)}`;$('f').hidden=$('gal').hidden=true;$('shop').hidden=$('at').hidden=true;$('bio').hidden=true;$('done').hidden=false;scrollTo(0,0);return}
     if(r==='taken'||r==='bad_time'){await load();err('هذا الوقت راح قبل شوي. اختر وقت ثاني.')}
     else err({too_many:'عندك حجزين بهذا الرقم. كلم المحل إذا تبغى زيادة.',busy:'فيه ضغط على الحجوزات الآن. جرب بعد شوي.'}[r]||'ما انحجز الموعد. تأكد من بياناتك وجرب مرة ثانية.');
   }catch{err('ما قدرنا نتأكد من الحجز. شيك على النت وجرب مرة ثانية.')}finally{$('go').disabled=false}};
