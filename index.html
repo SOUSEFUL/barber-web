@@ -29,7 +29,7 @@ button,.go{min-height:46px;border-radius:99px;border:1px solid var(--line);backg
 h1{color:var(--ac)}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 main{flex:1;overflow:hidden auto;overscroll-behavior:contain}
-section{max-width:720px;margin:auto;padding:24px 16px calc(108px + env(safe-area-inset-bottom,0px))}
+section{max-width:720px;margin:auto;padding:24px 16px calc(118px + env(safe-area-inset-bottom,0px))}
 .note{color:var(--soft);font-size:14px;margin:8px 0}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -287,7 +287,7 @@ textarea{padding:14px 18px;min-height:130px;resize:vertical}
 <div data-sub=""><h1>الإعدادات</h1>
 <div class="grp">
 <button class="rw" data-go="acc"><i style="background:#5ec4b6"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.600-6 8-6s8 2 8 6z"/></svg></i><span>الحساب</span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-<button class="rw" data-go="time"><i style="background:#f28b54"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.300l3.500 2" style="fill:none;stroke:#f28b54;stroke-width:2.200"/></svg></i><span>المواعيد والأسعار</span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button class="rw" data-go="time"><i style="background:#f28b54"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.300l3.500 2" style="fill:none;stroke:#f28b54;stroke-width:2.200"/></svg></i><span>المواعيد والسعر</span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
 <button class="rw" data-go="msg"><i style="background:#3fae6b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500c5 0 9 3.300 9 7.600s-4 7.600-9 7.600c-1 0-2-.100-2.900-.400L4.500 20.500l1.200-3.700C4 15.400 3 13.400 3 11.100c0-4.300 4-7.600 9-7.600z"/></svg></i><span>رسالة التذكير</span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
 <button class="rw" data-go="look"><i style="background:#a78bfa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18zM12 3a9 9 0 0 1 0 18" style="stroke:#fff;stroke-width:2;fill:none"/><path d="M12 3a9 9 0 0 0 0 18z"/></svg></i><span>ألوان التطبيق</span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
 </div></div>
@@ -296,7 +296,7 @@ textarea{padding:14px 18px;min-height:130px;resize:vertical}
 <label>اسم المحل<input id="sname" maxlength="40" placeholder="مثال: صالون الأناقة" autocomplete="off"></label>
 <button id="out">تسجيل خروج</button>
 <button id="del" class="danger" style="border:0">حذف الحساب</button></div>
-<div data-sub="time" hidden><h1>المواعيد والأسعار</h1>
+<div data-sub="time" hidden><h1>المواعيد والسعر</h1>
 <div class="two"><label>يفتح<select id="from"></select></label><label>يقفل<select id="to"></select></label></div>
 <p class="err" id="lerr" role="alert" hidden></p>
 <p style="font-weight:500;margin:0 0 6px">مدة الموعد</p>
@@ -305,8 +305,7 @@ textarea{padding:14px 18px;min-height:130px;resize:vertical}
 <p style="font-weight:500;margin:0 0 6px">كيف تاخذ دخلك؟</p>
 <div class="chips three" id="share"><button data-w="all">كله لي</button><button data-w="part">نسبة</button><button data-w="pay">راتب ثابت</button></div>
 <label id="pctl" hidden>نسبتك من كل حلاقة (%)<input id="pct" inputmode="numeric" maxlength="3" autocomplete="off"></label>
-<div id="pbox"><p style="font-weight:500;margin:0 0 6px">أسعارك بالريال</p>
-<div id="prices" class="two"></div></div><p class="note" id="snote" style="margin:-6px 0 20px"></p>
+<label id="pbox">سعر الحلاقة الواحدة (ريال)<input id="price" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="مثال: 40"></label><p class="note" id="snote" style="margin:-6px 0 20px"></p>
 </div>
 <div data-sub="msg" hidden><h1>رسالة التذكير</h1>
 <label>اكتبها بطريقتك<textarea id="tpl"></textarea></label>
@@ -317,35 +316,35 @@ textarea{padding:14px 18px;min-height:130px;resize:vertical}
 <div class="cols" id="cols"></div></div>
 </section>
 <style>
-nav,#sheet{--glass:var(--bar);--b:max(14px,calc(env(safe-area-inset-bottom,0px) - 6px));position:fixed;z-index:1;inset-inline:max(24px,calc(50% - 180px))}
+nav,#sheet{--glass:var(--bar);--b:max(14px,calc(env(safe-area-inset-bottom,0px) - 6px));position:fixed;z-index:1;inset-inline:max(21px,calc(50% - 184px))}
 nav{bottom:var(--b);display:flex;gap:8px}
 nav{pointer-events:none}nav>*{pointer-events:auto}
-.pill{--e:.42s cubic-bezier(.3,1.18,.4,1);position:relative;flex:none;width:calc(100% - 60px);margin-inline-start:auto;display:flex;padding:4px;transition:width var(--e),padding var(--e)}
+.pill{--e:.42s cubic-bezier(.3,1.18,.4,1);position:relative;flex:none;width:calc(100% - 70px);margin-inline-start:auto;display:flex;padding:5px;transition:width var(--e),padding var(--e)}
 .pill>:not(.hub){transition:opacity .22s .12s,visibility .3s,transform .22s}
-.mini .pill{width:52px;padding:4px 0}
+.mini .pill{width:62px;padding:5px 0}
 .mini .pill>:not(.hub){overflow:hidden;opacity:0;visibility:hidden;transition:opacity .12s,visibility .12s;pointer-events:none}
 .pill::before,#plus,#sheet{background:linear-gradient(180deg,#ffffff24,#ffffff08 45%,#ffffff12),var(--glass);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid #ffffff2e}
 .pill::before{content:"";position:absolute;z-index:-1}
 .pill::before,#plus,#sheet{box-shadow:inset 0 1px 0 #ffffff3d,inset 0 -1px 0 #ffffff14,0 10px 30px #0008}
-.pill::before{inset:0;border-radius:26px}
-nav button{flex:1;flex-direction:column;border:0;border-radius:22px;min-height:44px;font-size:10px;line-height:1.2;color:var(--ink);gap:2px;padding:0;white-space:nowrap}
-nav svg{width:20px;height:20px;fill:currentColor;stroke:currentColor;stroke-width:0;stroke-linecap:round;stroke-linejoin:round}
+.pill::before{inset:0;border-radius:31px}
+nav button{flex:1;flex-direction:column;border:0;border-radius:26px;min-height:52px;font-size:11px;line-height:1.2;color:var(--ink);gap:3px;padding:0;white-space:nowrap}
+nav svg{width:23px;height:23px;fill:currentColor;stroke:currentColor;stroke-width:0;stroke-linecap:round;stroke-linejoin:round}
 nav button[aria-current=page]{color:var(--ac);font-weight:700;background:#0006}
 nav :focus-visible{outline-offset:-4px}
-.hub{flex:0 0 58px;position:relative;transition:flex-basis var(--e)}.mini .hub{flex-basis:52px}
+.hub{flex:0 0 58px;position:relative;transition:flex-basis var(--e)}.mini .hub{flex-basis:62px}
 nav #open{position:absolute;top:-15px;left:4px;width:50px;height:50px;min-height:0;border-radius:50%;background:var(--ac);color:var(--on);box-shadow:0 0 0 4px var(--bg);transition:top var(--e),left var(--e),transform .28s cubic-bezier(.3,1.5,.5,1),filter .22s,box-shadow .2s}
-nav.mini #open{top:-3px;left:1px;transform:scale(.88);box-shadow:none}nav.mini .hub>.hx{top:-3px;left:1px}
+nav.mini #open{top:1px;left:6px;transform:scale(1.06);box-shadow:none}nav.mini .hub>.hx{top:-5px;left:0;width:62px;height:62px}
 nav #open svg{width:40px;height:40px}
 nav #open[aria-current=page]{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ac)}
 nav #open:focus-visible,#plus:focus-visible{outline-offset:3px}
 nav .tap.one{flex:none}
-nav #plus{flex:none;width:52px;height:52px;border:1px solid #ffffff2e;border-radius:50%}
-#plus svg{width:24px;height:24px;stroke-width:2.600;transition:transform .28s cubic-bezier(.3,1.5,.5,1)}#plus[aria-expanded=true] svg{transform:rotate(45deg)}
-#sheet{bottom:calc(var(--b) + 76px);height:min(316px,calc(100% - 180px));border-radius:36px;padding:20px 12px;overflow:hidden auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 6px;align-content:start;transform-origin:calc(100% - 26px) 100%;transition:transform .26s cubic-bezier(.3,1.25,.5,1),opacity .16s,visibility .26s}
+nav #plus{flex:none;width:62px;height:62px;border:1px solid #ffffff2e;border-radius:50%}
+#plus svg{width:28px;height:28px;stroke-width:2.600;transition:transform .28s cubic-bezier(.3,1.5,.5,1)}#plus[aria-expanded=true] svg{transform:rotate(45deg)}
+#sheet{bottom:calc(var(--b) + 84px);height:min(316px,calc(100% - 180px));border-radius:36px;padding:20px 12px;overflow:hidden auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 6px;align-content:start;transform-origin:calc(100% - 31px) 100%;transition:transform .26s cubic-bezier(.3,1.25,.5,1),opacity .16s,visibility .26s}
 #sheet:not(.on){opacity:0;visibility:hidden;transform:translateY(24px) scale(.6)}
 #scrim{position:fixed;z-index:1;inset:0;background:#0007;transition:opacity .2s,visibility .2s}#scrim:not(.on){opacity:0;visibility:hidden}
-@media(max-width:380px){nav,#sheet{inset-inline:14px}}
-@media(max-width:350px){nav,#sheet{inset-inline:8px}nav button{font-size:9.300px}}
+@media(max-width:380px){nav,#sheet{inset-inline:14px}nav button{font-size:10.400px}}
+@media(max-width:350px){nav,#sheet{inset-inline:8px}nav button{font-size:9.300px}.pill{width:calc(100% - 62px)}nav{gap:6px}nav #plus{width:56px;height:56px;align-self:center}nav.mini .pill{width:62px}}
 @media(prefers-reduced-transparency:reduce){nav,#sheet{--glass:var(--card)}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){nav,#sheet{--glass:var(--card)}}
 </style>
@@ -371,7 +370,7 @@ dialog h2{margin-bottom:14px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 auto}
 .err{color:var(--red);font-weight:500;margin:0 0 12px}
-#toast{position:fixed;inset-inline:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));max-width:440px;margin:auto;background:var(--ac);color:var(--on);border-radius:30px;padding:8px 22px;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#toast{position:fixed;inset-inline:16px;bottom:calc(102px + env(safe-area-inset-bottom,0px));max-width:440px;margin:auto;background:var(--ac);color:var(--on);border-radius:30px;padding:8px 22px;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 #toast button{border-color:currentColor}
 </style>
 <dialog id="dlg" aria-labelledby="ft"><form id="form" novalidate>
@@ -465,7 +464,8 @@ async function enter(){let s=(await api('shops?select=*'))[0];if(!s)s=(await api
   conf={barber:s.barber||'',share:s.share??null,shop:s.name,tpl:s.tpl||TPL,from:s.open_h,to:s.close_h,durs:s.durations,prices:s.prices||{},pg:Object.fromEntries(['bio','logo','cover','gallery','accent','theme','insta','map_url'].map(k=>[k,s[k]])),id:s.id,slug:s.slug,code:s.code};
   $('bname').value=conf.barber;$('sname').value=conf.shop;$('tpl').value=conf.tpl;$('from').value=conf.from;$('to').value=conf.to;
   fillPg();fillPrices();fillShare();showUrl();
-  if(screen==='auth'||screen==='newpw'){screen=location.hash==='#link'?'link':'home';if(!called()&&!skipped()){screen='start';step=1;fillStart()}};if(location.hash)history.replaceState(null,'',location.pathname);draw();await sync()}
+  if(screen==='auth'||screen==='newpw'){screen=location.hash==='#link'?'link':'home';if(!called()&&!skipped()){screen='start';step=1;fillStart()}};if(location.hash)history.replaceState(null,'',location.pathname);draw();const p=fee()||Math.max(0,...Object.values(conf.prices).map(Number));if(p&&Object.keys(DUR).some(k=>+conf.prices[k]!==p)){conf={...conf,prices:same(p)};fillPrices();saveShop({prices:conf.prices})}
+  await sync()}
 const bad=()=>toast('ما انحفظ. شيك على النت وجرب مرة ثانية.');
 async function write(f){busy++;try{return await f()}catch{bad();return null}finally{busy--;sync().catch(()=>{})}}
 const called=()=>conf.barber.trim()||conf.shop.trim(),sign=()=>{const t=[conf.barber.trim(),conf.shop.trim()].filter(Boolean).join('، ');return t?'\n'+t:''};
@@ -531,7 +531,7 @@ $('sadd').onclick=()=>{$('sdlg').close();openForm();$('date').value=hday;$('time
 $('slock').onclick=()=>{$('sdlg').close();askLock(hday,slot,Math.min(1439,slot+60))};
 $('sback').onclick=()=>$('sdlg').close();
 const gone=x=>x.date<day(0)||x.date===day(0)&&toMin(x.time)<=toMin(new Date().toTimeString().slice(0,5));
-const val=x=>(x.price??(+conf.prices[x.mins]||0))*(conf.share??100)/100,sar=n=>n.toLocaleString('en-US')+' ريال',who=x=>intl(x.phone)||x.phone;
+const val=x=>(x.price??fee())*(conf.share??100)/100,sar=n=>n.toLocaleString('en-US')+' ريال',who=x=>intl(x.phone)||x.phone;
 const count=(n,one,two,few,many)=>n===1?one:n===2?two:n<=10?n+' '+few:n+' '+many;
 const agoT=n=>n===0?'اليوم':n===1?'أمس':n===2?'قبل يومين':n<=10?`قبل ${n} أيام`:`قبل ${n} يوم`;
 const ava=p=>`<i class="ava" aria-hidden="true" style="font-style:normal">${esc([...p.name.trim()][0]||'')}</i>`;
@@ -540,10 +540,10 @@ function drawStats(){
   all('#per button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===per));
   const live=items.filter(x=>x.st!=='no'),past=live.filter(gone),done=past.filter(x=>!x.missed),inn=(x,a,b)=>x.date>day(a)&&x.date<=day(b);
   const cur=done.filter(x=>inn(x,-per,0)),old=done.filter(x=>inn(x,-2*per,-per)),miss=past.filter(x=>x.missed&&inn(x,-per,0)),sum=l=>Math.round(l.reduce((a,x)=>a+val(x),0)),pay=conf.share===0;
-  const priced=!pay&&(conf.durs.some(m=>+conf.prices[m]>0)||done.some(x=>x.price>0)),m=sum(cur),pm=sum(old),next=sum(live.filter(x=>!gone(x)&&x.date<=day(7))),span=per===7?'الأسبوع اللي قبله':'الشهر اللي قبله';
-  $('money').innerHTML=pay?`<div class="orb full"><span>${per===7?'آخر 7 أيام':'آخر 30 يوم'}</span><b>${cur.length}</b><small>${cur.length>2&&cur.length<11?'حلاقات':'حلاقة'}</small></div><p class="under">${!old.length?'':cur.length===old.length?`نفس ${span}`:`${cur.length>old.length?'أكثر':'أقل'} من ${span} بـ ${Math.abs(cur.length-old.length)}`}</p>`:priced?`<div class="orb full"><span>دخلك من المواعيد</span><b>${m.toLocaleString('en-US')}</b><small>ريال</small></div><p class="under">${conf.share>0&&conf.share<100?`محسوب على نسبتك ${conf.share}%<br>`:''}${!old.length?'':m===pm?`نفس ${span}`:`${m>pm?'أكثر':'أقل'} من ${span} بـ ${sar(Math.abs(m-pm))}`}${old.length&&next?'<br>':''}${next?`وعندك مواعيد الأسبوع الجاي بـ ${sar(next)}`:''}</p>`:'<div class="orb"><strong>كم تدخل من مواعيدك؟</strong></div><p class="under">حط أسعارك مرة وحدة، والتطبيق يحسب دخلك لحاله.</p><button class="main" id="toprice" style="width:100%;margin-top:14px">حط أسعارك</button>';
+  const priced=!pay&&(fee()>0||done.some(x=>x.price>0)),m=sum(cur),pm=sum(old),next=sum(live.filter(x=>!gone(x)&&x.date<=day(7))),span=per===7?'الأسبوع اللي قبله':'الشهر اللي قبله';
+  $('money').innerHTML=pay?`<div class="orb full"><span>${per===7?'آخر 7 أيام':'آخر 30 يوم'}</span><b>${cur.length}</b><small>${cur.length>2&&cur.length<11?'حلاقات':'حلاقة'}</small></div><p class="under">${!old.length?'':cur.length===old.length?`نفس ${span}`:`${cur.length>old.length?'أكثر':'أقل'} من ${span} بـ ${Math.abs(cur.length-old.length)}`}</p>`:priced?`<div class="orb full"><span>دخلك من المواعيد</span><b>${m.toLocaleString('en-US')}</b><small>ريال</small></div><p class="under">${conf.share>0&&conf.share<100?`محسوب على نسبتك ${conf.share}%<br>`:''}${!old.length?'':m===pm?`نفس ${span}`:`${m>pm?'أكثر':'أقل'} من ${span} بـ ${sar(Math.abs(m-pm))}`}${old.length&&next?'<br>':''}${next?`وعندك مواعيد الأسبوع الجاي بـ ${sar(next)}`:''}</p>`:'<div class="orb"><strong>كم تدخل من مواعيدك؟</strong></div><p class="under">حط سعر الحلاقة مرة وحدة، والتطبيق يحسب دخلك لحاله.</p><button class="main" id="toprice" style="width:100%;margin-top:14px">حط السعر</button>';
   const seen=new Set(cur.map(who)),first={};done.forEach(x=>{const k=who(x);if(!first[k]||x.date<first[k])first[k]=x.date});const back=[...seen].filter(k=>first[k]<=day(-per)||done.filter(x=>who(x)===k).length>1).length;
-  $('nums').innerHTML=[pay?[seen.size,'زبون','بدون تكرار']:[cur.length,'حلاقة',cur.length&&priced?`متوسط ${sar(Math.round(m/cur.length))}`:'المواعيد اللي خلصت'],[seen.size?Math.round(back/seen.size*100)+'%':'0%','رجعوا لك',seen.size?`${back} من ${seen.size} زبون`:'زبائن جوك أكثر من مرة'],[miss.length,'ما جوا',miss.length&&priced?`ضاع عليك ${sar(sum(miss))}`:'اضغط "ما جا" على الموعد'],[items.filter(x=>x.st==='no'&&!x.mine&&inn(x,-per,0)).length,'اعتذروا','زبائن ألغوا موعدهم']].map(([a,b,c])=>`<div${String(a).endsWith('%')?` class="ring" style="--p:${a}"`:''}><b>${a}</b><span>${b}</span><small>${c}</small></div>`).join('');
+  $('nums').innerHTML=[pay?[seen.size,'زبون','بدون تكرار']:[cur.length,'حلاقة','المواعيد اللي خلصت'],[seen.size?Math.round(back/seen.size*100)+'%':'0%','رجعوا لك',seen.size?`${back} من ${seen.size} زبون`:'زبائن جوك أكثر من مرة'],[miss.length,'ما جوا',miss.length&&priced?`ضاع عليك ${sar(sum(miss))}`:'اضغط "ما جا" على الموعد'],[items.filter(x=>x.st==='no'&&!x.mine&&inn(x,-per,0)).length,'اعتذروا','زبائن ألغوا موعدهم']].map(([a,b,c])=>`<div${String(a).endsWith('%')?` class="ring" style="--p:${a}"`:''}><b>${a}</b><span>${b}</span><small>${c}</small></div>`).join('');
   const ppl={};done.forEach(x=>{const p=ppl[who(x)]??={k:who(x),n:0,sum:0,last:'',name:''};p.n++;p.sum+=val(x);if(x.date>=p.last){p.last=x.date;p.name=x.name}});
   const coming=new Set(live.filter(x=>!gone(x)).map(who)),ago=d=>Math.round((new Date(day(0))-new Date(d))/864e5);
   const lost=Object.values(ppl).filter(p=>ago(p.last)>30&&ago(p.last)<=180&&!coming.has(p.k)).sort((a,b)=>b.n-a.n||a.last.localeCompare(b.last));
@@ -559,10 +559,12 @@ function drawStats(){
   $('best').innerHTML=best.length?`<div class="people">${best.map(p=>`<div>${ava(p)}<span><b>${esc(p.name)}</b><small>آخر زيارة ${agoT(ago(p.last))}</small></span><span style="flex:none;text-align:left">${count(p.n,'زيارة','زيارتين','زيارات','زيارة')}${Math.round(p.sum)?`<small>${sar(Math.round(p.sum))}</small>`:''}</span></div>`).join('')}</div>`:'<p class="note">يطلعون هنا أول ما يجيك زبون أكثر من مرة.</p>';
 }
 $('per').onclick=e=>{const b=e.target.closest('button');if(b){per=+b.dataset.n;drawStats()}};
-$('money').onclick=e=>{if(e.target.id==='toprice'){openSet('time');$('prices').scrollIntoView({block:'center'});$('prices').querySelector('input').focus({preventScroll:true})}};
+$('money').onclick=e=>{if(e.target.id==='toprice'){openSet('time');$('price').scrollIntoView({block:'center'});$('price').focus({preventScroll:true})}};
 let pt;
-function fillPrices(){$('prices').innerHTML=conf.durs.map(m=>`<label>${DUR[m]}<input data-p="${m}" id="price${m}" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="مثال: 40" value="${+conf.prices[m]||''}"></label>`).join('')}
-$('prices').oninput=e=>{const i=e.target,v=digits(i.value).replace(/\D/g,'').slice(0,5);i.value=v;const p={...conf.prices};if(+v)p[i.dataset.p]=+v;else delete p[i.dataset.p];conf={...conf,prices:p};clearTimeout(pt);pt=setTimeout(()=>saveShop({prices:conf.prices}),700)};
+// The price is for one haircut, whatever its length. It is stored under every length so each booking keeps the price of its day.
+const fee=()=>+conf.prices[conf.durs[0]]||0,same=v=>v?Object.fromEntries(Object.keys(DUR).map(k=>[k,v])):{};
+const fillPrices=()=>{$('price').value=fee()||''};
+$('price').oninput=()=>{const v=digits($('price').value).replace(/\D/g,'').slice(0,5);$('price').value=v;conf={...conf,prices:same(+v)};clearTimeout(pt);pt=setTimeout(()=>saveShop({prices:conf.prices}),700)};
 function fillShare(){const s=conf.share,w=s===0?'pay':s===null||s===100?'all':'part';$('share').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===w));
   $('pctl').hidden=w!=='part';$('pbox').hidden=w==='pay';if(w==='part'&&document.activeElement!==$('pct'))$('pct').value=s;
   $('snote').textContent=w==='pay'?'ما نحسب لك فلوس. الإحصائيات تبين لك عدد حلاقاتك وزبائنك.':w==='part'?'نحسب لك نصيبك أنت من كل حلاقة. الزبون ما يشوف هذا.':'نحسب لك دخلك في الإحصائيات. الزبون ما يشوف هذا.'}
@@ -586,7 +588,7 @@ const addShut=b=>write(async()=>{const q=await api('blocks','POST',{...b,shop_id
 const openShut=id=>{shut=shut.filter(b=>b.id!==id);draw();return write(()=>api('blocks?id=eq.'+id,'DELETE'))};
 $('mins').innerHTML=Object.keys(DUR).map(k=>`<option value="${k}">${DUR[k]}</option>`).join('');
 $('durs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=+b.dataset.m,has=conf.durs.includes(m);if(has&&conf.durs.length===1)return toast('لازم تبقى مدة وحدة على الأقل');
-  conf={...conf,durs:(has?conf.durs.filter(x=>x!==m):conf.durs.concat(m)).sort((a,b)=>a-b)};draw();fillPrices();saveShop({durations:conf.durs})};
+  conf={...conf,durs:(has?conf.durs.filter(x=>x!==m):conf.durs.concat(m)).sort((a,b)=>a-b)};draw();saveShop({durations:conf.durs})};
 const clink=()=>{const p=intl(cur.phone);$('cwa').hidden=!p;if(p)$('cwa').href='https://wa.me/'+p+'?text='+encodeURIComponent($('ctext').value)};
 function askOff(x){cur=x;$('ckeep').checked=true;$('ctext').value=`السلام عليكم ${x.name}، نعتذر منك، ما نقدر نستقبلك ${when(x.date)} الساعة ${clock(x.time)} ${half(x.time)}. تقدر تختار وقت ثاني يناسبك من هنا:\n${location.origin}/${conf.slug}${sign()}`;clink();$('cdlg').showModal()}
 async function off(){const x=cur,was=x.st,keep=$('ckeep').checked,f=toMin(x.time);$('cdlg').close();
