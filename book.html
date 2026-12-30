@@ -107,6 +107,16 @@ a.main{display:grid;place-content:center;border-radius:99px;text-decoration:none
 #strip{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}#strip::-webkit-scrollbar{display:none}#strip img{flex:none;width:100%;height:100%;object-fit:contain;scroll-snap-align:center}
 #vx{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));inset-inline-start:14px}
 
+/* the barber edits this same page from inside the app */
+.edit [data-ed]{cursor:pointer}.edit #cta{position:static;opacity:.4}.edit #cta::before{display:none}
+.pen{display:inline-grid;place-content:center;flex:none;width:32px;height:32px;border-radius:50%;background:#fff;color:#14171b;box-shadow:0 4px 14px #0008}.pen svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}
+.edit #shop,.edit #bio{display:flex;align-items:center;gap:12px}.edit #bio .pen{align-self:flex-start}
+.edit #seal,#mono>.pen{grid-area:1/1}#mono>.pen{z-index:2;width:38px;height:38px;transform:translate(calc(min(109px,14.500svh)*-.72),calc(min(109px,14.500svh)*.72))}
+#ec{margin-inline-end:auto;white-space:nowrap;font-size:15px;display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 16px 0 8px;padding-inline:8px 16px;border:1px solid #ffffff38;background:#0e1217d0;color:#fff}
+#eb{position:absolute;z-index:3;top:-88px;inset-inline-start:20px;display:grid;place-content:center;width:62px;height:62px;min-height:0;padding:0;border:2px dashed #fff;border-radius:50%;background:#0e1217b0;color:#fff;font-size:12px;line-height:1.2}#eb.has{border-color:transparent;background:none}#eb .pen{position:absolute;bottom:-6px;inset-inline-end:-8px}
+.ghost{opacity:.62}.rnd.ghost,#gal .plus{border-style:dashed}
+#gal .plus{display:grid;place-content:center;justify-items:center;gap:4px;border:1.500px dashed color-mix(in srgb,var(--ink) 50%,transparent);background:none;font-size:14px}#gal .plus b{font-size:30px;line-height:1;font-weight:400}
+.edit #gal button{position:relative}.del{position:absolute;top:0;inset-inline-end:0;display:grid;place-content:center;width:44px;height:44px}.del i{display:grid;place-content:center;width:28px;height:28px;border-radius:50%;background:#000c;color:#fff;font:700 15px/1 Arial}
 button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .22s cubic-bezier(.3,1.7,.5,1),filter .22s,background-color .15s}
 button:active:not(:disabled),a:active{transform:scale(.95);filter:brightness(.78);transition-duration:.05s}
 #head,#done{animation:in .5s cubic-bezier(.2,.8,.3,1)}@keyframes in{from{opacity:0;transform:translateY(16px)}}
@@ -202,6 +212,7 @@ $('x').onclick=$('veil').onclick=()=>{if(step===2)step=1;shut()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&step)$('x').click()});
 const ME='ustavu-me';try{const m=JSON.parse(localStorage.getItem(ME));if(m){$('name').value=m.n;$('phone').value=m.p;$('forget').hidden=false}}catch{}
 $('forget').onclick=()=>{try{localStorage.removeItem(ME)}catch{}$('name').value=$('phone').value='';$('forget').hidden=true;$('name').focus()};
+const IC={map:'<path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>',insta:'<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.600"/><path d="M16.500 7.500h.010"/>'};
 let seen='';
 function look(){const k=JSON.stringify([S.barber,S.name,S.bio,S.logo,S.cover,S.gallery,S.accent,S.theme,S.insta,S.map]);if(k===seen)return;seen=k;
   const img=p=>URL_+'/storage/v1/object/public/shop/'+encodeURI(p),lum=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
@@ -214,8 +225,7 @@ function look(){const k=JSON.stringify([S.barber,S.name,S.bio,S.logo,S.cover,S.g
   $('logo').hidden=!S.logo;$('ini').hidden=!!S.logo;$('badge').hidden=!(face&&S.logo);if(S.logo)$('logo').src=$('badge').src=img(S.logo);
   const n=who();$('ini').textContent=[...n.replace(/^ال(?=..)/,'')][0]||'U';
   $('shop').textContent=n||'احجز موعدك';$('at').textContent=S.name;$('at').hidden=!(S.barber&&S.name);$('bio').textContent=S.bio;$('bio').hidden=!S.bio;
-  const IC={map:'<path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>',insta:'<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.600"/><path d="M16.500 7.500h.010"/>'};
-  $('links').replaceChildren(...[[S.map,'الموقع','map'],[S.insta&&'https://instagram.com/'+S.insta,'انستقرام','insta']].filter(x=>x[0]).map(([h,t,k])=>{const a=document.createElement('a');a.href=h;a.target='_blank';a.rel='noopener';a.className='rnd';a.setAttribute('aria-label',t);a.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;return a}));$('links').hidden=!S.map&&!S.insta;
+  $('links').replaceChildren(...[[S.map,'الموقع','map'],[S.insta&&'https://instagram.com/'+S.insta,'انستقرام','insta']].filter(x=>x[0]).map(([h,t,k])=>{const a=document.createElement('a');a.href=h;a.target='_blank';a.rel='noopener';a.className='rnd';a.dataset.l=k;a.setAttribute('aria-label',t);a.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;return a}));$('links').hidden=!S.map&&!S.insta;
   $('gal').replaceChildren(...S.gallery.map((p,k)=>{const x=document.createElement('button'),i=new Image();x.type='button';x.setAttribute('aria-label',`كبّر الصورة ${k+1}`);i.src=img(p);i.alt='';i.loading='lazy';x.append(i);x.onclick=()=>{$('strip').replaceChildren(...S.gallery.map(g=>{const f=new Image();f.src=img(g);f.alt='';return f}));$('view').showModal();$('strip').children[k].scrollIntoView({inline:'center',behavior:'instant'})};return x}));$('gal').hidden=!S.gallery.length;$('head').hidden=false}
 $('vx').onclick=()=>$('view').close();
 async function load(force){const q=/^q\/([a-z0-9]{8})$/.exec(slug);if(q){const s=await rpc('shop_by_code',{p_code:q[1]});if(!s)throw Error('none');slug=s}S=await rpc('shop_info',{p_slug:slug});if(!S)throw Error('none');if(!$('done').hidden&&!force)return;look();draw();$('head').hidden=!$('done').hidden;$('wait').hidden=true;$('card').classList.toggle('many',S.gallery.length>0||mine.length>0);await loadMine().catch(()=>{})}
@@ -256,8 +266,25 @@ $('f').onsubmit=async e=>{e.preventDefault();
     if(r==='taken'||r==='bad_time'){await load();show(1);err('هذا الوقت راح قبل شوي. اختر وقت ثاني.')}
     else err({too_many:'عندك حجزين بهذا الرقم. كلم المحل إذا تبغى زيادة.',busy:'فيه ضغط على الحجوزات الآن. جرب بعد شوي.'}[r]||'ما انحجز الموعد. تأكد من بياناتك وجرب مرة ثانية.');
   }catch{err('ما قدرنا نتأكد من الحجز. شيك على النت وجرب مرة ثانية.')}finally{$('go').disabled=false}};
-load().catch(e=>{$('wait').hidden=false;$('wait').textContent=e.message==='none'?'هذا الباركود أو الرابط مو صحيح. اسأل المحل.':'ما قدرنا نفتح المواعيد. شيك على النت وحدّث الصفحة.'});
-setInterval(()=>{if(!document.hidden&&S&&$('done').hidden)load().catch(()=>{})},30000);
+// Edit mode: the app draws the page with paint() and gets every press. Nothing here loads, saves or books.
+const EDIT=new URLSearchParams(location.search).has('edit')&&parent!==window;
+const PEN='<span class="pen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.500 4.500l3 3L8 19z"/></svg></span>';
+function dress(){const ed=(e,k,l)=>{e.dataset.ed=k;e.tabIndex=0;e.setAttribute('role','button');e.setAttribute('aria-label',l)},mk=(id,k,h)=>{const x=document.createElement('button');x.type='button';x.id=id;x.dataset.ed=k;x.innerHTML=h;return x};
+  $('bar').prepend(mk('ec','cover',PEN+(S.cover?'غيّر الغلاف':'أضف صورة غلاف')));
+  if(S.cover){const x=mk('eb','logo',S.logo?PEN:'أضف<br>شعار');x.classList.toggle('has',!!S.logo);x.setAttribute('aria-label','الشعار');$('txt').append(x)}else{ed($('seal'),'logo','الشعار');$('seal').insertAdjacentHTML('afterend',PEN);$('seal').nextElementSibling.dataset.ed='logo'}
+  if(!who())$('shop').textContent='اكتب اسمك';ed($('shop'),'name','الاسم');$('shop').insertAdjacentHTML('beforeend',PEN);ed($('at'),'name','اسم المحل');
+  $('bio').hidden=false;$('bio').innerHTML='<span></span>'+PEN;$('bio').firstChild.textContent=S.bio||'أضف نبذة عنك';$('bio').classList.toggle('ghost',!S.bio);ed($('bio'),'bio','نبذة عنك');
+  $('links').hidden=false;$('gal').hidden=false;
+  S.gallery.forEach((p,i)=>{const x=$('gal').children[i];x.setAttribute('aria-label',`الصورة ${i+1}`);x.insertAdjacentHTML('beforeend',`<span class="del" data-del="${i}" role="button" aria-label="احذف الصورة ${i+1}"><i>✕</i></span>`)});
+  if(S.gallery.length<8){const x=mk('eg','gal','<b>+</b>أضف صور');x.className='plus';$('gal').append(x)}}
+if(EDIT){document.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(!document.body.classList.contains('edit'))return;const d=e.target.closest('[data-del]'),t=e.target.closest('[data-ed]');if(d)parent.ustavuEdit('del',+d.dataset.del);else if(t)parent.ustavuEdit(t.dataset.ed)},true);
+  document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches?.('[data-ed]:not(button)'))e.target.click()});
+  window.paint=(s,see)=>{const x=$('gal').scrollLeft;for(const i of['ec','eb'])$(i)?.remove();document.querySelector('#mono>.pen')?.remove();S=s;seen='';look();
+    for(const[k,l]of[['map','الموقع'],['insta','انستقرام']]){let a=$('links').querySelector(`[data-l=${k}]`);if(!a&&!see){a=document.createElement('a');a.className='rnd ghost';a.href='#';a.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;a.setAttribute('aria-label','أضف '+l);k==='map'?$('links').prepend(a):$('links').append(a)}if(a)a.dataset.ed=k}
+    document.body.classList.toggle('edit',!see);if(!see)dress();$('card').classList.toggle('many',!see||S.gallery.length>0);$('wait').hidden=$('near').hidden=true;$('near').hidden=true;$('gal').scrollLeft=x};
+  parent.ustavuReady?.()}
+else load().catch(e=>{$('wait').hidden=false;$('wait').textContent=e.message==='none'?'هذا الباركود أو الرابط مو صحيح. اسأل المحل.':'ما قدرنا نفتح المواعيد. شيك على النت وحدّث الصفحة.'});
+if(!EDIT)setInterval(()=>{if(!document.hidden&&S&&$('done').hidden)load().catch(()=>{})},30000);
 }
 </script>
 </body>

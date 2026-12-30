@@ -242,6 +242,8 @@ textarea{padding:14px 18px;min-height:130px;resize:vertical}
 #auth .err{text-align:center}
 /* guest */
 .gb{display:flex;align-items:center;gap:12px;margin:-8px 0 18px;padding:8px 8px 8px 18px;padding-inline:18px 8px;border:1px solid color-mix(in srgb,var(--ac) 45%,var(--line));border-radius:99px;background:color-mix(in srgb,var(--ac) 10%,var(--card));font-size:14px;line-height:1.4}.gb span{flex:1}.gb button{min-height:40px;padding:0 20px}
+#qc{margin:6px 0 16px;padding:24px 20px 20px;text-align:center;border:1px solid color-mix(in srgb,var(--ac) 50%,var(--line));border-radius:38px;background:linear-gradient(165deg,color-mix(in srgb,var(--ac) 24%,var(--card)),var(--card) 60%);box-shadow:0 18px 44px #0006}#qc>b{display:block;font-size:26px;line-height:1.35;overflow-wrap:anywhere}#qc small{color:var(--soft);font-size:15px}#qc p{margin:0;color:var(--ac);font-weight:700}
+#qr{width:min(250px,100%);aspect-ratio:1;margin:18px auto 16px;padding:18px;border-radius:30px;background:#fff}#qr svg{display:block;width:100%;height:100%}
 #gate{text-align:center;padding-top:7vh}#gate .lk{position:relative;width:200px;margin:0 auto 26px;padding:26px;border-radius:40px;background:#fff;color:#161513}#gate .lk svg{display:block;filter:blur(5px);opacity:.75}#gate .lk i{position:absolute;inset:0;margin:auto;display:grid;place-content:center;width:72px;height:72px;border-radius:50%;background:var(--ac);color:var(--on)}#gate .lk i svg{width:34px;height:34px;filter:none;opacity:1;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 #gate p{max-width:30ch;margin:8px auto 24px;color:var(--soft)}#gate button{width:100%;min-height:54px}
 #toast{z-index:4}
@@ -279,46 +281,32 @@ textarea{padding:14px 18px;min-height:130px;resize:vertical}
 <div id="gate" hidden><div class="lk"><svg viewBox="0 0 9 9" aria-hidden="true"><path fill="currentColor" d="M0 0h1.02v1.02h-1.02zM1 0h1.02v1.02h-1.02zM2 0h1.02v1.02h-1.02zM4 0h1.02v1.02h-1.02zM6 0h1.02v1.02h-1.02zM7 0h1.02v1.02h-1.02zM8 0h1.02v1.02h-1.02zM0 1h1.02v1.02h-1.02zM2 1h1.02v1.02h-1.02zM4 1h1.02v1.02h-1.02zM6 1h1.02v1.02h-1.02zM8 1h1.02v1.02h-1.02zM0 2h1.02v1.02h-1.02zM1 2h1.02v1.02h-1.02zM2 2h1.02v1.02h-1.02zM6 2h1.02v1.02h-1.02zM7 2h1.02v1.02h-1.02zM8 2h1.02v1.02h-1.02zM3 3h1.02v1.02h-1.02zM4 3h1.02v1.02h-1.02zM0 4h1.02v1.02h-1.02zM2 4h1.02v1.02h-1.02zM4 4h1.02v1.02h-1.02zM5 4h1.02v1.02h-1.02zM7 4h1.02v1.02h-1.02zM4 5h1.02v1.02h-1.02zM6 5h1.02v1.02h-1.02zM8 5h1.02v1.02h-1.02zM0 6h1.02v1.02h-1.02zM1 6h1.02v1.02h-1.02zM2 6h1.02v1.02h-1.02zM5 6h1.02v1.02h-1.02zM7 6h1.02v1.02h-1.02zM8 6h1.02v1.02h-1.02zM0 7h1.02v1.02h-1.02zM2 7h1.02v1.02h-1.02zM4 7h1.02v1.02h-1.02zM6 7h1.02v1.02h-1.02zM0 8h1.02v1.02h-1.02zM1 8h1.02v1.02h-1.02zM2 8h1.02v1.02h-1.02zM5 8h1.02v1.02h-1.02zM6 8h1.02v1.02h-1.02zM8 8h1.02v1.02h-1.02z"/></svg><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="3"/><path d="M8 11V7.500a4 4 0 0 1 8 0V11"/></svg></i></div><h1>باركودك ينتظرك</h1><p>سجل عشان يطلع لك باركود باسمك، ويبدأون زبائنك يحجزون منه. إعداداتك هنا تنتقل معك.</p><button class="main" data-sign="link">سجل وخذ باركودك</button></div>
 <div id="linkin">
 <h1>الباركود</h1>
-<p class="note" style="margin-bottom:16px">اطبعه وحطه على طاولة الحلاقة. الزبون يصوره بجواله ويحجز، والموعد يطلع عندك هنا.</p>
-<img id="poster" alt="ورقة الباركود الجاهزة للطباعة" style="display:block;width:100%;max-width:340px;margin:0 auto 16px;border-radius:28px;background:#fff;aspect-ratio:1240/1748">
-<button class="main" id="print" style="width:100%">اطبع أو احفظ</button>
+<div id="qc"><b id="qn"></b><small id="qs"></small><div id="qr" role="img" aria-label="باركود الحجز"></div><p>صوره واحجز موعدك</p></div>
+<div class="row"><button id="design">صمم صفحتك</button><a class="go" id="prev">شوف صفحة الزبون</a></div>
 <p class="note">الباركود ثابت لك، ما يتغير حتى لو غيرت اسمك أو انتقلت لمحل ثاني.</p>
-<div class="row" style="margin-top:20px"><button id="design">صمم صفحتك</button><a class="go" id="prev">شوف صفحة الزبون</a></div>
+<h2 class="gh" style="margin-top:30px">ورقة الطباعة</h2>
+<p class="note" style="margin:0 0 14px">اطبعها وحطها على طاولة الحلاقة. الزبون يصورها بجواله ويحجز، والموعد يطلع عندك هنا.</p>
+<img id="poster" alt="ورقة الباركود الجاهزة للطباعة" style="display:block;width:62%;max-width:240px;margin:0 auto 16px;border-radius:20px;background:#fff;aspect-ratio:1240/1748">
+<button class="main" id="print" style="width:100%">اطبع أو احفظ</button>
 </div>
-</section>
-<style>
-#page h2{font-size:18px;margin:26px 0 8px}
-.pic{position:relative;overflow:hidden;background:var(--card) center/cover;border:1px dashed var(--line);border-radius:28px}
-#pcover{display:grid;place-content:center;width:190px;aspect-ratio:3/4;background-position:50% 25%;color:var(--ac);font-size:72px;font-weight:700}#plogo{width:112px;height:112px;border-radius:50%}
-.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gal .pic{aspect-ratio:1}
-.gal .pic{border-radius:22px}.gal button{position:absolute;inset-inline-end:6px;top:6px;min-height:36px;padding:0 10px;background:#000c;border:0;font-size:14px}
-.up{position:relative;margin-top:8px}.up input{position:absolute;inset:0;opacity:0;min-height:0;height:100%;margin:0;cursor:pointer}.up:focus-within{outline:3px solid var(--red);outline-offset:2px}
-.sw{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.sw button{width:46px;height:46px;border-radius:50%;padding:0;border:2px solid var(--line)}.sw button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:3px}
-.sw input{width:46px;height:46px;padding:4px;border-radius:50%;margin:0;cursor:pointer}
-</style>
-<section id="page" hidden>
-<button id="pback">رجوع</button>
-<h1 style="margin-top:16px">صفحتك</h1>
-<p class="note">عدل على راحتك. الزبون ما يشوف التعديلات إلا بعد ما تضغط "تم" آخر الصفحة. ارفع صور لك حق استخدامها.</p>
-<h2>صورتك الكبيرة</h2><p class="note" style="margin-top:0">أول شي يشوفه الزبون. أحلى شي صورة بالطول وخلفيتها غامقة. ما تبي تحط صورتك؟ خلها فاضية، وتطلع صفحتك بشعارك أو أول حرف من اسمك.</p><div class="pic" id="pcover"></div>
-<div class="row"><span class="go up">اختر صورة<input type="file" accept="image/*" id="fcover" aria-label="اختر صورتك الكبيرة"></span><button id="xcover" style="margin-top:8px">شيلها</button></div>
-<h2>الشعار (اختياري)</h2><div class="pic" id="plogo"></div>
-<div class="row"><span class="go up">اختر صورة<input type="file" accept="image/*" id="flogo" aria-label="اختر الشعار"></span><button id="xlogo" style="margin-top:8px">شيلها</button></div>
-<h2>معرض الصور</h2><p class="note" style="margin-top:0">لين 8 صور: المحل، قصاتك، أي شيء تبغاه.</p>
-<div class="gal" id="pgal"></div>
-<span class="go up" id="gup" style="width:100%">أضف صور<input type="file" accept="image/*" multiple id="fgal" aria-label="أضف صور للمعرض"></span>
-<h2>كلمة ترحيب</h2><textarea id="bio" maxlength="300" aria-label="كلمة ترحيب" placeholder="مثال: حياك الله، نستقبلك كل يوم من 4 العصر"></textarea>
-<h2>لون الأزرار</h2><div class="sw" id="acc"></div>
-<h2>خلفية الصفحة</h2><div class="chips" id="thm"><button data-k="dark">سوداء</button><button data-k="light">بيضاء</button></div>
-<label>حساب الانستقرام<input id="insta" dir="ltr" maxlength="60" autocapitalize="none" autocomplete="off" placeholder="salon.ali"></label>
-<label>رابط الموقع في قوقل ماب<input id="map" type="url" dir="ltr" autocomplete="off" placeholder="https://maps.app.goo.gl/..."></label>
-<p class="err" id="pgerr" role="alert" hidden></p>
-<button class="main" id="pdone" style="width:100%;min-height:54px;font-size:18px">تم</button>
-<a class="go" id="prev2" style="width:100%;margin-top:8px">شوف صفحة الزبون</a>
 </section>
 <section id="card" hidden><h1>بطاقة ولاء</h1></section>
 </main>
+<style>
+#page{position:fixed;z-index:1;inset:0;width:100%;max-width:none;height:auto;margin:0;padding:0;display:flex;flex-direction:column;background:var(--bg)}#page[hidden]{display:none}
+#ph{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px}#ph .rnd{width:46px;height:46px;min-height:0;margin:0;padding:0;border-radius:50%}#ph #peye{margin-inline-start:auto;padding:0 20px}#peye[aria-pressed=true]{border-color:var(--ac);color:var(--ac)}#ph .main{padding:0 28px}
+#fr{flex:1;width:100%;min-height:0;border:0;background:#0c0f13}
+#pb{display:flex;align-items:center;gap:12px;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}#pb.see{display:none}
+#acc{flex:1;display:flex;gap:10px;padding:5px;overflow-x:auto;scrollbar-width:none}#acc::-webkit-scrollbar{display:none}
+#acc button,#acc input{flex:none;width:40px;height:40px;min-height:0;margin:0;padding:0;border-radius:50%;border:2px solid var(--line);cursor:pointer}#acc input{padding:3px;background:conic-gradient(#e23b48,#d8b978,#1f9d63,#2f6df6,#8a4bd0,#e23b48)}#acc input::-webkit-color-swatch-wrapper{padding:0}#acc input::-webkit-color-swatch{border:0;border-radius:50%}#acc button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+#thm{flex:none;display:flex;padding:3px;border:1px solid var(--line);border-radius:99px}#thm button{min-height:38px;padding:0 13px;border:0;background:none;font-size:14px}#thm [aria-pressed=true]{background:var(--ac);color:var(--on);font-weight:700}
+#edlg [data-e]>p{margin:0 0 14px;color:var(--soft)}#edlg .up{position:relative;display:grid;place-content:center;width:100%;min-height:54px}#edlg .up input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}#edlg .up:focus-within{outline:3px solid var(--ink);outline-offset:2px}#edlg .err{margin:0 0 12px}#edlg button{width:100%;margin-top:8px}
+</style>
+<section id="page" aria-label="صمم صفحتك" hidden>
+<div id="ph"><button class="rnd" id="pback" aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button id="peye" aria-pressed="false">معاينة</button><button class="main" id="pdone">تم</button></div>
+<iframe id="fr" title="صفحتك مثل ما يشوفها الزبون"></iframe>
+<div id="pb"><div id="acc" role="group" aria-label="لون الصفحة"></div><div id="thm"><button data-k="dark">غامق</button><button data-k="light">فاتح</button></div></div>
+</section>
 <div id="veil" hidden></div>
 <section id="set" role="dialog" aria-modal="true" aria-label="الإعدادات" hidden>
 <div id="sh"><button class="rnd" id="sx" aria-label="إغلاق الإعدادات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -486,6 +474,16 @@ dialog h2{margin-bottom:14px}
 <label class="check"><input id="ckeep" type="checkbox" checked>خل الوقت مقفل، ما أحد يحجزه</label>
 <div class="row"><a class="go main" id="cwa" target="_blank" rel="noopener">إلغاء وفتح الواتساب</a><button id="cno">إلغاء بدون رسالة</button><button id="cback">رجوع</button></div>
 </dialog>
+<dialog id="edlg" aria-labelledby="eh"><form id="ef" novalidate><h2 id="eh"></h2>
+<div data-e="name"><label>اسمك<input id="ebar" maxlength="40" autocomplete="off"></label><label>اسم المحل (اختياري)<input id="eshp" maxlength="40" autocomplete="off"></label></div>
+<div data-e="bio"><textarea id="bio" maxlength="300" aria-label="نبذة عنك" placeholder="مثال: خبرة 10 سنوات، ومتخصص في التدريج"></textarea></div>
+<div data-e="insta"><p>اكتب اسم الحساب بس، بدون رابط.</p><input id="insta" dir="ltr" maxlength="60" autocapitalize="none" autocomplete="off" placeholder="salon.ali" aria-label="حساب الانستقرام"></div>
+<div data-e="map"><p>من قوقل ماب أو خرائط أبل: اضغط مشاركة، ثم انسخ الرابط والصقه هنا.</p><input id="map" type="url" dir="ltr" autocomplete="off" placeholder="https://maps.app.goo.gl/..." aria-label="رابط الموقع"></div>
+<div data-e="cover"><p>أول شي يشوفه الزبون. أحلى شي صورة بالطول وخلفيتها غامقة.</p><span class="go up">اختر صورة<input type="file" accept="image/*" id="fcover" aria-label="اختر صورة الغلاف"></span><button type="button" id="xcover" class="danger">شيل الغلاف</button></div>
+<div data-e="logo"><p>إذا ما عندك شعار، يطلع أول حرف من اسمك.</p><span class="go up">اختر صورة<input type="file" accept="image/*" id="flogo" aria-label="اختر الشعار"></span><button type="button" id="xlogo" class="danger">شيل الشعار</button></div>
+<div data-e="gal"><p>قصاتك، المحل، أي شي تبغاه. لين 8 صور، وارفع صور لك حق استخدامها.</p><span class="go up">اختر من صورك<input type="file" accept="image/*" multiple id="fgal" aria-label="أضف صور للمعرض"></span></div>
+<p class="err" id="pgerr" role="alert" hidden></p>
+<button class="main" id="eok">تمام</button><button type="button" id="eno">إلغاء</button></form></dialog>
 <dialog id="pdlg" aria-labelledby="pt">
 <h2 id="pt">عندك تعديلات ما انحفظت</h2>
 <div class="row"><button class="main" id="psave">احفظها</button><button id="pdrop" class="danger">تجاهلها</button><button id="pstay">كمل التعديل</button></div>
@@ -563,7 +561,7 @@ async function sync(){if(!ses||busy)return;
   const [la,sh]=await Promise.all([api(`appointments?select=*&shop_id=eq.${conf.id}&order=day.desc,start.desc&limit=1000`),api(`blocks?select=*&shop_id=eq.${conf.id}&day=gte.${day(0)}&order=day,from_min&limit=500`)]),l=la.map(row);if(busy||!ses)return;shut=sh;const was=known?new Map(items.map(x=>[x.id,x])):new Map(),did=l.filter(x=>was.has(x.id)&&x.guest&&!gone(x)&&(x.guest!==was.get(x.id).guest||x.guest==='moved'&&x.date+x.time!==was.get(x.id).date+was.get(x.id).time));
   const nw=known?l.filter(x=>x.web&&!known.has(x.id)):[];items=l;if(!known)aim=true;known=new Set(l.map(x=>x.id));draw();
   if(nw.length)toast(nw.length===1?`حجز جديد: ${nw[0].name}، ${when(nw[0].date)} ${clock(nw[0].time)}`:`وصلك ${nw.length} حجوزات جديدة`);else if(did.length){const x=did[0],o=was.get(x.id);toast(did.length>1?`${did.length} زبائن غيروا أو ألغوا مواعيدهم`:x.guest==='no'?`${x.name} ألغى موعده، ${when(o.date)} ${clock(o.time)}`:`${x.name} غيّر موعده إلى ${when(x.date)} ${clock(x.time)}`)}}
-function showUrl(){$('prev').href=$('prev2').href='/'+conf.slug+'?app'}
+function showUrl(){$('prev').href='/'+conf.slug+'?app'}
 async function enter(){let s=(await api('shops?select=*'))[0];let moved=false;if(!s){s=(await api('shops','POST',{name:'',tpl:TPL}))[0];const g=gread();
     // what he set up as a guest comes with him. The examples stay behind.
     if(g){const{barber,name,share,cancel_h,tpl,open_h,close_h,durations,prices}=g.shop;try{s=(await api('shops?id=eq.'+s.id,'PATCH',{barber,name,share,cancel_h,tpl,open_h,close_h,durations,prices}))[0]||s;moved=!!(barber||name);
@@ -572,7 +570,7 @@ async function enter(){let s=(await api('shops?select=*'))[0];let moved=false;if
     if(canPush&&Notification.permission==='granted')getSub().then(u=>u&&keepSub(u)).catch(()=>{})}
   conf={barber:s.barber||'',share:s.share??null,cancel:s.cancel_h||2,shop:s.name,tpl:s.tpl||TPL,from:s.open_h,to:s.close_h,durs:s.durations,prices:s.prices||{},notify:{new:true,off:true,move:true,...s.notify},pg:Object.fromEntries(['bio','logo','cover','gallery','accent','theme','insta','map_url'].map(k=>[k,s[k]])),id:s.id,slug:s.slug,code:s.code};
   $('bname').value=conf.barber;$('sname').value=conf.shop;$('tpl').value=conf.tpl;$('from').value=conf.from;$('to').value=conf.to;
-  fillPg();fillPrices();fillShare();fillCan();showUrl();
+  fillPrices();fillShare();fillCan();showUrl();
   if(screen==='auth'||screen==='newpw'){screen=location.hash==='#link'?'link':'home';let want='';try{want=sessionStorage.getItem('ustavu-want')||'';if(!G)sessionStorage.removeItem('ustavu-want')}catch{}if(want==='link'&&!G)screen='link';if(!G&&!called()&&!skipped()){screen='start';step=1;fillStart()}};if(location.hash)history.replaceState(null,'',location.pathname);draw();const p=fee()||Math.max(0,...Object.values(conf.prices).map(Number));if(p&&Object.keys(DUR).some(k=>+conf.prices[k]!==p)){conf={...conf,prices:same(p)};fillPrices();saveShop({prices:conf.prices})}
   await sync();if(moved)toast('نقلنا إعداداتك لحسابك')}
 const bad=()=>toast('ما انحفظ. شيك على النت وجرب مرة ثانية.');
@@ -583,15 +581,13 @@ const by=(a,b)=>(a.date+a.time).localeCompare(b.date+b.time);
 function draw(){
   const base=screen==='set'?under:screen,open=screen==='set';
   for(const s of['auth','newpw','start','home','book','stats','card','link','page'])$(s).hidden=s!==base;$('set').hidden=$('veil').hidden=!open;document.querySelector('main').inert=document.querySelector('nav').inert=open||!$('tour').hidden;
-  document.querySelector('nav').hidden=['auth','newpw','start'].includes(base);
+  document.querySelector('nav').hidden=['auth','newpw','start','page'].includes(base);
   all('nav button').forEach(b=>b.dataset.s===(base==='page'?'link':base)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   all('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
   const live=items.filter(x=>x.st!=='no').sort(by);
   const hd=hday<day(0)?day(0):hday;$('shop').textContent=(new Date().getHours()<12?'صباح الخير':'مساء الخير')+(called()?`، ${called()}`:'');$('today').innerHTML=`<small>${hd===day(0)?'اليوم':hd===day(1)?'بكرة':fmt(hd,{weekday:'long'})}</small>${fmt(hd,{day:'numeric',month:'long'})}`;if(base==='home')drawDay(live);
   const pic=p=>p?`url("${URL_}/storage/v1/object/public/shop/${encodeURI(p)}")`:'';
-  for(const k of['cover','logo']){$('p'+k).style.backgroundImage=pic(conf.pg[k]);$('x'+k).hidden=!conf.pg[k]}$('pcover').textContent=conf.pg.cover?'':[...called().replace(/^ال(?=..)/,'')][0]||'U';
   for(const n of[1,2,3])$('s'+n).hidden=step!==n;$('sstep').textContent=`خطوة ${step} من 3`;$('onext').textContent=step===3?'وريني الباركود':'التالي';if(screen==='link'&&!G)poster();$('gate').hidden=!G;$('linkin').hidden=$('gb').hidden=!!G;$('gb').hidden=!G;$('out').textContent=G?'سجل حسابك':'تسجيل خروج';$('out').className=G?'main':'';$('del').hidden=!!G;
-  $('pgal').innerHTML=conf.pg.gallery.map((p,i)=>`<div class="pic" style='background-image:${pic(p)}'><button data-g="${i}" aria-label="احذف الصورة ${i+1}">حذف</button></div>`).join('');$('gup').hidden=conf.pg.gallery.length>=8;
   $('acc').innerHTML=ACC.map(([c,n])=>`<button data-c="${c}" style="background:${c}" aria-label="${n}" aria-pressed="${c===conf.pg.accent}"></button>`).join('')+`<input type="color" id="cc" value="${conf.pg.accent}" aria-label="لون ثاني من اختيارك">`;
   $('thm').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===conf.pg.theme));
   $('durs').innerHTML=Object.keys(DUR).map(k=>`<button data-m="${k}" aria-pressed="${conf.durs.includes(+k)}">${DUR[k]}</button>`).join('');
@@ -605,7 +601,7 @@ function draw(){
 <div class="acts" data-id="${esc(x.id)}">${gone(x)?(x.missed?'<button data-a="came" style="flex:1">لا، جا</button>':'<button data-a="miss" style="flex:1">ما جا</button>'):x.st==='new'?'<button class="main" data-a="remind">تذكير</button>':x.st==='sent'?'<button class="main" data-a="ok">أكد</button>':''}<button data-a="more" aria-expanded="${more===x.id}">${more===x.id?'أقل':'المزيد'}</button>${more!==x.id?'':`${x.st==='new'?'':'<button data-a="remind">أعد التذكير</button>'}<button data-a="edit">تعديل</button><button data-a="no">الزبون اعتذر</button><button data-a="off" class="danger">ما أقدر</button>`}</div></li>`).join('')||(locks||outs?'':'<li class="empty">ما فيه مواعيد هنا. اضغط "موعد جديد" وأضف أول واحد.</li>'));
   $('me').style.backgroundImage=pic(conf.pg.logo);$('me').textContent=conf.pg.logo?'':[...called()][0]||'U';
   for(const d of all('#set [data-sub]'))d.hidden=d.dataset.sub!==sub;$('sx').hidden=!!sub;$('sb').hidden=!sub;$('stt').textContent=document.querySelector(`#set [data-sub="${sub}"] h1`).textContent;
-  if(base==='stats')drawStats();
+  if(base==='stats')drawStats();if(base==='page')paintPage();
 }
 // One tap to call, for today's and coming bookings.
 const ring=x=>{const p=intl(x.phone);return p&&x.date>=day(0)?`<a class="call" href="tel:+${p}" aria-label="اتصل على ${esc(x.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.600 10.800a15 15 0 0 0 6.600 6.600l2.200-2.200a1 1 0 0 1 1-.250 11.400 11.400 0 0 0 3.600.570 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1 11.400 11.400 0 0 0 .570 3.600 1 1 0 0 1-.250 1z"/></svg></a>`:''};
@@ -778,16 +774,32 @@ if(canPush)navigator.serviceWorker.addEventListener('message',e=>{if(!ses||G||!c
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&screen==='set'&&sub==='noti')showNoti()});
 const saveShop=b=>write(()=>api('shops?id=eq.'+conf.id,'PATCH',b));
 $('from').onchange=$('to').onchange=()=>{const f=+$('from').value,t=+$('to').value,m=t<=f;$('lerr').textContent='وقت الإقفال لازم يكون بعد وقت الفتح، فما انحفظ التغيير.';$('lerr').hidden=!m;if(!m){conf={...conf,from:f,to:t};saveShop({open_h:f,close_h:t})}};
-let pgSaved=null,ups=[],leaveTo='';
-const refs=p=>[p.cover,p.logo,...p.gallery].filter(Boolean),dirty=()=>!!pgSaved&&JSON.stringify(pgSaved)!==JSON.stringify(conf.pg);
+// The design page is the customer page itself, in a frame. Changes stay here until he presses done.
+let pgSaved=null,ups=[],leaveTo='',painted='';
+const refs=p=>[p.cover,p.logo,...p.gallery].filter(Boolean),pgNow=()=>({...conf.pg,barber:conf.barber,shop:conf.shop}),dirty=()=>!!pgSaved&&JSON.stringify(pgSaved)!==JSON.stringify(pgNow());
 const savePg=b=>{conf={...conf,pg:{...conf.pg,...b}};draw();return true};
 const sweep=keep=>{for(const p of new Set([...refs(pgSaved),...ups]))if(!keep.includes(p))store('DELETE',p).catch(()=>{});ups=[]};
-const fillPg=()=>{$('bio').value=conf.pg.bio;$('insta').value=conf.pg.insta;$('map').value=conf.pg.map_url};
-async function donePg(){if(!$('pgerr').hidden){$('pgerr').scrollIntoView({block:'center'});return false}
-  const p={...conf.pg,bio:conf.pg.bio.trim()};$('pdone').disabled=true;
-  const ok=!dirty()||await write(()=>api('shops?id=eq.'+conf.id,'PATCH',p));$('pdone').disabled=false;if(!ok)return false;
-  sweep(refs(p));conf={...conf,pg:p};pgSaved=null;return true}
-const perr=m=>{$('pgerr').textContent=m;$('pgerr').hidden=!m};
+const seeing=()=>$('peye').getAttribute('aria-pressed')==='true';
+function paintPage(){let w;try{w=$('fr').contentWindow}catch{}if(!w?.paint)return;const k=JSON.stringify([pgNow(),seeing()]);if(k===painted)return;painted=k;const p=conf.pg;
+  w.paint({barber:conf.barber.trim(),name:conf.shop.trim(),bio:p.bio.trim(),logo:p.logo,cover:p.cover,gallery:p.gallery,accent:p.accent,theme:p.theme,insta:p.insta,map:p.map_url},seeing())}
+window.ustavuReady=()=>{painted='';if(screen==='page')paintPage()};
+$('fr').onload=()=>{let ok=0;try{ok=$('fr').contentWindow.paint}catch{}if(!ok&&screen==='page')toast('ما قدرنا نفتح صفحتك. شيك على النت وجرب مرة ثانية.')};
+async function donePg(){const p={...conf.pg,bio:conf.pg.bio.trim()},n={barber:conf.barber.trim(),name:conf.shop.trim()};$('pdone').disabled=true;
+  const ok=!dirty()||await write(()=>api('shops?id=eq.'+conf.id,'PATCH',{...p,...n}));$('pdone').disabled=false;if(!ok)return false;
+  sweep(refs(p));conf={...conf,pg:p,barber:n.barber,shop:n.name};fillNames();pgSaved=null;return true}
+const fillNames=()=>{$('bname').value=conf.barber;$('sname').value=conf.shop};
+const perr=m=>{$('pgerr').textContent=m;$('pgerr').hidden=!m;return false};
+const ETT={name:'الاسم',bio:'نبذة عنك',insta:'حساب الانستقرام',map:'موقع المحل',cover:'صورة الغلاف',logo:'الشعار',gal:'صور شغلك'};let ek='';
+window.ustavuEdit=(k,i)=>{if(k==='del'){const old=conf.pg.gallery;savePg({gallery:old.filter((_,n)=>n!==i)});return toast('انحذفت الصورة',()=>savePg({gallery:old}))}
+  ek=k;perr('');$('eh').textContent=ETT[k];all('#edlg [data-e]').forEach(d=>d.hidden=d.dataset.e!==k);$('eok').hidden=['cover','logo','gal'].includes(k);
+  $('ebar').value=conf.barber;$('eshp').value=conf.shop;$('bio').value=conf.pg.bio;$('insta').value=conf.pg.insta;$('map').value=conf.pg.map_url;$('xcover').hidden=!conf.pg.cover;$('xlogo').hidden=!conf.pg.logo;$('edlg').showModal()};
+$('eno').onclick=()=>$('edlg').close();
+const TAKE={name(){const b=$('ebar').value.trim(),n=$('eshp').value.trim();if(!b&&!n)return perr('اكتب اسمك أو اسم المحل');conf={...conf,barber:b,shop:n};draw();return true},
+  bio:()=>savePg({bio:$('bio').value.trim()}),
+  insta(){const v=$('insta').value.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/^@/,'').replace(/[/?].*$/,'');return /^[A-Za-z0-9._]{0,30}$/.test(v)?savePg({insta:v}):perr('حساب الانستقرام مو صحيح. اكتب الاسم بس، مثل salon.ali')},
+  map(){const v=($('map').value.match(/https:\/\/\S+/)||[''])[0]||$('map').value.trim();return v&&!/^https:\/\/(maps\.app\.goo\.gl|goo\.gl|maps\.google\.com|(www\.)?google\.com(\.sa)?|maps\.apple\.com|maps\.apple)\//.test(v)||v.length>600?perr('هذا مو رابط خرائط. انسخ الرابط من قوقل ماب أو خرائط أبل.'):savePg({map_url:v})}};
+$('ef').onsubmit=e=>{e.preventDefault();if(TAKE[ek]?.())$('edlg').close()};
+$('peye').onclick=()=>{const on=!seeing();$('peye').setAttribute('aria-pressed',on);$('peye').textContent=on?'كمل التعديل':'معاينة';$('pb').classList.toggle('see',on);paintPage()};
 const shrink=async(file,max,square)=>{const u=URL.createObjectURL(file);try{const im=new Image();im.src=u;await im.decode();let w=im.naturalWidth,h=im.naturalHeight,sx=0,sy=0;if(square){const m=Math.min(w,h);sx=(w-m)/2;sy=(h-m)/2;w=h=m}
   for(const q of[.84,.7,.5]){const k=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,sx,sy,w,h,0,0,c.width,c.height);
     const b=await new Promise(r=>c.toBlob(r,'image/jpeg',q));if(b&&b.size<1500000)return b}throw Error('big')}finally{URL.revokeObjectURL(u)}};
@@ -796,24 +808,19 @@ async function upload(file,max,square){toast('نرفع الصورة...');let b;t
   const p=conf.id+'/'+[...crypto.getRandomValues(new Uint8Array(10))].map(x=>x.toString(16).padStart(2,'0')).join('')+'.jpg';
   try{await store('POST',p,b);ups.push(p);return p}catch{toast('ما انرفعت الصورة. شيك على النت وجرب مرة ثانية.');return ''}}
 for(const[k,m,s]of[['cover',1600,false],['logo',500,true]]){
-  $('f'+k).onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const p=await upload(f,m,s);if(!p)return;if(savePg({[k]:p})){toast('انضافت الصورة')}};
-  $('x'+k).onclick=async()=>{savePg({[k]:''})}}
-$('fgal').onchange=async e=>{const fs=[...e.target.files].slice(0,8-conf.pg.gallery.length);e.target.value='';for(const f of fs){const p=await upload(f,1200,false);if(!p)return;savePg({gallery:conf.pg.gallery.concat(p)})}if(fs.length)toast('انضافت الصور')};
-$('pgal').onclick=async e=>{const b=e.target.closest('[data-g]');if(!b)return;const old=conf.pg.gallery,p=old[+b.dataset.g];savePg({gallery:old.filter(x=>x!==p)})};
+  $('f'+k).onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('edlg').close();const p=await upload(f,m,s);if(!p)return;if(savePg({[k]:p})){toast('انضافت الصورة')}};
+  $('x'+k).onclick=()=>{$('edlg').close();savePg({[k]:''})}}
+$('fgal').onchange=async e=>{const fs=[...e.target.files].slice(0,8-conf.pg.gallery.length);e.target.value='';if(fs.length)$('edlg').close();for(const f of fs){const p=await upload(f,1200,false);if(!p)return;savePg({gallery:conf.pg.gallery.concat(p)})}if(fs.length)toast('انضافت الصور')};
 $('acc').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)savePg({accent:b.dataset.c})});
 $('acc').addEventListener('change',e=>{if(e.target.id==='cc')savePg({accent:e.target.value.toLowerCase()})});
 const COLS=[['night','#211c14','ليل دافئ'],['char','#161513','فحمي'],['brown','#23170b','بني غامق']];
 const showCols=()=>{const c=document.documentElement.dataset.c;$('cols').innerHTML=COLS.map(([k,b,n])=>`<button data-k="${k}" aria-pressed="${k===c}"><i style="--b:${b}"></i>${n}</button>`).join('')};showCols();
 $('cols').onclick=e=>{const b=e.target.closest('button');if(!b)return;setColor(b.dataset.k);try{localStorage.setItem('ustavu-color',b.dataset.k)}catch{}showCols()};
 $('thm').onclick=e=>{const b=e.target.closest('button');if(b)savePg({theme:b.dataset.k})};
-$('bio').oninput=()=>{conf={...conf,pg:{...conf.pg,bio:$('bio').value}}};
-$('insta').onchange=()=>{const v=$('insta').value.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/^@/,'').replace(/[/?].*$/,'');if(!/^[A-Za-z0-9._]{0,30}$/.test(v))return perr('حساب الانستقرام مو صحيح. اكتب الاسم بس، مثل salon.ali');perr('');$('insta').value=v;savePg({insta:v})};
-$('map').onchange=()=>{const v=($('map').value.match(/https:\/\/\S+/)||[''])[0]||$('map').value.trim();if(v&&!/^https:\/\/(maps\.app\.goo\.gl|goo\.gl|maps\.google\.com|(www\.)?google\.com(\.sa)?|maps\.apple\.com|maps\.apple)\//.test(v)||v.length>600)return perr('انسخ رابط الموقع من قوقل ماب أو خرائط أبل: مشاركة، ثم نسخ الرابط');perr('');$('map').value=v;savePg({map_url:v})};
-$('design').onclick=()=>{pgSaved=structuredClone(conf.pg);ups=[];perr('');fillPg();go('page')};$('pback').onclick=()=>go('link');
+$('design').onclick=()=>{pgSaved=structuredClone(pgNow());ups=[];painted='';if(seeing())$('peye').click();go('page');let ok=0;try{ok=$('fr').contentWindow.paint}catch{}if(!ok)$('fr').src='/book.html?edit'};$('pback').onclick=()=>go('link');
 $('pdone').onclick=async()=>{if(await donePg()){go('link');toast('انحفظت التعديلات، وصارت عند زبائنك')}};
-$('prev2').onclick=e=>{if(dirty()){e.preventDefault();toast('اضغط "تم" أول عشان تطلع تعديلاتك في صفحة الزبون')}};
 $('psave').onclick=async()=>{$('pdlg').close();const to=leaveTo;if(await donePg()){go(to);toast('انحفظت التعديلات')}};
-$('pdrop').onclick=()=>{$('pdlg').close();sweep(refs(pgSaved));conf={...conf,pg:pgSaved};pgSaved=null;fillPg();perr('');go(leaveTo)};
+$('pdrop').onclick=()=>{$('pdlg').close();sweep(refs(pgSaved));{const{barber,shop,...pg}=pgSaved;conf={...conf,pg,barber,shop}}fillNames();pgSaved=null;go(leaveTo)};
 $('pstay').onclick=()=>$('pdlg').close();
 $('del').onclick=()=>{const n=items.filter(x=>x.st!=='no'&&x.date>=day(0)).length;$('dwarn').textContent=(n?`عندك ${n} من المواعيد الجاية، وزبائنها ما راح يوصلهم خبر. `:'')+'إذا حذفت الحساب تنمسح كل حجوزاتك وصورك، ويوقف الباركود المطبوع. وما نقدر نرجعها.';$('dword').value='';$('dgo').disabled=true;$('derr').hidden=true;$('ddlg').showModal()};
 $('dword').oninput=()=>$('dgo').disabled=$('dword').value.trim()!=='حذف';$('dback').onclick=()=>$('ddlg').close();
@@ -826,6 +833,7 @@ $('dform').onsubmit=async e=>{e.preventDefault();if($('dword').value.trim()!=='�
 const CODE=()=>'https://ustavu.netlify.app/q/'+conf.code;
 let posterKey='',posterBlob=null;
 async function poster(){const key=[conf.code,conf.barber,conf.shop,conf.pg.logo].join('|');if(!conf.code||key===posterKey)return;posterKey=key;posterBlob=null;$('print').disabled=true;
+  {const q=makeQR(CODE()),n=q.getModuleCount();let d='';for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(q.isDark(i,j))d+=`M${j} ${i}h1v1h-1z`;$('qr').innerHTML=`<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" aria-hidden="true"><path d="${d}"/></svg>`;$('qn').textContent=called()||'محل الحلاقة';const two=conf.barber.trim()&&conf.shop.trim();$('qs').textContent=two?conf.shop.trim():'';$('qs').hidden=!two}
   const W=1240,H=1748,c=document.createElement('canvas'),x=c.getContext('2d');c.width=W;c.height=H;const F='"IBM Plex Sans Arabic",Tahoma,sans-serif';
   await Promise.all([700,500].map(w=>document.fonts.load(w+' 60px "IBM Plex Sans Arabic"','احجز').catch(()=>{})));
   let logo=null;if(conf.pg.logo)try{logo=new Image();logo.crossOrigin='anonymous';logo.src=URL_+'/storage/v1/object/public/shop/'+encodeURI(conf.pg.logo);await logo.decode()}catch{logo=null}
