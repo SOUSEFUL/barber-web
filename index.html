@@ -48,49 +48,22 @@ nav #open:active:not(:disabled),nav .hub:active>#open{transform:scale(.78);filte
 <body>
 <style>
 #intro{position:fixed;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;gap:2px;background:var(--bg);color:var(--ac);animation:giveup 0s 15s forwards}
-#intro svg{width:148px;height:148px;overflow:visible}
-#intro b{font-size:30px;letter-spacing:.5px}
-#intro .a,#intro .b,#intro .cut,#intro .sc{opacity:0}
-#intro.play .mark{animation:pop .3s both}
-#intro.play .a{animation:hold .78s steps(1) both}
-#intro.play .b{animation:mid 1.18s steps(1) both}
-#intro.play .c{animation:last 1.18s steps(1) both}
-#intro.play .cut1{animation:drop .62s .78s cubic-bezier(.4,0,1,1) both}
-#intro.play .cut2{animation:drop .55s 1.18s cubic-bezier(.4,0,1,1) both}
-#intro .cut{transform-box:fill-box;transform-origin:center}
-#intro.play .sc{animation:move 1.62s .1s both}
-#intro.play .s1{animation:snip1 1.62s .1s both}
-#intro.play .s2{animation:snip2 1.62s .1s both}
-#intro.play b{animation:pop .35s 1.4s both}
-#intro.wait .mark{animation:pulse 1.3s ease-in-out infinite}
-#intro.out{background:transparent;pointer-events:none;transition:background-color .4s}
-#intro.out b{opacity:0;transition:opacity .15s;animation:none}
-#intro.out .mark{animation:none;transition:transform .42s cubic-bezier(.5,0,.2,1),opacity .14s .3s;opacity:0}
+#intro svg{display:block;width:min(250px,66vw);height:auto}
+#intro.play svg{animation:show .7s ease-out both}
+#intro.wait svg{animation:pulse 1.6s ease-in-out infinite}
+#intro.out{opacity:0;pointer-events:none;transition:opacity .4s}
+@keyframes show{from{opacity:0}}
 @keyframes giveup{to{visibility:hidden}}
 @keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
-@keyframes hold{0%{opacity:1}100%{opacity:0}}
-@keyframes mid{0%{opacity:0}66.100%{opacity:1}100%{opacity:0}}
-@keyframes last{0%{opacity:0}100%{opacity:1}}
-@keyframes drop{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(40px,58px) rotate(80deg)}}
-@keyframes move{0%,8%{opacity:0;transform:translate(150px,-20px) rotate(-35.500deg)}14%{opacity:1}31%,46%{opacity:1;transform:translate(88.900px,23.500px) rotate(-35.500deg)}57%,71%{opacity:1;transform:translate(88.900px,1.900px) rotate(-35.500deg)}92%,100%{opacity:0;transform:translate(150px,-42px) rotate(-35.500deg)}}
-@keyframes snip1{0%,33%{transform:rotate(24deg)}42%{transform:rotate(0)}56%,58%{transform:rotate(24deg)}66.500%{transform:rotate(0)}82%,100%{transform:rotate(18deg)}}
-@keyframes snip2{0%,33%{transform:rotate(-24deg)}42%{transform:rotate(0)}56%,58%{transform:rotate(-24deg)}66.500%{transform:rotate(0)}82%,100%{transform:rotate(-18deg)}}
 @keyframes pulse{50%{opacity:.45}}
 </style>
-<div id="intro" aria-hidden="true"><div class="mark"><svg viewBox="0 0 100 100"><g style="fill:var(--ac)">
-<path class="a" d="M21.500 17H38.500V53a11.500 11.500 0 0 0 23 0V17H78.500V53a28.500 28.500 0 0 1-57 0z"/>
-<path class="b" d="M21.500 17H38.500V53a11.500 11.500 0 0 0 23 0V46.360L78.500 34.220V53a28.500 28.500 0 0 1-57 0zM61.500 39.640V17H78.500V27.500z"/>
-<path class="c" d="M21.500 17H38.500V53a11.500 11.500 0 0 0 23 0V46.360L78.500 34.220V53a28.500 28.500 0 0 1-57 0zM61.500 39.640V21.430L67.700 17H78.500V27.500z"/>
-<path class="cut cut1" d="M61.500 46.360V39.640L78.500 27.500V34.220z"/><path class="cut cut2" d="M61.500 21.430V17H67.700z"/></g><linearGradient id="fa" gradientUnits="userSpaceOnUse" x1="51" y1="74" x2="70" y2="45"><stop offset="0" style="stop-color:#000;stop-opacity:.62"/><stop offset=".35" style="stop-color:#000;stop-opacity:.4"/><stop offset="1" style="stop-color:#000;stop-opacity:0"/></linearGradient><path style="fill:url(#fa)" d="M47 64A11.5 11.5 0 0 0 61.5 53V46.36L78.5 34.22V53A28.5 28.5 0 0 1 56 80.86L50 64.5Z"/>
-<g class="sc" style="stroke:var(--bg)" stroke-width="1.200" fill="#b9b9c2"><g class="s1"><path d="M-39 0Q-22-7.500 2-4.500L19 5 16 9.500-2 1.500z"/><circle cx="24" cy="11" r="6.500" fill="none" stroke="#b9b9c2" stroke-width="3.600"/></g><g class="s2"><path d="M-39 0Q-22 7.500 2 4.500L19-5 16-9.500-2-1.500z"/><circle cx="24" cy="-11" r="6.500" fill="none" stroke="#b9b9c2" stroke-width="3.600"/></g><circle r="1.800" fill="#000" stroke="none"/></g>
-</svg></div><b dir="ltr">Ustavu</b></div>
+<div id="intro" aria-hidden="true"><svg viewBox="4.1 -69.3 291.6 71.9"><path fill="currentColor" d="M64.1 -65.7V-68.3C61.8 -68.1 57.6 -68.1 55.1 -68.1C52.6 -68.1 48.3 -68.1 46 -68.3V-65.7C54 -65.7 54 -61 54 -58.5V-22.9C54 -9.5 45.3 -1 35.8 -1C30.7 -1 26.1 -3.7 23.3 -7.9C20.1 -12.7 19.7 -18.9 19.7 -22.4V-61.2C19.7 -65.7 20.8 -65.7 27.7 -65.7V-68.3C24.8 -68.1 19.5 -68.1 16.4 -68.1C13.3 -68.1 8 -68.1 5.1 -68.3V-65.7C12 -65.7 13.1 -65.7 13.1 -61.2V-22.9C13.1 -8.5 24 1.6 35.6 1.6C48.6 1.6 56.1 -11.7 56.1 -21.5V-59.5C56.1 -65.1 61.2 -65.7 64.1 -65.7ZM106 -12.4C106 -17.5 103.3 -20.2 102 -21.4C99 -24.5 95.5 -25.2 91.3 -26C85.8 -27.2 78.8 -28.6 78.8 -34.7C78.8 -37.3 80.2 -42.8 90.3 -42.8C101 -42.8 101.6 -32.8 101.8 -29.6C101.9 -29.1 102.4 -29 102.7 -29C103.6 -29 103.6 -29.3 103.6 -31V-42.2C103.6 -44 103.5 -44.1 102.9 -44.1C102.5 -44.1 102.4 -44 101.2 -42.5C100.9 -42.1 100 -41.1 99.7 -40.7C96.5 -44.1 92 -44.2 90.3 -44.2C79.2 -44.2 75.2 -38.4 75.2 -32.6C75.2 -23.6 85.4 -21.5 88.3 -20.9C94.6 -19.6 96.8 -19.2 98.9 -17.4C100.2 -16.2 102.4 -14 102.4 -10.4C102.4 -6.2 100 -0.8 90.8 -0.8C82.1 -0.8 79 -7.4 77.2 -16.2C76.9 -17.6 76.9 -17.7 76.1 -17.7C75.3 -17.7 75.2 -17.6 75.2 -15.6V-1.2C75.2 0.6 75.3 0.7 75.9 0.7C76.4 0.7 76.5 0.6 77 -0.2L79.7 -4.5C81.7 -1.8 85.2 0.8 90.8 0.8C100.7 0.8 106 -4.6 106 -12.4ZM142.7 -12.4V-18.1H140.9V-12.5C140.9 -5.6 138.2 -1 134 -1C131.1 -1 127.1 -3 127.1 -12.1V-40.4H141.1V-43H127.1V-61.5H125.3C125.1 -51.2 121.6 -42.2 113.1 -42V-40.4H121.8V-12.3C121.8 -10.4 121.8 0.8 133.4 0.8C139.3 0.8 142.7 -5 142.7 -12.4ZM194.9 -8.9V-14.5H193.1V-8.8C193.1 -2.7 190.4 -1.9 189.1 -1.9C185 -1.9 185 -7.1 185 -11.5V-25.9C185 -32.5 185 -36 180.8 -39.9C177.1 -43.2 172.8 -44.2 169.4 -44.2C161.5 -44.2 155.8 -38 155.8 -31.4C155.8 -27.7 158.8 -27.5 159.4 -27.5C160.7 -27.5 163 -28.3 163 -31.1C163 -33.6 161.1 -34.7 159.4 -34.7C159 -34.7 158.5 -34.6 158.2 -34.5C160.3 -40.8 165.7 -42.6 169.2 -42.6C174.2 -42.6 179.7 -38.2 179.7 -29.8V-25.4C173.8 -25.2 166.7 -24.4 161.1 -21.4C154.8 -17.9 153 -12.9 153 -9.1C153 -1.4 162 0.8 167.3 0.8C172.8 0.8 177.9 -2.3 180.1 -8C180.3 -3.6 183.1 0.4 187.5 0.4C189.6 0.4 194.9 -1 194.9 -8.9ZM179.7 -13.9C179.7 -5.2 173.5 -0.8 168 -0.8C163 -0.8 159.1 -4.5 159.1 -9.1C159.1 -12.1 160.4 -17.4 166.2 -20.6C171 -23.3 176.5 -23.7 179.7 -23.9ZM243.3 -40.4V-43L237 -42.8C234.9 -42.8 231.6 -42.8 229.6 -43V-40.4C232.1 -40.2 233.5 -39 233.5 -36.4C233.5 -35.5 233.5 -35.3 232.9 -33.9L221.9 -6.1L210 -36.1C209.4 -37.4 209.4 -37.6 209.4 -38C209.4 -40.4 212.7 -40.4 214.2 -40.4V-43C211.8 -42.8 207.4 -42.8 204.9 -42.8C202.2 -42.8 199.1 -42.8 196.9 -43V-40.4C200.7 -40.4 202.8 -40.4 204 -37.3L218.5 -0.9C219.1 0.6 219.2 0.8 220.1 0.8C221 0.8 221.1 0.6 221.7 -0.9L235 -34C235.9 -36.2 237.5 -40.2 243.3 -40.4ZM294.7 0V-2.6C288.8 -2.6 287.9 -3.2 287.9 -8V-43.8L275.8 -42.7V-40.1C281.7 -40.1 282.6 -39.5 282.6 -34.7V-16.5C282.6 -8.1 278.1 -0.8 270.7 -0.8C262.5 -0.8 261.8 -5.7 261.8 -10.9V-43.8L249.7 -42.7V-40.1C253.7 -40.1 256.4 -40.1 256.5 -36.1V-16.9C256.5 -10.2 256.5 -5.9 259.1 -3.1C260.4 -1.8 262.9 0.8 270.1 0.8C278.6 0.8 281.9 -6.4 282.7 -8.5H282.8V0.8Z"/></svg></div>
 <script>
-// Plays once per opening. Reloads show the still logo only until the data is in, and coming back from the customer page skips it.
+// The name fades in once per opening. Reloads show it only until the data is in, and coming back from the customer page skips it.
 {const i=document.getElementById('intro');let seen=false;try{seen=sessionStorage.getItem('intro')==='1';sessionStorage.setItem('intro','1')}catch{}
-if(location.hash)i.remove();else{const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,t0=performance.now(),min=seen?0:calm?700:1950;if(!seen)i.classList.add('play');
+if(location.hash)i.remove();else{const t0=performance.now(),min=seen?0:1500;if(!seen)i.classList.add('play');
   const slow=setTimeout(()=>{i.classList.remove('play');i.classList.add('wait')},Math.max(min,900)+250);
-  window.introDone=()=>{window.introDone=null;setTimeout(()=>{clearTimeout(slow);i.classList.remove('play','wait');const m=i.querySelector('.mark'),a=m.getBoundingClientRect(),h=document.getElementById('open').getBoundingClientRect();
-    void m.offsetWidth;i.classList.add('out');if(h.width&&!calm)m.style.transform=`translate(${h.x+h.width/2-a.x-a.width/2}px,${h.y+h.height/2-a.y-a.height/2}px) scale(${40/a.width})`;setTimeout(()=>i.remove(),480)},Math.max(0,min-(performance.now()-t0)))}}}
+  window.introDone=()=>{window.introDone=null;setTimeout(()=>{clearTimeout(slow);i.classList.add('out');setTimeout(()=>i.remove(),420)},Math.max(0,min-(performance.now()-t0)))}}}
 </script>
 <div id="tour" role="dialog" aria-modal="true" aria-label="تعرف على Ustavu" hidden>
 <button id="tskip">تخطي</button>
