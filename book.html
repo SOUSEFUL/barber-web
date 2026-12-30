@@ -46,7 +46,8 @@ body.light #seal b{background:var(--tx);-webkit-background-clip:text;background-
 #logo{position:relative;display:block;width:100%;height:100%;object-fit:cover}
 #badge{position:absolute;z-index:1;bottom:26px;inset-inline-start:20px;width:62px;height:62px;border-radius:50%;object-fit:cover;border:2px solid var(--ac)}
 #bar{position:absolute;z-index:2;top:14px;inset-inline:14px;display:flex;gap:8px;justify-content:flex-end}
-#back{margin-inline-end:auto;display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border:1px solid #ffffff38;border-radius:99px;background:#0e1217d0;color:#fff;text-decoration:none;font-weight:500}
+#back2{align-self:flex-start;margin:14px 0 0}body:has(#head:not([hidden])) #back2{display:none!important}#more{width:100%;margin-top:14px;border:0;background:none;color:var(--soft)}
+#back,#back2:not([hidden]){margin-inline-end:auto;display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border:1px solid #ffffff38;border-radius:99px;background:#0e1217d0;color:#fff;text-decoration:none;font-weight:500}
 #links{display:flex;gap:8px}
 #txt{position:relative;padding:4px 22px 24px}
 #shop{font:700 38px/1.3 var(--name)}
@@ -116,6 +117,7 @@ button:active:not(:disabled),a:active{transform:scale(.95);filter:brightness(.78
 <body>
 <div id="glow" aria-hidden="true"></div>
 <main id="page">
+<a id="back2" class="bk" href="/#link" hidden>رجوع للتطبيق</a>
 <p id="wait">لحظة، نجيب المواعيد...</p>
 <div id="head" hidden>
 <div id="mine"></div>
@@ -132,7 +134,7 @@ button:active:not(:disabled),a:active{transform:scale(.95);filter:brightness(.78
 <a class="ln" id="go2" target="_blank" rel="noopener" hidden><span class="rnd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></span><span>الطريق للمحل</span></a>
 <a class="main" id="ics" style="margin-top:14px">أضف للتقويم</a>
 <div class="two" id="tact" hidden><button type="button" data-mv>غيّر الوقت</button><button type="button" class="no" data-no>ألغِ الموعد</button></div>
-<p id="rule"></p></div>
+<p id="rule"></p><button type="button" id="more">رجوع لصفحة الحجز</button></div>
 </main>
 <div id="veil" hidden></div>
 <section id="sheet" role="dialog" aria-modal="true" aria-labelledby="st" hidden>
@@ -162,7 +164,7 @@ const add=(s,n)=>{const[y,m,d]=s.split('-');return new Date(Date.UTC(y,m-1,+d+n)
 const dn=(s,o)=>new Date(s+'T00:00:00Z').toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{...o,timeZone:'UTC'});
 const clock=t=>(t.slice(0,2)%12||12)+t.slice(2)+(+t.slice(0,2)<12?' ص':' م');
 const mins=t=>t.slice(0,2)*60+ +t.slice(3);
-$('back').hidden=!new URLSearchParams(location.search).has('app');
+$('back').hidden=$('back2').hidden=!new URLSearchParams(location.search).has('app');
 const DUR={30:'نص ساعة',60:'ساعة',120:'ساعتين',180:'3 ساعات'};
 let S=null,D='',T='',M=0,MV=null,tk=null;
 const slots=d=>{const o=[],step=Math.min(...S.durations);for(let m=S.open*60;m+M<=S.close*60;m+=step){const t=pad(Math.floor(m/60))+':'+pad(m%60);if(d===S.today&&t<=S.now)continue;
@@ -231,6 +233,7 @@ function ticket(t,b){tk=b.key;$('tt').textContent=t;$('what').textContent=dn(b.d
   $('tact').hidden=true;$('rule').textContent='';$('go2').hidden=!S.map;if(S.map)$('go2').href=S.map;$('ics').href='/api/ics?'+new URLSearchParams({s:slug,d:b.d,t:b.t,m:b.m});
   $('head').hidden=true;$('done').hidden=false;if(step){step=1;shut()}scrollTo(0,0);const k=document.querySelector('.tk'),fit=()=>k.style.setProperty('--y',document.querySelector('.t1').offsetHeight+'px');fit();document.fonts?.ready.then(fit);setTimeout(()=>$('done').focus({preventScroll:true}),300);
   loadMine().catch(()=>{$('rule').textContent='إذا ما تقدر تجي، كلم المحل.'})}
+$('more').onclick=()=>{home();load().catch(()=>{})};
 const home=()=>{tk=null;$('done').hidden=true;$('head').hidden=false;scrollTo(0,0)};
 $('page').addEventListener('click',async e=>{const m=e.target.closest('[data-mv]'),n=e.target.closest('[data-no]');if(!m&&!n)return;const x=mine.find(x=>x.key===(m?m.dataset.mv:n.dataset.no||'')||x.key===tk&&!(m||n).dataset[m?'mv':'no']);if(!x)return;
   if(n){$('at2').textContent=`${dn(x.d,{weekday:'long',day:'numeric',month:'long'})}، ${clock(x.t)}`;$('yes').onclick=()=>drop(x);$('ask').showModal();return}
