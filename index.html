@@ -267,6 +267,9 @@ textarea{padding:14px 18px;min-height:130px;resize:vertical}
 .pl h2{margin:0;text-align:right;font-size:24px;line-height:1.3}.pl.pm h2{color:var(--ac)}.pl p{margin:2px 0 12px;color:var(--soft)}.pr b{font-size:40px;line-height:1.1}
 .pl ul{margin:14px 0 0;padding:0;list-style:none}.pl li{display:block;position:relative;margin:0;padding:7px 30px 7px 0;border:0;border-radius:0;background:none}.pl li::before{content:"";position:absolute;right:4px;top:13px;width:7px;height:12px;border:solid var(--ac);border-width:0 2.500px 2.500px 0;transform:rotate(45deg)}
 .pl em{display:inline-block;margin-inline-start:8px;padding:0 10px;border-radius:99px;background:color-mix(in srgb,var(--ac) 18%,transparent);color:var(--ac);font-style:normal;font-size:12px;line-height:22px}
+.sw{display:flex;align-items:center;gap:14px;margin:0;padding:12px 0;min-height:66px;cursor:pointer}.sw+.sw{border-top:1px solid var(--line)}.sw span{flex:1;line-height:1.5}.sw b{display:block;font-size:17px}.sw small{color:var(--soft);font-size:14px}
+#set .sw input{-webkit-appearance:none;appearance:none;flex:none;position:relative;width:54px;height:32px;min-height:0;margin:0;padding:0;border:0;border-radius:99px;background:var(--line);cursor:pointer;transition:background .2s}#set .sw input::after{content:"";position:absolute;top:3px;right:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0006;transition:transform .2s}#set .sw input:checked{background:var(--ac)}#set .sw input:checked::after{transform:translateX(-22px)}
+#nbox{padding:18px;background:var(--card);border:1px solid var(--line);border-radius:28px}#nbox p{margin:0}#nbox ol{margin:12px 0 0;padding:0 22px 0 0}#nbox ol li{display:list-item;margin:0;padding:4px 0;border:0;border-radius:0;background:none}#nbox .err{margin-top:12px}#nlist.dim .grp{opacity:.5}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:26px}
 #set .cols button{flex-direction:column;gap:12px;margin:0;padding:6px 6px 16px;border:2px solid var(--line);border-radius:24px;background:var(--card);color:var(--ink);font-size:15px;font-weight:500;line-height:1.3}
 .cols i{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:62px;border-radius:17px;background:var(--b)}.cols i::before{content:"";width:13px;height:13px;border-radius:50%;background:#d8b978}.cols i::after{content:"";width:30px;height:7px;border-radius:9px;background:#eee7dd}
@@ -339,7 +342,7 @@ textarea{padding:14px 18px;min-height:130px;resize:vertical}
 <h2 class="gh">عام</h2><div class="grp">
 <button class="rw" data-go="acc"><i style="--i:#5ec4b6"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.600-6 8-6s8 2 8 6z"/></svg></i><span>الحساب</span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
 <button class="rw" data-go="look"><i style="--i:#a78bfa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18zM12 3a9 9 0 0 1 0 18" style="stroke:#fff;stroke-width:2;fill:none"/><path d="M12 3a9 9 0 0 0 0 18z"/></svg></i><span>ألوان التطبيق</span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-<button class="rw" data-soon><i style="--i:#ff9d5c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4.500L4.200 17h15.600L18 13.500V9a6 6 0 0 0-6-6zM9.500 18.700a2.600 2.600 0 0 0 5 0z"/></svg></i><span>الإشعارات</span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button class="rw" data-go="noti"><i style="--i:#ff9d5c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4.500L4.200 17h15.600L18 13.500V9a6 6 0 0 0-6-6zM9.500 18.700a2.600 2.600 0 0 0 5 0z"/></svg></i><span>الإشعارات</span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
 <button class="rw" data-soon><i style="--i:#2fa866"><svg viewBox="0 0 24 24" aria-hidden="true"><g style="fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="12" r="8.800"/><path d="M3.200 12h17.600M12 3.200c-5 5-5 12.600 0 17.600M12 3.200c5 5 5 12.600 0 17.600"/></g></svg></i><span>اللغة</span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
 </div>
 <h2 class="gh">شغلك</h2><div class="grp">
@@ -386,6 +389,14 @@ textarea{padding:14px 18px;min-height:130px;resize:vertical}
 <p class="note">التطبيق يبدل [الاسم] و[اليوم] و[الوقت] ببيانات الموعد. التعديلات تنحفظ على طول.</p>
 <button id="reset">رجّع الرسالة الأصلية</button>
 </div>
+<div data-sub="noti" hidden><h1>الإشعارات</h1>
+<div id="nbox"><p id="ntxt"></p><ol id="nios" hidden><li>افتح التطبيق في <bdi>Safari</bdi> واضغط زر المشاركة</li><li>اختر "إضافة إلى الشاشة الرئيسية"</li><li>افتح <bdi>Ustavu</bdi> من الأيقونة الجديدة، وارجع لهالصفحة</li></ol>
+<button class="main" id="non" hidden>شغّل الإشعارات</button><button id="ntest" hidden>جرب إشعار</button><p class="err" id="nerr" role="alert" hidden></p></div>
+<div id="nlist"><h2 class="gh">وش يوصلك؟</h2><div class="grp">
+<label class="sw"><span><b>حجز جديد</b><small>لما زبون يحجز من صفحتك</small></span><input type="checkbox" role="switch" data-k="new"></label>
+<label class="sw"><span><b>إلغاء موعد</b><small>لما زبون يلغي موعده</small></span><input type="checkbox" role="switch" data-k="off"></label>
+<label class="sw"><span><b>تغيير وقت</b><small>لما زبون ينقل موعده لوقت ثاني</small></span><input type="checkbox" role="switch" data-k="move"></label></div>
+<button id="noff" class="danger" style="border:0" hidden>وقف الإشعارات على هذا الجهاز</button></div></div>
 <div data-sub="look" hidden><h1>ألوان التطبيق</h1>
 <div class="cols" id="cols"></div></div>
 <div data-sub="plan" hidden><h1 style="margin-bottom:6px">الباقات</h1>
@@ -527,7 +538,7 @@ try{ses=JSON.parse(localStorage.getItem('barber-ses'))}catch{}
 // Guest: the same app over a small store on this phone, with example bookings. Nothing is sent anywhere.
 let G=null;const GK='ustavu-guest',gsave=()=>{try{localStorage.setItem(GK,JSON.stringify(G))}catch{}},gread=()=>{try{return JSON.parse(localStorage.getItem(GK))}catch{return null}};
 function gnew(){const n=new Date().getHours(),h=Math.max(12,Math.min(n+1,19)),A=(k,name,d,t,mins,status)=>({id:'ex'+k,name,phone:'',day:day(d),start:toTime(t*60)+':00',mins,status,source:'web',by_shop:false,missed:false,price:null,guest:''});
-  return{on:true,shop:{id:'guest',slug:'',code:'',barber:'',name:'',share:null,cancel_h:2,tpl:TPL,open_h:10,close_h:23,durations:[30],prices:{},bio:'',logo:'',cover:'',gallery:[],accent:'#cfae45',theme:'dark',insta:'',map_url:''},bl:[],
+  return{on:true,shop:{id:'guest',slug:'',code:'',barber:'',name:'',share:null,cancel_h:2,notify:{},tpl:TPL,open_h:10,close_h:23,durations:[30],prices:{},bio:'',logo:'',cover:'',gallery:[],accent:'#cfae45',theme:'dark',insta:'',map_url:''},bl:[],
     ap:[A(1,'خالد',0,h-1.5,30,'ok'),A(2,'سعد',0,h,30,'ok'),A(3,'فهد',0,h+1,60,'sent'),A(4,'ماجد',0,h+2.5,30,'new'),A(5,'عبدالرحمن',1,17,30,'new'),A(6,'تركي',1,18.5,30,'ok'),A(7,'ناصر',3,20,30,'ok')]}}
 function local(path,method,body){const t=path.split('?')[0],id=/[?&]id=eq\.([^&]+)/.exec(path)?.[1],key=t==='appointments'?'ap':'bl';let out;
   if(t==='shops'){if(method==='PATCH')Object.assign(G.shop,body);out=[G.shop]}
@@ -557,8 +568,9 @@ async function enter(){let s=(await api('shops?select=*'))[0];let moved=false;if
     // what he set up as a guest comes with him. The examples stay behind.
     if(g){const{barber,name,share,cancel_h,tpl,open_h,close_h,durations,prices}=g.shop;try{s=(await api('shops?id=eq.'+s.id,'PATCH',{barber,name,share,cancel_h,tpl,open_h,close_h,durations,prices}))[0]||s;moved=!!(barber||name);
       for(const a of g.ap.filter(a=>a.id[0]==='g'&&a.status!=='no'&&a.day>=day(0)))await api('appointments','POST',{shop_id:s.id,name:a.name,phone:a.phone,day:a.day,start:a.start,mins:a.mins,status:a.status})}catch{}}}
-  if(!G){try{localStorage.removeItem(GK)}catch{}}
-  conf={barber:s.barber||'',share:s.share??null,cancel:s.cancel_h||2,shop:s.name,tpl:s.tpl||TPL,from:s.open_h,to:s.close_h,durs:s.durations,prices:s.prices||{},pg:Object.fromEntries(['bio','logo','cover','gallery','accent','theme','insta','map_url'].map(k=>[k,s[k]])),id:s.id,slug:s.slug,code:s.code};
+  if(!G){try{localStorage.removeItem(GK)}catch{}
+    if(canPush&&Notification.permission==='granted')getSub().then(u=>u&&keepSub(u)).catch(()=>{})}
+  conf={barber:s.barber||'',share:s.share??null,cancel:s.cancel_h||2,shop:s.name,tpl:s.tpl||TPL,from:s.open_h,to:s.close_h,durs:s.durations,prices:s.prices||{},notify:{new:true,off:true,move:true,...s.notify},pg:Object.fromEntries(['bio','logo','cover','gallery','accent','theme','insta','map_url'].map(k=>[k,s[k]])),id:s.id,slug:s.slug,code:s.code};
   $('bname').value=conf.barber;$('sname').value=conf.shop;$('tpl').value=conf.tpl;$('from').value=conf.from;$('to').value=conf.to;
   fillPg();fillPrices();fillShare();fillCan();showUrl();
   if(screen==='auth'||screen==='newpw'){screen=location.hash==='#link'?'link':'home';let want='';try{want=sessionStorage.getItem('ustavu-want')||'';if(!G)sessionStorage.removeItem('ustavu-want')}catch{}if(want==='link'&&!G)screen='link';if(!G&&!called()&&!skipped()){screen='start';step=1;fillStart()}};if(location.hash)history.replaceState(null,'',location.pathname);draw();const p=fee()||Math.max(0,...Object.values(conf.prices).map(Number));if(p&&Object.keys(DUR).some(k=>+conf.prices[k]!==p)){conf={...conf,prices:same(p)};fillPrices();saveShop({prices:conf.prices})}
@@ -677,7 +689,7 @@ const setMiss=(x,missed)=>{items=items.map(i=>i.id===x.id?{...i,missed}:i);draw(
 const fillCan=()=>$('can').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.h===conf.cancel));
 $('can').onclick=e=>{const b=e.target.closest('button');if(!b)return;conf={...conf,cancel:+b.dataset.h};fillCan();saveShop({cancel_h:conf.cancel})};
 let sub='',under='home';
-function openSet(to=''){if(screen!=='set')under=screen;sub=to;screen='set';$('toast').hidden=true;$('set').classList.remove('bye');$('veil').classList.remove('bye');$('set').style.transform='';draw();$('set').scrollTop=0}
+function openSet(to=''){if(screen!=='set')under=screen;sub=to;screen='set';$('toast').hidden=true;$('set').classList.remove('bye');$('veil').classList.remove('bye');$('set').style.transform='';draw();$('set').scrollTop=0;if(to==='noti')showNoti()}
 function closeSet(){if(screen!=='set'||$('set').classList.contains('bye'))return;$('set').classList.add('bye');$('veil').classList.add('bye');setTimeout(()=>{$('set').classList.remove('bye');$('veil').classList.remove('bye');$('set').style.transform='';if(screen==='set'){screen=under;draw();if(under==='home')$('me').focus({preventScroll:true})}},260)}
 function go(s){still();pinned=false;fold(false);if(screen==='page'&&s!=='page'&&pgSaved){if(dirty()){leaveTo=s;$('pdlg').showModal();return}sweep(refs(conf.pg));pgSaved=null}screen=s;$('toast').hidden=true;document.querySelector('main').scrollTop=0;if(s==='home'){hday=day(0);aim=true}draw();document.querySelector('main').scrollTop=0}
 function toast(m,old){$('toast').lastElementChild.hidden=!old;$('toast').firstElementChild.textContent=m;undo=old;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,7000)}
@@ -739,6 +751,31 @@ $('add').onclick=()=>openForm();
 const pad=n=>String(n).padStart(2,'0'),hour=h=>h===24?'12 بالليل':clock(pad(h)+':00')+' '+half(pad(h)+':00');
 $('from').innerHTML=[...Array(24).keys()].map(h=>`<option value="${h}">${hour(h)}</option>`).join('');
 $('to').innerHTML=[...Array(24).keys()].map(h=>`<option value="${h+1}">${hour(h+1)}</option>`).join('');
+// Notifications. A phone signs up once, and the server sends to every phone of this shop.
+const canPush='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window,isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+const swReg=()=>navigator.serviceWorker.getRegistration('/');
+const getSub=async()=>{const q=canPush&&await swReg();return q?q.pushManager.getSubscription():null};
+const keepSub=async u=>{const j=u.toJSON();if(!await api('rpc/save_push','POST',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth}))throw Error('refused')};
+let nst='',nseq=0;
+function paintNoti(){const on=nst==='on',T={guest:'سجل حسابك أول، وبعدها نقدر نرسل لك إشعار بكل حجز.',ios:'عشان توصلك الإشعارات على الآيفون، أضف التطبيق للشاشة الرئيسية:',none:'هذا المتصفح ما يدعم الإشعارات. جرب من جوالك.',denied:'الإشعارات مقفلة من إعدادات جوالك. افتح إعدادات الجوال، ثم الإشعارات، ثم Ustavu، واسمح بها.',off:'خلنا ننبهك أول ما زبون يحجز أو يلغي أو يغير وقته، حتى لو التطبيق مقفل.',on:'الإشعارات شغالة على هذا الجهاز ✓'};
+  $('ntxt').textContent=T[nst]||'';$('nios').hidden=nst!=='ios';$('non').hidden=!(nst==='off'||nst==='guest');$('non').textContent=nst==='guest'?'سجل حسابك':'شغّل الإشعارات';$('ntest').hidden=$('noff').hidden=!on;$('nlist').hidden=nst==='guest'||nst==='none';$('nlist').classList.toggle('dim',!on);
+  for(const i of all('#nlist input')){i.checked=conf.notify[i.dataset.k];i.disabled=!on}}
+async function showNoti(){const n=++nseq;$('nerr').hidden=true;let v=G?'guest':!canPush?(isIOS?'ios':'none'):Notification.permission==='denied'?'denied':'off';if(v==='off'&&Notification.permission==='granted'&&await getSub().catch(()=>null))v='on';if(n===nseq){nst=v;paintNoti()}}
+const nfail=m=>{$('nerr').textContent=m;$('nerr').hidden=false};
+async function pushOn(){const b=$('non');$('nerr').hidden=true;b.disabled=true;
+  try{if(await Notification.requestPermission()!=='granted')return showNoti();
+    const {key}=await(await fetch(URL_+'/functions/v1/push')).json(),raw=Uint8Array.from(atob(key.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+    await navigator.serviceWorker.register('/sw.js');const q=await navigator.serviceWorker.ready,u=await q.pushManager.getSubscription()||await q.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:raw});
+    try{await keepSub(u)}catch(e){await u.unsubscribe().catch(()=>{});throw e}
+    await showNoti()}catch{nfail('ما اشتغلت الإشعارات. شيك على النت وجرب مرة ثانية.')}finally{b.disabled=false}}
+// Signing out must stop this phone from getting the old account's bookings.
+async function pushOff(){const u=await getSub().catch(()=>null);if(!u)return;const end=u.endpoint;await Promise.allSettled([api('rpc/drop_push','POST',{p_endpoint:end}),u.unsubscribe()])}
+$('non').onclick=()=>G?toSign():pushOn();
+$('noff').onclick=async()=>{$('noff').disabled=true;await pushOff();$('noff').disabled=false;showNoti()};
+$('ntest').onclick=async()=>{const b=$('ntest');b.disabled=true;$('nerr').hidden=true;try{const q=await api('rpc/test_push','POST',{});if(q==='none'){const u=await getSub();if(u){await keepSub(u);await api('rpc/test_push','POST',{})}}b.textContent=q==='wait'?'اصبر شوي وجرب':'أرسلناه، بيوصلك الحين'}catch{nfail('ما انرسل. شيك على النت وجرب مرة ثانية.')}setTimeout(()=>{b.disabled=false;b.textContent='جرب إشعار'},6000)};
+$('nlist').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;conf={...conf,notify:{...conf.notify,[k]:e.target.checked}};saveShop({notify:conf.notify})});
+if(canPush)navigator.serviceWorker.addEventListener('message',e=>{if(!ses||G||!conf.id)return;sync().catch(()=>{});if(e.data==='open'){if(screen==='set')closeSet();go('book')}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&screen==='set'&&sub==='noti')showNoti()});
 const saveShop=b=>write(()=>api('shops?id=eq.'+conf.id,'PATCH',b));
 $('from').onchange=$('to').onchange=()=>{const f=+$('from').value,t=+$('to').value,m=t<=f;$('lerr').textContent='وقت الإقفال لازم يكون بعد وقت الفتح، فما انحفظ التغيير.';$('lerr').hidden=!m;if(!m){conf={...conf,from:f,to:t};saveShop({open_h:f,close_h:t})}};
 let pgSaved=null,ups=[],leaveTo='';
@@ -834,7 +871,7 @@ $('onext').onclick=async()=>{const say=t=>{$('oerr').textContent=t;$('oerr').hid
     else{go('link');return}
     draw()}
   catch(x){say(no)}finally{$('onext').disabled=false}};
-$('out').onclick=()=>{if(G)return toSign();fetch(URL_+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+ses.a}}).catch(()=>{});leave()};
+$('out').onclick=async()=>{if(G)return toSign();$('out').disabled=true;await Promise.race([pushOff(),new Promise(q=>setTimeout(q,2500))]);$('out').disabled=false;if(!ses)return;fetch(URL_+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+ses.a}}).catch(()=>{});leave()};
 $('cancel').onclick=()=>$('dlg').close();
 $('close').onclick=()=>$('msg').close();
 $('text').oninput=link;
