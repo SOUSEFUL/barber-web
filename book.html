@@ -84,6 +84,7 @@ input{display:block;width:100%;padding:8px 20px;margin-top:6px}label{display:blo
 /* confirmation ticket */
 #done{margin:auto 0;padding:24px 0 calc(24px + env(safe-area-inset-bottom,0px))}
 .tk{filter:drop-shadow(0 20px 40px #0008)}
+.light .tk{filter:drop-shadow(0 12px 26px #0002)}
 .t1,.t2{--r:13px}
 .t1{padding:30px 24px 44px;border-radius:34px 34px 0 0;text-align:center;color:var(--on);background:var(--ac);-webkit-mask:radial-gradient(circle var(--r) at 0 100%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle var(--r) at 100% 100%,#0000 98%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle var(--r) at 0 100%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle var(--r) at 100% 100%,#0000 98%,#000) 100% 0/51% 100% no-repeat}
 .t1 h1{font:700 34px/1.4 var(--name)}.t1 p{margin:2px 0 0;font-weight:500}
@@ -102,6 +103,7 @@ a.main{display:grid;place-content:center;border-radius:99px;text-decoration:none
 
 a.wbt,a#wal,a#ics{text-decoration:none}a[data-wal]:not([hidden]){display:flex;align-items:center;justify-content:center;gap:10px}a[data-wal] svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .wbt{min-height:50px;margin-top:10px;border:1px solid var(--line);border-radius:99px;background:color-mix(in srgb,var(--card) 85%,transparent);color:var(--ink);font-weight:500}#walp{margin:14px 0 0;text-align:center;color:var(--tx);font-weight:700}
+#wbox{margin-top:18px;padding:20px 18px 18px;border:1.500px solid var(--ac);border-radius:26px;background:color-mix(in srgb,var(--ac) 10%,var(--card));text-align:center}#wbox:has(#wal[hidden]){display:none}#wbox b{font-size:20px}#wbox p{margin:4px 0 16px;color:var(--soft);font-size:15px}#wbox .main{min-height:58px}
 #ics.sec{border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:none;font-weight:500}
 /* the barber edits this same page from inside the app */
 .edit [data-ed]{cursor:pointer}.edit #cta{position:relative;opacity:.4}
@@ -138,8 +140,9 @@ button:active:not(:disabled),a:active{transform:scale(.95);filter:brightness(.78
 <div id="done" role="status" tabindex="-1" hidden>
 <div class="tk"><div class="t1"><h1 id="tt">تم الحجز</h1><p id="hi"></p></div><span class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></span>
 <div class="t2"><dl><div><dt>اليوم</dt><dd id="what"></dd></div><div><dt>الوقت</dt><dd id="when"></dd></div><div class="w" id="svw" hidden><dt>الخدمة</dt><dd id="svt"></dd></div><div class="w"><dt>عند</dt><dd id="with"></dd></div></dl></div></div>
+<div id="wbox"><b>خل موعدك في جوالك</b><p>تنبيهات موعدك توصلك على البطاقة، وتغيره أو تلغيه منها.</p><a class="main" id="wal" data-wal hidden></a></div>
 <a class="ln" id="go2" target="_blank" rel="noopener" hidden><span class="rnd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></span><span>الطريق للمحل</span></a>
-<a class="main" id="wal" data-wal style="margin-top:14px" hidden></a><p id="walp" hidden>موعدك وصل بطاقتك في <bdi>Wallet</bdi> ✓</p>
+<p id="walp" hidden>موعدك وصل بطاقتك في <bdi>Wallet</bdi> ✓</p>
 <a class="main" id="ics" style="margin-top:14px">أضف للتقويم</a>
 <div class="two" id="tact" hidden><button type="button" data-mv>غيّر الوقت</button><button type="button" class="no" data-no>ألغِ الموعد</button></div>
 <p id="rule"></p><button type="button" id="more">رجوع لصفحة الحجز</button></div>
