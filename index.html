@@ -311,7 +311,19 @@ textarea{padding:14px 18px;min-height:130px;resize:vertical}
 <button class="main" id="print" style="width:100%">اطبع أو احفظ</button>
 </div>
 </section>
-<section id="card" hidden><h1>بطاقة ولاء</h1></section>
+<style>
+#clist h2,#cone h2{font-size:18px;margin:28px 0 0}#cq{width:100%;min-height:48px;margin:14px 0 0;padding:0 46px 0 16px;border:1px solid var(--line);border-radius:24px;background:none}#clist .fnd{position:relative;display:block}#clist .fnd{margin:14px 0 0}#clist #cq{margin:0}#clist .fnd svg{position:absolute;top:calc(50% - 9px);right:17px;width:18px;height:18px;fill:none;stroke:var(--soft);stroke-width:1.700;stroke-linecap:round}
+#clist .note{margin:2px 0 12px}.cl2{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}.note+.cl2{border-top:1px solid var(--line)}.cl2>button:first-child{flex:1;display:block;min-width:0;padding:14px 0;border:0;border-radius:0;text-align:start}.cl2 b{display:block;font-size:17px;overflow-wrap:anywhere}.cl2 small{color:var(--soft);font-size:14px}#card em{color:var(--ac);font-style:normal;font-weight:700}.cl2 .main,.cl2 .go{min-height:44px;padding:0 20px;font-size:15px}.cdid{color:var(--soft);font-size:14px;flex:none}
+.ca{display:flex;width:100%;gap:12px;padding:12px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:start;font-weight:400}.ca i{flex:none;display:grid;place-content:center;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;color:var(--ac);font-style:normal;font-weight:700}.ca b{flex:1;font-weight:500;overflow-wrap:anywhere}.ca small{flex:none;color:var(--soft);font-size:13.500px;line-height:1.5}
+.ctop{display:flex;justify-content:space-between}.ctop .rnd,.ctop .go{width:46px;height:46px;min-height:0;margin:0;padding:0;border-radius:50%}.ctop svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}#cone h1{color:var(--ink);font-size:30px;margin-top:20px;overflow-wrap:anywhere}#cst{margin:2px 0 0;color:var(--soft)}
+.cbx{position:relative;margin-top:20px;padding:18px 18px 42px;border-radius:24px;background:var(--card)}.cbx svg{display:block;width:100%;margin-top:8px}.cbx path{fill:none;stroke:color-mix(in srgb,var(--soft) 60%,var(--card));stroke-width:1.500;stroke-linecap:round}.cbx circle{fill:var(--ink)}.cbx .due{fill:var(--card);stroke:var(--ac);stroke-width:2}.cbx p{position:absolute;bottom:14px;margin:0;transform:translateX(-50%);white-space:nowrap;color:var(--ac);font-size:13.500px}
+#cact{display:flex;gap:10px;align-items:center;margin-top:16px}#cact>*{flex:1;min-height:50px}#cact .cdid{display:grid;place-content:center}#cnote{width:100%;min-height:92px;margin:10px 0 0;padding:14px 18px;border:1px solid #0000;border-radius:24px;background:var(--card);line-height:1.7;resize:vertical}.cv{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}.cv small{color:var(--soft);font-size:14px}
+</style>
+<section id="card" hidden>
+<div id="clist"><h1>زبائني</h1><label class="fnd"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4 4"/></svg><input id="cq" type="search" autocomplete="off" aria-label="دور باسم الزبون أو رقمه" placeholder="دور باسم الزبون أو رقمه"></label><div id="clate"></div><div id="call"></div></div>
+<div id="cone" hidden><div class="ctop"><button class="rnd" id="cback" aria-label="رجوع لزبائني"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><a class="go" id="ccall" aria-label="اتصل عليه"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h3l2 5-2.500 1.500a11 11 0 0 0 5 5L15 12l5 2v3a3 3 0 0 1-3 3A14 14 0 0 1 3 6a3 3 0 0 1 3-3z"/></svg></a></div>
+<h1 id="cname"></h1><p id="cst"></p><div id="crhy"></div><div id="cact"></div><div id="cnbox"><h2>ملاحظاتك عنه</h2><textarea id="cnote" maxlength="500" aria-label="ملاحظاتك عنه" placeholder="مثال: تدريج 2 من الجنب، وما يحب الموس"></textarea><p class="note">ما يشوفها إلا أنت.</p></div><div id="cvis"></div></div>
+</section>
 </main>
 <style>
 #page{position:fixed;z-index:1;inset:0;width:100%;max-width:none;height:auto;margin:0;padding:0;display:flex;flex-direction:column;background:var(--bg)}#page[hidden]{display:none}
@@ -413,7 +425,7 @@ textarea{padding:14px 18px;min-height:130px;resize:vertical}
 <div class="pl"><h2 dir="ltr">Pro</h2><p>كل اللي تحتاجه عشان ترتب يومك.</p><div class="pr"><b>29</b> ريال بالشهر</div>
 <ul><li>باركود وصفحة حجز باسمك</li><li>جدول يومك وقفل الأوقات</li><li>الزبون يلغي ويغير موعده بنفسه</li><li>اتصال بالزبون بضغطة</li><li>بطاقة <bdi>Wallet</bdi> لزبائنك بتصميم المعدن</li></ul></div>
 <div class="pl pm"><h2 dir="ltr">Premium</h2><p>زبائنك يتذكرون ويرجعون، وأنت مرتاح.</p><div class="pr"><b>49</b> ريال بالشهر</div>
-<ul><li>كل اللي في <bdi>Pro</bdi></li><li>تذكير يوصل بطاقة الزبون بضغطة</li><li>كل تصاميم البطاقة وألوانها</li><li>باركود على البطاقة وزر ثاني من اختيارك</li><li>تذكير واتساب يرسل نفسه، لين 300 بالشهر<em>قريبًا</em></li><li>بطاقة ولاء لزبائنك<em>قريبًا</em></li><li>إحصائيات دخلك وزبائنك<em>قريبًا</em></li></ul></div></div>
+<ul><li>كل اللي في <bdi>Pro</bdi></li><li>تذكير يوصل بطاقة الزبون بضغطة</li><li>كل تصاميم البطاقة وألوانها</li><li>باركود على البطاقة وزر ثاني من اختيارك</li><li>تذكير واتساب يرسل نفسه، لين 300 بالشهر<em>قريبًا</em></li><li>تعرف مين تأخر من زبائنك وتذكره بضغطة</li><li>إحصائيات دخلك وزبائنك<em>قريبًا</em></li></ul></div></div>
 </section>
 <style>
 nav{--glass:var(--bar);position:fixed;z-index:1;inset-inline:max(30px,calc(50% - 170px));bottom:max(14px,calc(env(safe-area-inset-bottom,0px) - 6px));display:flex}
@@ -440,7 +452,7 @@ nav #open[aria-current=page]::after{bottom:2px}
 
 <nav aria-label="القائمة">
 <div class="pill">
-<button data-s="card" aria-label="بطاقة ولاء"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.500" width="18" height="13.200" rx="2"/><path d="M3 10h18M6.700 14.800h4"/></svg></button>
+<button data-s="card" aria-label="زبائني"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.300" r="3.600"/><path d="M2.700 19.500c.4-3.700 3-5.700 6.300-5.700s5.900 2 6.300 5.700M15.500 5a3.500 3.500 0 0 1 0 6.600M17.800 14.300c2 .7 3.300 2.500 3.500 5.200"/></svg></button>
 <button data-s="stats" aria-label="الإحصائيات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V4M19 20V9.500"/></svg></button>
 <div class="hub"><button id="open" data-s="link" aria-label="الباركود"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M21.500 17H38.500V53a11.500 11.500 0 0 0 23 0V46.360L78.500 34.220V53a28.500 28.500 0 0 1-57 0zM61.500 39.640V21.430L67.700 17H78.500V27.500z"/><linearGradient id="fb" gradientUnits="userSpaceOnUse" x1="51" y1="74" x2="74" y2="36"><stop offset="0" style="stop-color:var(--ac);stop-opacity:.12"/><stop offset=".35" style="stop-color:var(--ac);stop-opacity:.34"/><stop offset="1" style="stop-color:var(--ac);stop-opacity:.5"/></linearGradient><path style="fill:url(#fb)" d="M47 64A11.5 11.5 0 0 0 61.5 53V46.36L78.5 34.22V53A28.5 28.5 0 0 1 56 80.86L50 64.5Z"/></svg><canvas id="morph" width="160" height="160" aria-hidden="true"></canvas></button></div>
 <button data-s="book" aria-label="الحجوزات"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.500" width="16" height="14.700" rx="2"/><path d="M4 10h16M8.300 3.500v3.700M15.700 3.500v3.700"/></svg></button>
@@ -552,7 +564,7 @@ try{ses=JSON.parse(localStorage.getItem('barber-ses'))}catch{}
 let G=null;const GK='ustavu-guest',gsave=()=>{try{localStorage.setItem(GK,JSON.stringify(G))}catch{}},gread=()=>{try{return JSON.parse(localStorage.getItem(GK))}catch{return null}};
 function gnew(){const n=new Date().getHours(),h=Math.max(12,Math.min(n+1,19)),A=(k,name,d,t,mins,status)=>({id:'ex'+k,name,phone:'',day:day(d),start:toTime(t*60)+':00',mins,status,source:'web',by_shop:false,missed:false,price:null,guest:''});
   return{on:true,shop:{id:'guest',slug:'',code:'',barber:'',name:'',share:null,cancel_h:2,notify:{},wallet:{},tpl:TPL,open_h:10,close_h:23,durations:[30],prices:{},bio:'',logo:'',cover:'',gallery:[],accent:'#cfae45',theme:'dark',insta:'',map_url:''},bl:[],
-    ap:[A(1,'خالد',0,h-1.5,30,'ok'),A(2,'سعد',0,h,30,'ok'),A(3,'فهد',0,h+1,60,'sent'),A(4,'ماجد',0,h+2.5,30,'new'),A(5,'عبدالرحمن',1,17,30,'new'),A(6,'تركي',1,18.5,30,'ok'),A(7,'ناصر',3,20,30,'ok')]}}
+    ap:[A(1,'خالد',0,h-1.5,30,'ok'),A(2,'سعد',0,h,30,'ok'),A(3,'فهد',0,h+1,60,'sent'),A(4,'ماجد',0,h+2.5,30,'new'),A(5,'عبدالرحمن',1,17,30,'new'),A(6,'تركي',1,18.5,30,'ok'),A(7,'ناصر',3,20,30,'ok'),...[['سلطان',-65,-51,-37,-23],['أبو سعود',-98,-68,-38],['خالد',-42,-28,-14],['ماجد',-20],['فهد',-50,-29,-8]].flatMap(([n,...d],i)=>d.map((k,j)=>A(`h${i}${j}`,n,k,17+i%3,30,'ok')))]}}
 function local(path,method,body){const t=path.split('?')[0],id=/[?&]id=eq\.([^&]+)/.exec(path)?.[1],key=t==='appointments'?'ap':'bl';let out;
   if(t==='shops'){if(method==='PATCH')Object.assign(G.shop,body);out=[G.shop]}
   else if(method==='GET')out=G[key];
@@ -571,7 +583,7 @@ const back=new URLSearchParams(location.hash.slice(1));let fromMail='';
 if(back.get('access_token')){setSes({a:back.get('access_token'),r:back.get('refresh_token'),x:Date.now()+((+back.get('expires_in')||3600)-60)*1000});fromMail=back.get('type')||'';history.replaceState(null,'',location.pathname)}
 else if(back.get('error_code')||back.get('error')){fromMail='bad';history.replaceState(null,'',location.pathname)}
 const skipped=()=>{try{return localStorage.getItem('ustavu-later')===conf.id}catch{return false}};
-function leave(){more='';setSes(null);items=[];shut=[];known=null;conf={...conf,id:'',slug:''};screen='auth';draw()}
+function leave(){more='';cInfo={};cCards=new Set();cSel='';setSes(null);items=[];shut=[];known=null;conf={...conf,id:'',slug:''};screen='auth';draw()}
 let onCard=new Set();
 async function sync(){if(!ses||busy)return;if(!G)api('rpc/my_cards','POST',{}).then(l=>{const k=[...onCard].join();onCard=new Set(l);if([...onCard].join()!==k)draw()}).catch(()=>{});
   const [la,sh]=await Promise.all([api(`appointments?select=*&shop_id=eq.${conf.id}&order=day.desc,start.desc&limit=1000`),api(`blocks?select=*&shop_id=eq.${conf.id}&day=gte.${day(0)}&order=day,from_min&limit=500`)]),l=la.map(row);if(busy||!ses)return;shut=sh;const was=known?new Map(items.map(x=>[x.id,x])):new Map(),did=l.filter(x=>was.has(x.id)&&x.guest&&!gone(x)&&(x.guest!==was.get(x.id).guest||x.guest==='moved'&&x.date+x.time!==was.get(x.id).date+was.get(x.id).time));
@@ -617,7 +629,7 @@ function draw(){
 <div class="acts" data-id="${esc(x.id)}">${gone(x)?(x.missed?'<button data-a="came" style="flex:1">لا، جا</button>':'<button data-a="miss" style="flex:1">ما جا</button>'):x.st==='new'?'<button class="main" data-a="remind">تذكير</button>':x.st==='sent'?'<button class="main" data-a="ok">أكد</button>':''}<button data-a="more" aria-expanded="${more===x.id}">${more===x.id?'أقل':'المزيد'}</button>${more!==x.id?'':`${x.st==='new'?'':'<button data-a="remind">أعد التذكير</button>'}<button data-a="edit">تعديل</button><button data-a="no">الزبون اعتذر</button><button data-a="off" class="danger">ما أقدر</button>`}</div></li>`).join('')||(locks||outs?'':'<li class="empty">ما فيه مواعيد هنا. اضغط "موعد جديد" وأضف أول واحد.</li>'));
   $('me').style.backgroundImage=pic(conf.pg.logo);$('me').textContent=conf.pg.logo?'':[...called()][0]||'U';
   for(const d of all('#set [data-sub]'))d.hidden=d.dataset.sub!==sub;$('sx').hidden=!!sub;$('sb').hidden=!sub;$('stt').textContent=document.querySelector(`#set [data-sub="${sub}"] h1`).textContent;
-  if(base==='stats')drawStats();if(base==='page')paintPage();if(base==='link'&&!G||base==='wal')drawCard(base==='wal');if(base==='link'&&!G&&conf.id)packArt();
+  if(base==='stats')drawStats();if(base==='card')drawClients();if(base==='page')paintPage();if(base==='link'&&!G||base==='wal')drawCard(base==='wal');if(base==='link'&&!G&&conf.id)packArt();
 }
 // One tap to call, for today's and coming bookings.
 const ring=x=>{const p=intl(x.phone);return p&&x.date>=day(0)?`<a class="call" href="tel:+${p}" aria-label="اتصل على ${esc(x.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.600 10.800a15 15 0 0 0 6.600 6.600l2.200-2.200a1 1 0 0 1 1-.250 11.400 11.400 0 0 0 3.600.570 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1 11.400 11.400 0 0 0 .570 3.600 1 1 0 0 1-.250 1z"/></svg></a>`:''};
@@ -757,12 +769,50 @@ mn.addEventListener('scroll',()=>{const y=mn.scrollTop,d=y-last,max=mn.scrollHei
 const unfold=()=>{pinned=true;fold(false)};
 nav.addEventListener('touchstart',e=>{eaten='';if(e.target.closest('.hub')&&nav.classList.contains('mini')){eaten='open';unfold()}},{passive:true});
 mn.addEventListener('touchstart',()=>{pinned=false;run=0},{passive:true});mn.addEventListener('wheel',()=>{if(performance.now()-moved>150)pinned=false},{passive:true});
-nav.onclick=e=>{const b=e.target.closest('button');if(eaten&&b?.id===eaten){eaten='';return}if(b?.id==='open'&&nav.classList.contains('mini'))return unfold();if(b){if(b.id==='open'){met++;try{localStorage.setItem('ustavu-qr',met)}catch{}}if(b.dataset.s==='book')view='today';go(b.dataset.s)}};
+nav.onclick=e=>{const b=e.target.closest('button');if(eaten&&b?.id===eaten){eaten='';return}if(b?.id==='open'&&nav.classList.contains('mini'))return unfold();if(b){if(b.id==='open'){met++;try{localStorage.setItem('ustavu-qr',met)}catch{}}if(b.dataset.s==='book')view='today';if(b.dataset.s==='card'){cSel=cQ=$('cq').value='';cAll=false;loadClients().catch(()=>{})}go(b.dataset.s)}};
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b){view=b.dataset.v;draw()}};
 $('add').onclick=()=>openForm();
 const pad=n=>String(n).padStart(2,'0'),hour=h=>h===24?'12 بالليل':clock(pad(h)+':00')+' '+half(pad(h)+':00');
 $('from').innerHTML=[...Array(24).keys()].map(h=>`<option value="${h}">${hour(h)}</option>`).join('');
 $('to').innerHTML=[...Array(24).keys()].map(h=>`<option value="${h+1}">${hour(h+1)}</option>`).join('');
+// My customers. The app learns how often each one comes from his past visits, and shows who is late.
+let cInfo={},cCards=new Set(),cSel='',cQ='',cAll=false;
+const cKey=x=>who(x)||'n:'+x.name.trim(),cAgo=d=>Math.round((new Date(day(0))-new Date(d))/864e5);
+async function loadClients(){if(G||!ses)return;const q=await api('rpc/my_clients','POST',{});if(!q?.info)return;const n=Object.fromEntries(q.info.map(c=>[c.k,c])),old=JSON.stringify([cInfo,[...cCards]]);cInfo=n;cCards=new Set(q.cards);if(screen==='card'&&JSON.stringify([cInfo,[...cCards]])!==old)drawClients()}
+const cEvery=n=>n<=5?`كل ${n} أيام`:n<=9?'كل أسبوع':n<=17?'كل أسبوعين':n<=25?'كل 3 أسابيع':n<=36?'كل شهر':`كل ${n} يوم`,cDays=n=>count(n,'يوم','يومين','أيام','يوم');
+function clients(){const m=new Map();
+  for(const x of [...items].sort(by)){if(x.st==='no')continue;const k=cKey(x);let c=m.get(k);if(!c)m.set(k,c={k,name:'',phone:'',v:[],next:null});c.name=x.name;c.phone=x.phone||c.phone;if(!gone(x))c.next??=x;else if(!x.missed)c.v.push(x)}
+  for(const c of m.values()){const d=[...new Set(c.v.map(x=>x.date))],g=d.slice(1).map((e,i)=>Math.round((new Date(e)-new Date(d[i]))/864e5)).filter(n=>n>2).slice(-6).sort((a,b)=>a-b);
+    c.d=d;c.last=d[d.length-1]||'';c.ago=c.last?cAgo(c.last):null;c.every=g.length>1?g[g.length>>1]:0;const late=c.every&&!c.next?c.ago-c.every:0;c.late=late>=Math.max(2,Math.ceil(c.every*.2))&&c.ago<=180?late:0}
+  return[...m.values()]}
+const cAt=c=>{const t=cInfo[c.k]?.at;if(!t)return null;const d=new Date(t),n=Math.round((new Date(day(0))-new Date([d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-')))/864e5);return Date.now()-d<30*864e5?Math.max(0,n):null};
+const cText=c=>encodeURIComponent(`السلام عليكم ${c.name}${called()?`، معك ${called()}`:''}. وحشتنا! صار وقت حلاقتك، اختر وقتك من هنا:\nhttps://ustavu.netlify.app/${conf.slug}`);
+const cBtn=(c,big)=>{const a=cAt(c),K=esc(c.k);if(a!==null)return `<span class="cdid">ذكرته ${agoT(a)} ✓</span>`;if(G||cCards.has(c.k))return `<button class="main" data-nudge="${K}">ذكره</button>`;return intl(c.phone)?`<a class="go" data-wa="${K}" target="_blank" rel="noopener" href="https://wa.me/${intl(c.phone)}?text=${cText(c)}">${big?'ذكره واتساب':'واتساب'}</a>`:''};
+// His visits on a line. The gold ring is the day he was expected.
+function cLine(c){const v=c.d.slice(-6),t=s=>new Date(s)/864e5,now=t(day(0)),due=t(c.last)+c.every,a=t(v[0]),z=Math.max(now,due),W=300,x=d=>W-9-(d-a)/((z-a)||1)*(W-18),dx=x(due);
+  return `<div class="cbx"><b>يحلق ${cEvery(c.every)} تقريبًا</b><svg viewBox="0 0 ${W} 34" role="img" aria-label="${v.length} زيارات"><path d="M${x(a)} 17H${x(t(c.last))}"/><path d="M${x(t(c.last))} 17H${x(z)}" stroke-dasharray="2 5"/>${v.map(d=>`<circle cx="${x(t(d))}" cy="17" r="4"/>`).join('')}<circle class="due" cx="${dx}" cy="17" r="6"/></svg><p style="left:clamp(78px,calc(18px + (100% - 36px)*${(dx/W).toFixed(3)}),calc(100% - 78px))">${c.late?'كان المفروض يجيك هنا':'متوقع يجيك هنا'}</p></div>`}
+function drawClients(){const l=clients(),c=cSel&&l.find(x=>x.k===cSel);if(cSel&&!c)cSel='';$('clist').hidden=!!c;$('cone').hidden=!c;
+  if(c){const typing=document.activeElement===$('cnote');$('cname').textContent=c.name;const p=intl(c.phone);$('ccall').hidden=!p;if(p)$('ccall').href='tel:+'+p;
+    $('cst').innerHTML=c.next?`موعده الجاي <em>${esc(when(c.next.date))} ${clock(c.next.time)}</em>`:c.late?`<em>متأخر ${cDays(c.late)}</em> عن عادته`:c.last?`آخر زيارة ${agoT(c.ago)}`:'';
+    $('crhy').innerHTML=c.every?cLine(c):c.d.length?`<p class="note">بعد ${c.d.length>1?'زيارة':'زيارتين'} نعرف كل كم يحلق.</p>`:'';
+    $('cact').innerHTML=(c.next?'':cBtn(c,true))+'<button data-new>احجز له موعد</button>';
+    $('cnbox').hidden=!intl(c.phone)&&!G;if(!typing&&$('cnote').dataset.k!==c.k+'|'+(cInfo[c.k]?.note||'')){$('cnote').dataset.k=c.k+'|'+(cInfo[c.k]?.note||'');$('cnote').value=cInfo[c.k]?.note||''}
+    const v=[...c.v].reverse();$('cvis').innerHTML=v.length?`<h2>زياراته، ${count(v.length,'زيارة وحدة','زيارتين','زيارات','زيارة')}</h2>`+v.slice(0,12).map(x=>`<div class="cv">${esc(nice(x.date))}<small>${DUR[x.mins]||''}</small></div>`).join(''):'';return}
+  const q=cQ.trim(),dq=digits(q).replace(/^\+|^00|^0/,''),hit=l.filter(c=>!q||c.name.includes(q)||dq.length>2&&digits(c.phone).includes(dq)),late=q?[]:l.filter(c=>c.late).sort((a,b)=>(cAt(a)!==null)-(cAt(b)!==null)||b.v.length-a.v.length||a.late-b.late);
+  const show=cAll?late:late.slice(0,5);
+  $('clate').innerHTML=!late.length?'':`<h2>تأخروا عن عادتهم</h2><p class="note">ما عندهم موعد جاي. ذكرهم برسالة.</p>`+show.map(c=>`<div class="cl2"><button data-k="${esc(c.k)}"><b>${esc(c.name)}</b><small><em>متأخر ${cDays(c.late)}</em>، يحلق ${cEvery(c.every)}</small></button>${cBtn(c)}</div>`).join('')+(late.length>5&&!cAll?`<button id="cmore" style="width:100%;margin-top:14px">شوف الباقي، ${late.length-5}</button>`:'');
+  const rest=hit.sort((a,b)=>(b.last||'9')<(a.last||'9')?-1:1);
+  $('call').innerHTML=!l.length?'<p class="empty">ما عندك زبائن للحين. أول ما يحجز واحد يطلع لك هنا.</p>':!hit.length?'<p class="empty">ما لقينا زبون بهذا الاسم أو الرقم.</p>':(q?'':'<h2>كل زبائنك</h2>'+(l.some(c=>c.every)?'':'<p class="note">بعد 3 زيارات للزبون نعرف كل كم يحلق، وننبهك إذا تأخر.</p>'))+rest.slice(0,100).map(c=>`<button class="ca" data-k="${esc(c.k)}"><i>${esc([...c.name.trim()][0]||'')}</i><b>${esc(c.name)}</b><small>${c.next?`جاي ${esc(when(c.next.date))}`:c.last?agoT(c.ago):''}<br>${c.v.length?count(c.v.length,'زيارة وحدة','زيارتين','زيارات','زيارة'):'أول مرة'}</small></button>`).join('')+(rest.length>100?'<p class="note">هذولا آخر 100. الباقي تلقاهم بالبحث.</p>':'')}
+const cOpen=k=>{cSel=k;$('toast').hidden=true;draw();still();mn.scrollTop=0;fold(false)};
+async function cNote(){const k=cSel,v=$('cnote').value.trim();if(!k||v===(cInfo[k]?.note||''))return;cInfo={...cInfo,[k]:{...cInfo[k],k,note:v}};$('cnote').dataset.k=k+'|'+v;if(G)return toast('انحفظت الملاحظة');try{if(!await api('rpc/client_note','POST',{p_phone:k,p_note:v}))throw 0;toast('انحفظت الملاحظة')}catch{bad()}}
+$('cnote').onblur=cNote;$('cq').oninput=e=>{cQ=e.target.value;drawClients()};$('cback').onclick=()=>cOpen('');
+$('card').onclick=async e=>{const t=e.target,n=t.closest('[data-nudge]'),w=t.closest('[data-wa]'),k=t.closest('[data-k]');
+  if(t.closest('#cmore')){cAll=true;return drawClients()}
+  if(t.closest('[data-new]')){const c=clients().find(x=>x.k===cSel);openForm();$('name').value=c.name;$('phone').value=c.phone;return}
+  if(n){const id=n.dataset.nudge,c=clients().find(x=>x.k===id),ok=()=>{cInfo={...cInfo,[id]:{...cInfo[id],k:id,at:new Date().toISOString()}};drawClients()};if(G){ok();return toast('هذا مثال. في حسابك توصل الرسالة لجوال الزبون.')}
+    n.disabled=true;try{const q=await api('rpc/nudge_client','POST',{p_phone:id});if(q==='ok'){ok();toast('وصلت الرسالة بطاقة '+c.name)}else if(q==='wait'){toast('ذكرته هذا الشهر. مرة وحدة تكفي.');loadClients()}else{cCards.delete(id);drawClients();toast('شال البطاقة من جواله. ذكره بالواتساب.')}}catch{n.disabled=false;toast('ما انرسلت الرسالة. شيك على النت وجرب مرة ثانية.')}return}
+  if(w){const id=w.dataset.wa;setTimeout(()=>{cInfo={...cInfo,[id]:{...cInfo[id],k:id,at:new Date().toISOString()}};drawClients()},400);api('rpc/nudge_client','POST',{p_phone:id,p_wa:true}).catch(()=>{});return}
+  if(k)cOpen(k.dataset.k)};
 // Notifications. A phone signs up once, and the server sends to every phone of this shop.
 const canPush='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window,isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
 const swReg=()=>navigator.serviceWorker.getRegistration('/');
@@ -946,7 +996,7 @@ $('af').onsubmit=async e=>{e.preventDefault();const up=e.submitter?.value==='up'
   finally{all('#af button').forEach(b=>b.disabled=false)}};
 async function beGuest(){G=gread()||gnew();{const n=gnew().ap;if(G.ap.some(a=>a.id==='ex1'&&a.day!==day(0)))G.ap=G.ap.filter(a=>a.id[0]==='g').concat(n)}G.on=true;gsave();ses={g:1,x:Infinity};screen='auth';await enter()}
 $('wguest').onclick=beGuest;
-function toSign(want=''){try{sessionStorage.setItem('ustavu-want',want)}catch{}G.on=false;gsave();G=null;$('toast').hidden=true;ses=null;items=[];shut=[];known=null;conf={...conf,id:'',slug:''};screen='auth';$('aerr').hidden=true;draw()}
+function toSign(want=''){try{sessionStorage.setItem('ustavu-want',want)}catch{}G.on=false;gsave();G=null;cInfo={};cSel='';$('toast').hidden=true;ses=null;items=[];shut=[];known=null;conf={...conf,id:'',slug:''};screen='auth';$('aerr').hidden=true;draw()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sign]');if(b)toSign(b.dataset.sign)});
 // slides
 {const t=$('tour'),sl=[...t.querySelectorAll('.sl')],ar='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';let at_=0;

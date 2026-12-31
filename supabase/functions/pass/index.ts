@@ -33,7 +33,7 @@ const color = (c: unknown, d: string) => /^#[0-9a-f]{6}$/i.test(String(c)) ? Str
 // deno-lint-ignore no-explicit-any
 type Row = any;
 // The words our own notices are made of. Longer ones come first. A barber's own words stay as he wrote them.
-const EN: [string, string][] = [['ما فيه تنبيهات', 'No notices yet'], ['المحل اعتذر عن موعدك:', 'The barber cancelled your booking:'], ['تم حجز موعدك:', 'Your booking is confirmed:'], ['تغير موعدك إلى:', 'Your booking moved to:'], ['انلغى موعدك:', 'Your booking was cancelled:'], ['رجع موعدك:', 'Your booking is back on:'], ['نذكرك بموعدك:', 'Reminder, your booking is:'],
+const EN: [string, string][] = [['ما فيه تنبيهات', 'No notices yet'], ['وحشتنا! صار وقت حلاقتك، احجز من بطاقتك.', 'We miss you! Time for your next haircut. Book from your card.'], ['المحل اعتذر عن موعدك:', 'The barber cancelled your booking:'], ['تم حجز موعدك:', 'Your booking is confirmed:'], ['تغير موعدك إلى:', 'Your booking moved to:'], ['انلغى موعدك:', 'Your booking was cancelled:'], ['رجع موعدك:', 'Your booking is back on:'], ['نذكرك بموعدك:', 'Reminder, your booking is:'],
   ...DAYS.map((d, i): [string, string] => [d, ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][i]]), ...MONTHS.map((m, i): [string, string] => [m, ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][i]]), ['صباحًا', 'AM'], ['مساءً', 'PM'], ['،', ',']];
 const toEn = (t: string) => { const e = EN.reduce((a, [x, y]) => a.replaceAll(x, y), t); return /[\u0621-\u064a]/.test(e) ? t : e; };
 
