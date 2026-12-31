@@ -13,7 +13,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icon-180.png?v=3">
 <link rel="icon" href="/icon-192.png?v=3">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300&family=Amiri&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300&family=Amiri&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
 <style>
 :root{--bg:#161513;--card:#24221f;--line:#3d3a35;--ink:#eee7dd;--soft:#aaa49a;--ac:#d8b978;--on:#1a1611;--red:#ff7d78;--bar:#24221fc4}
 [data-c=night]{--bg:#211c14;--card:#30291e;--line:#4a4132;--ink:#eee7dd;--soft:#b3a996;--ac:#d8b978;--on:#1a1611;--red:#ff7d78;--bar:#30291ec4}
@@ -248,7 +248,9 @@ textarea{padding:14px 18px;min-height:130px;resize:vertical}
 .soon{display:inline-block;margin-inline-start:6px;padding:0 10px;border-radius:99px;background:color-mix(in srgb,var(--ac) 18%,transparent);color:var(--ac);font-style:normal;font-size:12px;line-height:22px}
 .seg{display:flex;width:max-content;margin:0 auto 14px;padding:3px;border:1px solid var(--line);border-radius:99px}.seg button{min-height:38px;padding:0 16px;border:0;background:none;font-size:14px}.seg [aria-pressed=true]{background:var(--ac);color:var(--on);font-weight:700}
 .wc{width:min(340px,100%);margin:0 auto 16px;container-type:inline-size;font-family:-apple-system,"SF Arabic","IBM Plex Sans Arabic",sans-serif;--u:calc(100cqw/370)}
-.wp{position:relative;height:calc(502*370/358*var(--u));border-radius:calc(20*var(--u));background:#100f0d;color:var(--wf);box-shadow:0 18px 44px #0008;overflow:hidden;line-height:1.25}.wp::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff30;pointer-events:none}.wp>*{position:absolute}.wp b,.wp strong,.wp small{unicode-bidi:plaintext}
+.wp{position:relative;height:calc(486*370/358*var(--u));border-radius:calc(20*var(--u));background:#100f0d;color:var(--wf);box-shadow:0 18px 44px #0008;overflow:hidden;line-height:1.25}.wp::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff30;pointer-events:none}.wp>*{position:absolute}.wp b,.wp strong,.wp small{unicode-bidi:plaintext}
+/* What Apple adds on top: a dark shade at the head. The glass at the foot is meant to melt into the card, so it is not drawn */
+.wgl{inset:0;background:linear-gradient(#0006,#0000 25%)}
 .cva{top:0;left:50%;height:100%;aspect-ratio:358/448;transform:translateX(-50%)}
 #wcar{display:flex;gap:14px;margin:0 -16px;padding:4px 0 14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}#wcar::-webkit-scrollbar{display:none}#wcar::before,#wcar::after{content:"";flex:none;width:max(2px,calc(50% - 164px))}#wcar .wc{flex:none;width:300px;margin:0;scroll-snap-align:center;transition:transform .25s,opacity .25s}#wcar .wc:not(.on){transform:scale(.94);opacity:.5}
 #wdots{display:flex;justify-content:center;flex-wrap:wrap;gap:0;margin-bottom:4px}#wdots button{display:grid;place-items:center;width:26px;height:30px;min-height:0;padding:0;border:0;background:none}#wdots button::before{content:"";width:8px;height:8px;border-radius:9px;background:var(--line);transition:width .2s,background .2s}#wdots [aria-selected=true]::before{width:20px;background:var(--ac)}#wdots b{flex-basis:100%;text-align:center;font-size:18px}
@@ -833,13 +835,13 @@ const TAKE={name(){const b=$('ebar').value.trim(),n=$('eshp').value.trim();if(!b
 let wSaved=null,wen=!/^ar/i.test(navigator.language||'ar'),wb='';
 const lumi=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0),cr=(a,b)=>{const x=lumi(a),y=lumi(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
 const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
-// Three designs. Each has its own color until he picks one, and the colors are ready ones so a card never looks wrong.
-const WDS=[['metal','المعدن','black'],['lines','النقش','navy'],['blade','الشفرة','green']],wDes=()=>WDS.some(d=>d[0]===conf.w.design)?conf.w.design:'metal';
-const WCO={black:['أسود','#1c1d20'],navy:['كحلي','#14233f'],green:['أخضر','#12382d'],wine:['عنابي','#4b0e17'],bronze:['برونزي','#5a4029'],silver:['فضي','#d5d9dc']},wCol=d=>WCO[conf.w.col]?conf.w.col:WDS.find(x=>x[0]===d)[2],wBase=d=>WCO[wCol(d)][1],wInk=d=>lumi(wBase(d))>.4?'#1c2023':'#ffffff';
+// Two designs. Each has its own color until he picks one, and the colors are ready ones so a card never looks wrong.
+const WDS=[['metal','المعدن','black'],['lines','النقش','navy']],wDes=()=>WDS.some(d=>d[0]===conf.w.design)?conf.w.design:'metal';
+const WCO={black:['أسود','#1c1d20'],navy:['كحلي','#17253f'],green:['أخضر','#173a2f'],wine:['عنابي','#4b171c'],bronze:['برونزي','#5a4029'],silver:['فضي','#d5d9dc']},wCol=d=>WCO[conf.w.col]?conf.w.col:WDS.find(x=>x[0]===d)[2],wBase=d=>WCO[wCol(d)][1],wInk=d=>lumi(wBase(d))>.4?'#1c2023':'#ffffff';
 const isAr=s=>/[\u0600-\u06ff]/.test(s),wLogo=()=>conf.pg.logo;
 // The words on the card. A phone in English shows the English ones when he wrote them.
 const wHasEn=()=>!!(conf.w.name2||conf.w.line2),wTxt=en=>{const w=conf.w,n=w.name||called()||'محل الحلاقة';return en&&wHasEn()?[w.name2||n,w.line2||'']:[n,w.line||'']};
-const WF={metal:[300,'Alexandria'],lines:[400,'Amiri'],blade:[600,'"Reem Kufi"']},wf=(d,z)=>`${WF[d][0]} ${z}px ${WF[d][1]},"IBM Plex Sans Arabic",Tahoma,sans-serif`;
+const WF={metal:[300,'Alexandria'],lines:[400,'Amiri']},wf=(d,z)=>`${WF[d][0]} ${z}px ${WF[d][1]},"IBM Plex Sans Arabic",Tahoma,sans-serif`;
 const imgs={};const wImg=p=>{if(!p)return null;let i=imgs[p];if(!i){i=imgs[p]=new Image();i.crossOrigin='anonymous';i.onload=()=>{i.ok=true;if(screen==='link'||screen==='wal')draw()};i.src=URL_+'/storage/v1/object/public/shop/'+encodeURI(p)}return i.ok?i:null};
 const fill=(x,i,a,b,f=.5)=>{const k=Math.max(a/i.naturalWidth,b/i.naturalHeight),q=i.naturalWidth*k,z=i.naturalHeight*k;x.drawImage(i,(a-q)/2,(b-z)*f,q,z)};
 const lin=(x,a,b,c,d,l)=>{const g=x.createLinearGradient(a,b,c,d);l.forEach(([p,q])=>g.addColorStop(p,q));return g};
@@ -847,31 +849,27 @@ const say=(x,d,s,px,py,z,max,col,al)=>{if(!s)return z;x.font=wf(d,z);const w=x.m
 // Brushed metal: thin lines with a fixed random order, so the same card always comes out the same.
 const brush=(x,a,b,w,h,up,s=1)=>{let r=7;const R=()=>(r=r*16807%2147483647)/2147483647,n=up?w:h;for(let i=0;i<n;i+=.6){const v=R(),q=(up?h:w)*(.35+R()*.65),o=((up?h:w)-q)*R();x.fillStyle=(v>.5?'rgba(255,255,255,':'rgba(0,0,0,')+(Math.abs(v-.5)*.24*s).toFixed(3)+')';if(up)x.fillRect(a+i,b+o,.6,q);else x.fillRect(a+o,b+i,q,.6)}};
 const wave=(x,cx,cy,col)=>{x.strokeStyle=col;x.lineWidth=.5;for(const[R,A,n,m]of[[262,20,24,16],[206,30,18,18],[142,30,14,16],[84,24,10,14]])for(let k=0;k<m;k++){const p=k/m*2*Math.PI;x.beginPath();for(let i=0;i<=720;i++){const t=i/720*2*Math.PI,r=R+A*Math.sin(n*t+p);x.lineTo(cx+r*Math.cos(t),cy+r*Math.sin(t))}x.stroke()}};
-const steel=(x,a,b,w,h)=>{x.fillStyle=lin(x,a,b,a+w,b+h*.25,[[0,'#8e979a'],[.2,'#e6ebec'],[.45,'#b3bcbe'],[.62,'#f4f7f7'],[1,'#8b9497']]);x.fillRect(a,b,w,h);brush(x,a,b,w,h,true,.8)};
 const code=(x,a,b,z)=>{const q=makeQR(CODE(),'L'),n=q.getModuleCount(),m=z*.09,c=(z-2*m)/n;x.fillStyle='#fff';x.beginPath();x.roundRect(a,b,z,z,z*.11);x.fill();x.fillStyle='#111315';for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(q.isDark(i,j))x.fillRect(a+m+j*c,b+m+i*c,c+.06,c+.06)};
-// Draws the whole face of a card, 358 by 502. The preview and the real card both come from here, so they are always the same.
+// Draws the whole face of a card, 358 by 486, measured on a real iPhone. The preview and the real card both come from here, so they are always the same.
 // Apple cuts the sides of the picture, so everything that matters stays between 0 and 358 and only the color goes further.
-function paintCard(x,W,H,d,en){const k=W/358,s=448/502,c=wBase(d),ink=wInk(d),lt=ink!=='#ffffff',qr=!!conf.w.qr,[n,l]=wTxt(en),ar=isAr(n),z=68;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);x.setTransform(s*k,0,0,s*k,(358-358*s)/2*k,0);const A=-23,B=404;
-  if(d==='metal'){x.fillStyle=lin(x,0,0,358,502,[[0,mix(c,'#ffffff',lt?.35:.12)],[.45,c],[.62,mix(c,'#ffffff',lt?.3:.07)],[1,mix(c,'#000000',lt?.13:.3)]]);x.fillRect(A,0,B,502);brush(x,A,0,B,502,false,lt?.5:.55);
-    const r=ar||qr,X=r?330:28,al=r?'right':'left',m=qr?208:302;say(x,d,n,X,l?450:472,36,m,ink,al);say(x,d,l,X,474,14.5,m,ink+'b8',al)}
-  else if(d==='lines'){x.fillStyle=c;x.fillRect(A,0,B,502);wave(x,qr?318:40,452,ink+(lt?'80':'8c'));const X=ar?330:28,al=ar?'right':'left',q=say(x,d,n,X,76,40,302,ink,al);say(x,d,l,X,76+Math.max(24,q*.75),17,302,ink+'b8',al)}
-  else{x.fillStyle=c;x.fillRect(A,0,B,502);x.save();if(qr)x.translate(41,0);
-    const o=new Path2D('M69 70h15v-26h190v26h15v362h-15v26h-190v-26h-15z'),w=[[52,98,6],[98,122,19],[122,190,6],[190,224,15],[224,292,6],[292,316,19],[316,362,6]],f=new Path2D();
-    w.forEach(([a,b,q],i)=>{i||f.moveTo(179-q,44+a);f.lineTo(179-q,44+a);f.lineTo(179-q,44+b)});[...w].reverse().forEach(([a,b,q])=>{f.lineTo(179+q,44+b);f.lineTo(179+q,44+a)});f.closePath();
-    const u=new Path2D();u.addPath(o);u.addPath(f);x.save();x.shadowColor=lt?'#0006':'#000a';x.shadowBlur=22*k;x.shadowOffsetY=12*k;x.fillStyle='#b3bcbe';x.fill(u,'evenodd');x.restore();
-    x.save();x.clip(u,'evenodd');steel(x,69,44,220,414);x.fillStyle='#ffffff55';x.fillRect(69,44,13,414);x.fillRect(276,44,13,414);x.fillStyle='#54605f';x.fillRect(82,44,.7,414);x.fillRect(275.5,44,.7,414);x.restore();x.strokeStyle='#ffffff80';x.lineWidth=.8;x.stroke(f);
-    const e=lt?'#22282b':mix(c,'#000000',.12);x.save();x.translate(236,251);x.rotate(Math.PI/2);say(x,d,n,0,10,52,330,e,'center');x.restore();x.save();x.translate(119,251);x.rotate(Math.PI/2);say(x,d,l,0,7,22,330,e,'center');x.restore();x.restore()}
-  if(qr)code(x,24,502-24-z,z);x.setTransform(1,0,0,1,0,0)}
+// Apple lays a strip of glass over everything below STRIP and nothing removes it. The glass adds a little white, so the
+// picture is that much darker there and the strip melts into the card. Nothing that matters may go under it.
+const FACE=486,STRIP=366,GLASS=.089,wUnder=c=>'rgb('+[1,3,5].map(i=>Math.max(0,Math.round((parseInt(c.slice(i,i+2),16)-255*GLASS)/(1-GLASS)))).join(',')+')';
+function paintCard(x,W,H,d,en,show){const k=W/358,s=448/FACE,c=wBase(d),ink=wInk(d),lt=ink!=='#ffffff',qr=!!conf.w.qr,[n,l]=wTxt(en),z=66,A=-16,B=390;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);x.fillStyle=c;x.fillRect(0,0,W,H);
+  if(d==='metal'){const t=document.createElement('canvas');t.width=W;t.height=H;const y=t.getContext('2d');y.setTransform(s*k,0,0,s*k,(358-358*s)/2*k,0);y.fillStyle=lin(y,0,0,358,STRIP,[[0,mix(c,'#ffffff',lt?.4:.14)],[.4,c],[.6,mix(c,'#ffffff',lt?.3:.09)],[1,c]]);y.fillRect(A,0,B,STRIP);brush(y,A,0,B,STRIP,false,.55);y.globalCompositeOperation='destination-in';y.fillStyle=lin(y,0,0,0,STRIP,[[0,'#000'],[.62,'#000'],[.98,'#0000']]);y.fillRect(A,0,B,FACE);x.drawImage(t,0,0)}
+  x.setTransform(s*k,0,0,s*k,(358-358*s)/2*k,0);const r=isAr(n)||qr;if(d==='lines')wave(x,r?30:328,18,ink+'80');
+  const X=r?330:28,al=r?'right':'left',m=qr?212:302,Z=d==='metal'?36:40;say(x,d,n,X,l?322:342,Z,m,ink,al);say(x,d,l,X,d==='metal'?347:349,d==='metal'?14.5:17,m,ink+'b8',al);
+  x.fillStyle=show?c:wUnder(c);x.fillRect(A,STRIP,B,FACE-STRIP+2);if(qr)code(x,24,STRIP-18-z,z);x.setTransform(1,0,0,1,0,0)}
 // The picture for older iPhones, a wide strip with the same look.
-function paintStrip(x,W,H,d,en){const k=W/375,c=wBase(d),lt=wInk(d)!=='#ffffff',st=d==='blade',ink=st?(lt?'#22282b':mix(c,'#000000',.12)):wInk(d),qr=!!conf.w.qr,[n,l]=wTxt(en),r=isAr(n)||qr;x.setTransform(k,0,0,k,0,0);
-  if(st)steel(x,0,0,375,144);else{x.fillStyle=d==='metal'?lin(x,0,0,375,144,[[0,mix(c,'#ffffff',.12)],[.5,c],[1,mix(c,'#000000',.2)]]):c;x.fillRect(0,0,375,144);if(d==='metal')brush(x,0,0,375,144,false,.55);else wave(x,qr?375:0,190,ink+'70')}
+function paintStrip(x,W,H,d,en){const k=W/375,c=wBase(d),ink=wInk(d),qr=!!conf.w.qr,[n,l]=wTxt(en),r=isAr(n)||qr;x.setTransform(k,0,0,k,0,0);
+  {x.fillStyle=d==='metal'?lin(x,0,0,375,144,[[0,mix(c,'#ffffff',.12)],[.5,c],[1,mix(c,'#000000',.2)]]):c;x.fillRect(0,0,375,144);if(d==='metal')brush(x,0,0,375,144,false,.55);else wave(x,qr?375:0,190,ink+'70')}
   const m=qr?230:340;say(x,d,n,r?357:18,l?74:84,38,m,ink,r?'right':'left');say(x,d,l,r?357:18,102,16,m,ink+'c8',r?'right':'left');if(qr)code(x,18,36,72)}
 let wFont=false;Promise.all(Object.keys(WF).map(d=>document.fonts.load(wf(d,40),'عبد Ab'))).then(()=>{wFont=true;if(screen==='link'||screen==='wal')draw()}).catch(()=>{wFont=true});
 const wDirty=()=>!!wSaved&&JSON.stringify(wSaved)!==JSON.stringify(conf.w),saveW=b=>{conf={...conf,w:{...conf.w,...b}};draw();return true};
 async function doneW(){$('wdone').disabled=true;const ok=!wDirty()||await write(()=>api('shops?id=eq.'+conf.id,'PATCH',{wallet:conf.w}));$('wdone').disabled=false;if(!ok)return false;wSaved=null;return true}
 const PENI='<i class="wpen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.500 4.500l3 3L8 19z"/></svg></i>';
-const slide=d=>`<div class="wc" data-d="${d}"><div class="wp"><canvas class="cva" width="716" height="896" role="img" aria-label="بطاقة ${WDS.find(x=>x[0]===d)[1]}"></canvas></div></div>`;
-function drawOne(el,d){const k=JSON.stringify([d,wCol(d),wTxt(wen),!!conf.w.qr,conf.code,wFont]);if(el.dataset.k===k)return;el.dataset.k=k;const a=el.querySelector('.cva');paintCard(a.getContext('2d'),a.width,a.height,d,wen)}
+const slide=d=>`<div class="wc" data-d="${d}"><div class="wp"><canvas class="cva" width="716" height="896" role="img" aria-label="بطاقة ${WDS.find(x=>x[0]===d)[1]}"></canvas><i class="wgl"></i></div></div>`;
+function drawOne(el,d){const k=JSON.stringify([d,wCol(d),wTxt(wen),!!conf.w.qr,conf.code,wFont]);if(el.dataset.k===k)return;el.dataset.k=k;const a=el.querySelector('.cva');paintCard(a.getContext('2d'),a.width,a.height,d,wen,true)}
 function tiles(ed){const w=conf.w,W=!wen?{book:'حجز موعد',call:'اتصال',place:'الموقع',go:'فتح الرابط'}:{book:'Book an Appointment',call:'Call',place:'Go to Location',go:'Open Link'};
   const IC={book:['#ff453a','<path d="M5 6h14v13H5zM5 10h14"/>'],call:['#30d158','<path d="M6 3h3l2 5-2.500 1.500a11 11 0 0 0 5 5L15 12l5 2v3a3 3 0 0 1-3 3A14 14 0 0 1 3 6a3 3 0 0 1 3-3z"/>'],place:['#0a84ff','<path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/>']},tile=(k,x='')=>`<div${x}><i style="background:${IC[k][0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k][1]}</svg></i>${W[k]}<em>${W.go}</em>${x?PENI:''}</div>`,x=ed?' data-w="wbtn" role="button" tabindex="0" aria-label="الزر الثاني"':'';
   return `<div class="wa${w.btn||ed?'':' one'}" dir="${wen?'ltr':'rtl'}">${tile('book')}${w.btn?tile(w.btn,x):ed?`<div class="add" dir="rtl"${x}>+ أضف زر ثاني</div>`:''}</div>`}
@@ -889,11 +887,11 @@ $('wcar').onclick=e=>{const s=e.target.closest('.wc');if(!s)return;if(s.dataset.
 $('wtxt').onclick=$('wen').onclick=()=>ustavuEdit('wname');$('wqr').onchange=e=>saveW({qr:e.target.checked});
 all('[data-ws]').forEach(x=>x.onclick=e=>{const b=e.target.closest('button');if(b){wen=!!+b.dataset.v;draw()}});
 // Apple takes ready PNG pictures only, so the app makes them from the design and keeps them next to it.
-const WPIC=['aicon','alogo','astrip','aposter','estrip','eposter'],artKey=()=>JSON.stringify([6,wDes(),wCol(wDes()),wLogo(),wTxt(false),wHasEn()?wTxt(true):'',!!conf.w.qr]);let packing=false,packBad=0;
+const WPIC=['aicon','alogo','astrip','aposter','estrip','eposter'],artKey=()=>JSON.stringify([7,wDes(),wCol(wDes()),wLogo(),wTxt(false),wHasEn()?wTxt(true):'',!!conf.w.qr]);let packing=false,packBad=0;
 async function packArt(){if(packing||G||!conf.id||!wFont||conf.w.art===artKey()||packBad>2)return;const d=wDes(),w=conf.w;if(wLogo()&&!wImg(wLogo()))return; // the picture's own load event draws again
   packing=true;const key=artKey(),base=wBase(d),ink=wInk(d),en=wHasEn(),old=[...WPIC,'aplogo'].map(k=>w[k]).filter(Boolean),made=[];
   try{const cv=(a,b)=>{const c=document.createElement('canvas');c.width=a;c.height=b;return[c,c.getContext('2d')]},blob=c=>new Promise(q=>c.toBlob(q,'image/png')),up=async f=>{if(!f||f.size>3e6)throw Error('big');const p=conf.id+'/'+[...crypto.getRandomValues(new Uint8Array(10))].map(x=>x.toString(16).padStart(2,'0')).join('')+'.png';await store('POST',p,f,'image/png');made.push(p);return p};
-    const lg=wImg(wLogo()),let_=[...wTxt(false)[0].replace(/^ال(?=..)/,'')][0]||'U',mark=async(z,round)=>{const[a,x]=cv(z,z);if(round){x.beginPath();x.arc(z/2,z/2,z/2-1,0,7);x.clip()}x.fillStyle=round?mix(base,ink,.16):base;x.fillRect(0,0,z,z);if(lg)fill(x,lg,z,z);else{x.font=wf('blade',z*.6);x.textAlign='center';const m=x.measureText(let_);x.fillStyle=ink;x.fillText(let_,z/2+(m.actualBoundingBoxLeft-m.actualBoundingBoxRight)/2,z/2+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2)}return up(await blob(a))};
+    const lg=wImg(wLogo()),let_=[...wTxt(false)[0].replace(/^ال(?=..)/,'')][0]||'U',mark=async(z,round)=>{const[a,x]=cv(z,z);if(round){x.beginPath();x.arc(z/2,z/2,z/2-1,0,7);x.clip()}x.fillStyle=round?mix(base,ink,.16):base;x.fillRect(0,0,z,z);if(lg)fill(x,lg,z,z);else{x.font=wf(d,z*.6);x.textAlign='center';const m=x.measureText(let_);x.fillStyle=ink;x.fillText(let_,z/2+(m.actualBoundingBoxLeft-m.actualBoundingBoxRight)/2,z/2+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2)}return up(await blob(a))};
     // Sharpest size when it stays light, because the phone downloads the card again with every change.
     const face=async e=>{for(const[a,b,max]of[[1074,1344,13e5],[716,896,3e6]]){const[P,x]=cv(a,b);paintCard(x,a,b,d,e);const f=await blob(P);if(f&&f.size<max)return up(f)}throw Error('big')},wide=async e=>{const[S,x]=cv(750,288);paintStrip(x,750,288,d,e);return up(await blob(S))};
     const n={aicon:await mark(174,false),alogo:await mark(150,true),astrip:await wide(false),aposter:await face(false),estrip:en?await wide(true):'',eposter:en?await face(true):'',aplogo:'',v:6,abg:base,afg:ink,art:key};if(wSaved||artKey()!==key)throw Error('changed');const next={...conf.w,...n};await api('shops?id=eq.'+conf.id,'PATCH',{wallet:next});conf={...conf,w:next};packBad=0;for(const p of old)store('DELETE',p).catch(()=>{})}
