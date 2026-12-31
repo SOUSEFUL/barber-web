@@ -260,7 +260,8 @@ textarea{padding:14px 18px;min-height:130px;resize:vertical}
 .lkd{display:none}.locked .lkd{position:absolute;inset:0;display:grid;place-items:center;border-radius:inherit;background:#ffffff4d}.lkd span{display:grid;place-content:center;width:70px;height:70px;border-radius:50%;background:#161513;color:var(--ac);box-shadow:0 0 0 1.500px var(--ac),0 10px 26px #0006}.lkd svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.600;stroke-linecap:round;stroke-linejoin:round}
 #qbox,#pbx{position:relative}#qbox{width:min(250px,100%);margin:18px auto 16px;border-radius:30px;overflow:hidden}#qbox #qr{width:100%;margin:0;border-radius:0}#pbx{width:62%;max-width:240px;margin:0 auto 16px;border-radius:20px;overflow:hidden}
 .locked #qr svg{filter:blur(4px)}.locked #poster{filter:blur(3px)}.locked #pbx .lkd span{width:54px;height:54px}.locked #pbx .lkd svg{width:24px;height:24px}
-.locked .row>*,.locked #print{opacity:.5}#qc .main{width:100%;margin-top:14px}.note+.gh{scroll-margin-top:20px}#qc p{max-width:26ch;margin-inline:auto;line-height:1.6}.locked #qc p{max-width:none;color:var(--ink);font-weight:500;font-size:15px}
+.locked .row>*,.locked #print{opacity:.5}#qc .main{width:100%;margin-top:14px}#pgo{position:fixed;z-index:1;inset-inline:0;bottom:calc(max(14px,env(safe-area-inset-bottom,0px) - 6px) + 76px);width:max-content;min-height:46px;margin:auto;padding:0 20px;gap:9px;font-size:15px;box-shadow:0 8px 24px #0004;transition:opacity .25s,transform .25s,visibility .25s}#pgo.off{opacity:0;visibility:hidden;transform:translateY(12px)}#pgo svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#qc p{max-width:26ch;margin-inline:auto;line-height:1.6}.locked #qc p{max-width:none;color:var(--ink);font-weight:500;font-size:15px}
 #toast{z-index:4}
 #sh{position:sticky;z-index:2;top:0;display:flex;align-items:center;margin:0 -16px;padding:18px 16px 12px;border-bottom:1px solid transparent}
 #sh.on{border-color:var(--line);background:color-mix(in srgb,var(--card) 74%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
@@ -293,12 +294,13 @@ textarea{padding:14px 18px;min-height:130px;resize:vertical}
 #set .cols [aria-pressed=true]{border-color:var(--ac);background:var(--card);color:var(--ink);font-weight:700}
 </style>
 <section id="link" hidden>
+<button class="main" id="pgo">اطبع الباركود <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
 <div id="linkin">
 <h1>الباركود</h1>
 <div id="qc"><b id="qn"></b><small id="qs"></small><div id="qbox"><div id="qr" role="img" aria-label="باركود الحجز"></div><div class="lkd" aria-hidden="true"><span><svg viewBox="0 0 24 24"><rect x="5" y="10.500" width="14" height="10" rx="2.400"/><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3M12 14.500v2.200"/></svg></span></div></div><p id="qp"></p><button class="main" id="qsign" data-sign="link" hidden>سجل وافتح باركودك</button></div>
 <div class="row"><button id="design">صمم صفحتك</button><a class="go" id="prev">شوف صفحة الزبون</a></div>
 <p class="note">الباركود ثابت لك، ما يتغير حتى لو غيرت اسمك أو انتقلت لمحل ثاني.</p>
-<h2 class="gh" style="margin-top:30px">ورقة الطباعة</h2>
+<h2 class="gh" id="pgh" style="margin-top:30px">ورقة الطباعة</h2>
 <p class="note" style="margin:0 0 14px">اطبعها وحطها على طاولة الحلاقة. الزبون يصورها بجواله ويحجز، والموعد يطلع عندك هنا.</p>
 <div id="pbx"><img id="poster" alt="ورقة الباركود الجاهزة للطباعة" style="display:block;width:100%;background:#fff;aspect-ratio:1240/1748"><div class="lkd" aria-hidden="true"><span><svg viewBox="0 0 24 24"><rect x="5" y="10.500" width="14" height="10" rx="2.400"/><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3M12 14.500v2.200"/></svg></span></div></div>
 <button class="main" id="print" style="width:100%">اطبع أو احفظ</button>
@@ -638,7 +640,7 @@ let touched=-1e4,movingTill=0,owed=0;
 for(const n of['touchstart','touchmove'])document.addEventListener(n,()=>{touched=performance.now()},{passive:true,capture:true});
 for(const n of['touchend','touchcancel'])document.addEventListener(n,e=>{if(!e.touches.length)touched=-1e4},{passive:true,capture:true});
 const mustWait=()=>{const n=performance.now();if(n-touched>4000&&n>movingTill)return false;clearTimeout(owed);owed=setTimeout(draw,360);return true};
-function draw(){
+function draw(){if(screen==='link')requestAnimationFrame(guide);
   if(mustWait())return;
   const base=screen==='set'?under:screen,open=screen==='set',pan=['stats','card','svc'].includes(base);
   for(const s of['auth','newpw','start','home','book','stats','card','svc','link','page','wal','mine','wcard'])$(s).hidden=s!==base&&!(pan&&s==='mine');$('pan').hidden=$('pveil').hidden=!pan;$('pan').inert=open;$('set').hidden=$('veil').hidden=!open;document.querySelector('main').inert=document.querySelector('nav').inert=open||pan||!$('tour').hidden;
@@ -1109,6 +1111,10 @@ async function poster(){const key=[G?'guest':conf.code,conf.barber,conf.shop,con
   line('افتح الكاميرا ووجهها على الباركود',Math.min(qy+size+60,H-130),46,500);
   x.fillStyle='#777';x.direction='ltr';line('Ustavu',H-50,36,500);
   const b=await new Promise(r=>c.toBlob(r,'image/png'));if(key!==posterKey)return;posterBlob=b;URL.revokeObjectURL($('poster').src);$('poster').src=URL.createObjectURL(b);$('print').disabled=false}
+// A small guide down to the paper. It steps aside once he moves, or when the paper is already in view.
+const guide=()=>{if(screen==='link')$('pgo').classList.toggle('off',mn.scrollTop>40||$('pbx').getBoundingClientRect().bottom<innerHeight-90)};
+mn.addEventListener('scroll',guide,{passive:true});addEventListener('resize',guide);
+$('pgo').onclick=()=>{$('pgo').classList.add('off');mn.scrollTo({top:mn.scrollTop+$('pgh').getBoundingClientRect().top-mn.getBoundingClientRect().top-20,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
 $('print').onclick=async()=>{if(!posterBlob)return;const f=new File([posterBlob],'ustavu-barcode.png',{type:'image/png'});
   if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
   const a=document.createElement('a');a.href=$('poster').src;a.download=f.name;a.click()};
