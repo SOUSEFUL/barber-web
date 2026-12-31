@@ -63,12 +63,14 @@ async function build(p: Row) {
     webServiceURL: `${URL_}/functions/v1/pass`, organizationName: who, description: `بطاقة مواعيدك عند ${who}`, logoText: who,
     backgroundColor: rgb(bg), foregroundColor: rgb(fg), labelColor: rgb(fg), sharingProhibited: true,
     storeCard: {
-      primaryFields: [on ? { key: 'when', label: 'موعدك الجاي', value: `${DAYS[dt!.getUTCDay()]} ${clock}` } : { key: 'when', label: 'موعدك', value: 'ما عندك موعد' }],
-      secondaryFields: on ? [{ key: 'date', label: 'التاريخ', value: `${dt!.getUTCDate()} ${MONTHS[dt!.getUTCMonth()]}` }, { key: 'name', label: 'الاسم', value: a.name }, { key: 'dur', label: 'المدة', value: DUR[a.mins] || a.mins + ' دقيقة' }]
+      // Apple prints this one very big with its label under it, so it holds only the time.
+      primaryFields: [on ? { key: 'when', label: `${DAYS[dt!.getUTCDay()]}، ${dt!.getUTCDate()} ${MONTHS[dt!.getUTCMonth()]}`, value: clock } : { key: 'when', label: 'احجز وقتك الجاي', value: 'ما عندك موعد' }],
+      secondaryFields: on ? [{ key: 'name', label: 'الاسم', value: a.name }, { key: 'dur', label: 'المدة', value: DUR[a.mins] || a.mins + ' دقيقة' }]
         : [{ key: 'how', label: 'للحجز', value: 'الزر تحت، أو اضغط ⋯' }],
       backFields: back,
     },
     featuredActions: actions,
+    barcodes: [{ format: 'PKBarcodeFormatQR', message: share, messageEncoding: 'iso-8859-1', altText: 'خل صاحبك يصوره ويحجز' }],
   };
   if (on) { pass.relevantDate = at!.toISOString().replace('.000', ''); pass.relevantDates = [{ date: pass.relevantDate }]; }
   const files: Record<string, Uint8Array> = { 'pass.json': strToU8(JSON.stringify(pass)) };
@@ -77,7 +79,7 @@ async function build(p: Row) {
   const ic = icon || dflt; if (!ic) throw Error('no icon');
   files['icon.png'] = files['icon@2x.png'] = files['icon@3x.png'] = ic;
   if (logo) files['logo@3x.png'] = files['logo@2x.png'] = files['logo.png'] = logo;
-  if (strip) files['strip@2x.png'] = files['strip.png'] = strip;
+  if (strip) files[(strip[18] << 8 | strip[19]) > 1000 ? 'strip@3x.png' : 'strip@2x.png'] = strip;
   const man: Record<string, string> = {};
   for (const k in files) man[k] = hex(await crypto.subtle.digest('SHA-1', files[k]));
   const mj = JSON.stringify(man); files['manifest.json'] = strToU8(mj);
