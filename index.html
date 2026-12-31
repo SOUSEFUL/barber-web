@@ -97,7 +97,7 @@ if(location.hash)i.remove();else{const t0=performance.now(),min=seen?0:1500;if(!
 <label>اسم المحل (اختياري)<input id="oname" maxlength="40" placeholder="مثال: صالون الأناقة" autocomplete="off"></label></div>
 <div id="s2"><h1>متى تستقبل زبائنك؟</h1><p class="note" style="margin-bottom:20px">الزبون يشوف هذي الأوقات بس.</p>
 <div class="two"><label>يفتح<select id="ofrom"></select></label><label>يقفل<select id="oto"></select></label></div>
-<label>كم ياخذ الموعد؟<select id="omins"></select></label></div>
+<label>كم تاخذ الحلاقة؟<select id="omins"></select></label></div>
 <div id="s3"><h1>حسابك جاهز</h1><p class="note" style="margin-bottom:20px">باقي تطبع الباركود وتحطه على طاولة الحلاقة. الزبون يصوره ويحجز بنفسه.</p></div>
 <p class="err" id="oerr" role="alert" hidden></p>
 <button class="main" id="onext" style="width:100%;margin-top:8px"></button>
@@ -125,7 +125,7 @@ if(location.hash)i.remove();else{const t0=performance.now(),min=seen?0:1500;if(!
 #next{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}#next[hidden]{display:none}#next>button{flex:1;display:block;min-width:0;padding:16px 0 15px;border:0;border-radius:0;text-align:start}#next small{display:block;color:var(--soft);font-size:14px}#next em{color:var(--ac);font-style:normal;font-weight:700}#next b{display:block;font-size:23px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #cnt{margin:18px 0 0;font-size:16px;font-weight:500}#cnt small{display:block;color:var(--soft);font-size:14px;font-weight:400}#past{width:100%;min-height:44px;margin-top:4px;border:0;justify-content:flex-start;padding:0;color:var(--soft);font-size:14px;font-weight:400}#past[hidden]{display:none}
 #cal{position:relative;isolation:isolate;margin-top:22px}
-#cal .hr{display:flex;align-items:flex-start;justify-content:flex-start;width:100%;height:64px;min-height:0;padding:0;border:0;border-radius:0;font-size:13px;font-weight:400;color:var(--soft)}
+#cal .hr{display:flex;align-items:flex-start;justify-content:flex-start;width:100%;height:var(--hr,64px);min-height:0;padding:0;border:0;border-radius:0;font-size:13px;font-weight:400;color:var(--soft)}
 #cal .hr span{flex:none;width:46px;text-align:start;transform:translateY(-50%)}#cal .hr::after{content:"";flex:1;border-top:1px solid color-mix(in srgb,var(--line) 60%,var(--bg));height:100%}
 #cal .hr:active{transform:none;filter:none}#cal .hr:active::after{background:var(--card)}
 #cal .end{height:0}
@@ -205,7 +205,8 @@ textarea{padding:14px 18px;min-height:130px;resize:vertical}
 #pveil{position:fixed;z-index:2;inset:0;background:#000a;animation:dim .3s}#pveil.bye{opacity:0;transition:opacity .26s}
 #pan{position:fixed;z-index:2;inset:max(7%,calc(env(safe-area-inset-top,0px) + 14px)) 0 0;width:100%;max-width:560px;margin:0 auto;overflow:hidden auto;overscroll-behavior:none;background:var(--bg);border-top:1px solid var(--line);border-radius:40px 40px 0 0;box-shadow:0 -12px 40px #0008;outline:0;animation:rise .38s cubic-bezier(.2,.9,.25,1)}
 #pan.bye{transform:translateY(100%)!important;transition:transform .3s cubic-bezier(.3,.7,.4,1)}
-#pan section{padding:0 16px calc(40px + env(safe-area-inset-bottom,0px))}#pan .ctop{position:sticky;z-index:3;top:0;margin:0 -16px;padding:16px 18px 12px;background:linear-gradient(var(--bg) 82%,transparent)}#pan .ctop+h1{margin-top:4px}#pan .ctop .rnd{background:var(--card)}
+#pan section{padding:0 16px calc(40px + env(safe-area-inset-bottom,0px))}#srows{margin-top:10px}#srows button,#sidea button{display:flex;align-items:center;gap:14px;width:100%;min-height:76px;padding:12px 2px;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:start;font-weight:400}#srows span,#sidea span{flex:1;min-width:0}#srows b,#sidea b{display:block;font-size:19px;line-height:1.4;overflow-wrap:anywhere}#srows small,#sidea small{color:var(--soft);font-size:15px}#srows em{flex:none;color:var(--ac);font-style:normal;font-size:19px;font-weight:700}#srows em small{color:inherit;font-size:14px;font-weight:400}#svc .ar{flex:none;width:18px;height:18px;fill:none;stroke:var(--soft);stroke-width:1.800;stroke-linecap:round;stroke-linejoin:round}#sidea h2{margin:30px 0 2px;color:var(--soft);font-size:15px;font-weight:500}#sidea button{min-height:62px}#sidea b{font-size:17px}#sidea i{flex:none;color:var(--ac);font-style:normal;font-weight:500}
+#pan .ctop{position:sticky;z-index:3;top:0;margin:0 -16px;padding:16px 18px 12px;background:linear-gradient(var(--bg) 82%,transparent)}#pan .ctop+h1{margin-top:4px}#pan .ctop .rnd{background:var(--card)}
 /* first opening: three slides, then sign in */
 #tour{position:fixed;z-index:7;inset:0;display:flex;flex-direction:column;background:var(--bg);overflow:hidden}
 #tour::before{content:"";position:absolute;inset:-20%;background:linear-gradient(122deg,transparent 30%,color-mix(in srgb,var(--ac) 30%,transparent) 41%,transparent 50%,transparent 60%,color-mix(in srgb,var(--ac) 18%,transparent) 68%,transparent 76%);filter:blur(36px)}
@@ -322,11 +323,13 @@ textarea{padding:14px 18px;min-height:130px;resize:vertical}
 .pbr{display:flex;align-items:center;gap:12px;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}#pb.see{display:none}
 .crow{flex:1;display:flex;gap:10px;padding:5px;overflow-x:auto;scrollbar-width:none}.crow::-webkit-scrollbar{display:none}
 .crow button,.crow input{flex:none;width:40px;height:40px;min-height:0;margin:0;padding:0;border-radius:50%;border:2px solid var(--line);cursor:pointer}.crow input{padding:3px;background:conic-gradient(#e23b48,#d8b978,#1f9d63,#2f6df6,#8a4bd0,#e23b48)}.crow input::-webkit-color-swatch-wrapper{padding:0}.crow input::-webkit-color-swatch{border:0;border-radius:50%}.crow button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+#lbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 16px 12px;color:var(--soft);font-size:15px}#lbar .two2 button{padding:0 20px}
 .two2{flex:none;display:flex;padding:3px;border:1px solid var(--line);border-radius:99px}.two2 button{min-height:38px;padding:0 13px;border:0;background:none;font-size:14px}.two2 [aria-pressed=true]{background:var(--ac);color:var(--on);font-weight:700}
 #edlg [data-e]>p{margin:0 0 14px;color:var(--soft)}#edlg .up{position:relative;display:grid;place-content:center;width:100%;min-height:54px}#edlg .up input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}#edlg .up:focus-within{outline:3px solid var(--ink);outline-offset:2px}#edlg .err{margin:0 0 12px}#edlg button{width:100%;margin-top:8px}
 </style>
 <section id="page" aria-label="صمم صفحتك" hidden>
 <div class="phd"><button class="rnd" id="pback" aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button id="peye" aria-pressed="false">معاينة</button><button class="main" id="pdone">تم</button></div>
+<div id="lbar"><span>شكل الصفحة</span><div class="two2" id="lay" role="group" aria-label="شكل الصفحة"><button data-k="menu">القائمة</button><button data-k="quick">السريعة</button></div></div>
 <iframe id="fr" title="صفحتك مثل ما يشوفها الزبون"></iframe>
 <div class="pbr" id="pb"><div class="crow" id="acc" role="group" aria-label="لون الصفحة"></div><div class="two2" id="thm"><button data-k="dark">غامق</button><button data-k="light">فاتح</button></div></div>
 </section>
@@ -337,8 +340,16 @@ textarea{padding:14px 18px;min-height:130px;resize:vertical}
 <div id="srev"><div class="tabs" id="per" style="margin-top:14px"><button data-n="7">آخر 7 أيام</button><button data-n="30">آخر 30 يوم</button></div>
 <div class="hero" id="money"></div><div id="mday"></div><div class="nums" id="nums"></div></div>
 <div id="sbusy"><h2>متى تزحم؟</h2><p class="note" id="busy" style="margin-top:0"></p><div id="bars"></div>
-<h2>أكثر زبائنك زيارة</h2><div id="best"></div>
+<div id="stop"></div><h2>أكثر زبائنك زيارة</h2><div id="best"></div>
 <h2>زبائن ما رجعوا</h2><p class="note" style="margin-top:0">آخر زيارة لهم قبل أكثر من شهر، وما عندهم موعد جاي.</p><div id="lost"></div></div>
+</section>
+<section id="svc" hidden>
+<div id="slist"><div class="ctop"><button class="rnd" data-mine aria-label="إغلاق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><h1>خدماتي</h1><p class="note" style="font-size:15px">الزبون يختار منها وهو يحجز.</p><div id="srows"></div><button class="main" id="snew" style="width:100%;min-height:54px;margin-top:24px">+ أضف خدمة</button><div id="sidea"></div></div>
+<form id="sone" novalidate hidden><div class="ctop"><button type="button" class="rnd" id="svback" aria-label="رجوع لخدماتي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><h1 id="svh"></h1>
+<label style="margin-top:20px">اسم الخدمة<input id="svn" maxlength="40" autocomplete="off" placeholder="مثال: حلاقة ولحية"></label>
+<p style="font-weight:500;margin:22px 0 8px">كم تاخذ؟</p><div class="chips three" id="svm"></div>
+<label>السعر (ريال)<input id="svp" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="اختياري"></label><p class="note" style="margin-top:-6px">إذا خليته فاضي ما يطلع سعر للزبون.</p>
+<p class="err" id="sverr" role="alert" hidden></p><button class="main" style="width:100%;min-height:54px;margin-top:16px">حفظ</button><button type="button" id="svdel" class="danger" style="width:100%;margin-top:8px;border:0">احذف الخدمة</button></form>
 </section>
 <section id="card" hidden>
 <div id="clist"><div class="ctop"><button class="rnd" data-mine aria-label="إغلاق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><h1>زبائني</h1><label class="fnd"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4 4"/></svg><input id="cq" type="search" autocomplete="off" aria-label="دور باسم الزبون أو رقمه" placeholder="دور باسم الزبون أو رقمه"></label><div id="clate"></div><div id="call"></div></div>
@@ -397,16 +408,13 @@ textarea{padding:14px 18px;min-height:130px;resize:vertical}
 <label>اسم المحل<input id="sname" maxlength="40" placeholder="مثال: صالون الأناقة" autocomplete="off"></label>
 <button id="out">تسجيل خروج</button>
 <button id="del" class="danger" style="border:0">حذف الحساب</button></div>
-<div data-sub="time" hidden><h1>المواعيد والسعر</h1>
+<div data-sub="time" hidden><h1>المواعيد</h1>
 <div class="two"><label>يفتح<select id="from"></select></label><label>يقفل<select id="to"></select></label></div>
 <p class="err" id="lerr" role="alert" hidden></p>
-<p style="font-weight:500;margin:0 0 6px">مدة الموعد</p>
-<div class="chips" id="durs"></div>
-<p class="note" style="margin:-12px 0 20px">إذا اخترت أكثر من مدة، الزبون يختار اللي يناسبه منها.</p>
 <p style="font-weight:500;margin:0 0 6px">كيف تاخذ دخلك؟</p>
 <div class="chips three" id="share"><button data-w="all">كله لي</button><button data-w="part">نسبة</button><button data-w="pay">راتب ثابت</button></div>
 <label id="pctl" hidden>نسبتك من كل حلاقة (%)<input id="pct" inputmode="numeric" maxlength="3" autocomplete="off"></label>
-<label id="pbox">سعر الحلاقة الواحدة (ريال)<input id="price" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="مثال: 40"></label><p class="note" id="snote" style="margin:-6px 0 20px"></p>
+<p class="note" id="snote" style="margin:-6px 0 20px"></p>
 <p style="font-weight:500;margin:0 0 6px">لين متى يقدر الزبون يلغي أو يغير موعده؟</p>
 <div class="chips three" id="can"><button data-h="1">قبله بساعة</button><button data-h="2">قبله بساعتين</button><button data-h="24">قبله بيوم</button></div><p class="note" style="margin:-6px 0 20px">بعدها لازم يكلمك.</p>
 </div>
@@ -482,6 +490,7 @@ dialog h2{margin-bottom:14px}
 <label>اسم الزبون<input id="name" autocomplete="off" maxlength="60"></label>
 <label>رقم الجوال<input id="phone" type="tel" dir="ltr" autocomplete="off" placeholder="05XXXXXXXX"></label>
 <div class="two"><label>اليوم<input id="date" type="date"></label><label>الوقت<input id="time" type="time"></label></div>
+<label id="msb">الخدمة<select id="msv"></select></label>
 <label>المدة<select id="mins"></select></label>
 <p class="err" id="err" role="alert" hidden></p>
 <div class="row"><button class="main">حفظ</button><button type="button" id="cancel">إلغاء</button></div>
@@ -568,21 +577,21 @@ const intl=s=>{let p=digits(s).replace(/^\+|^00/,'');if(/^05\d{8}$/.test(p))p='9
 const TPL='السلام عليكم [الاسم]، نذكرك بموعد الحلاقة [اليوم] الساعة [الوقت]. بتقدر تجي؟ رد علينا بنعم أو لا.';
 let items=[],shut=[];
 const ACC=[['#cfae45','ملكي'],['#ffffff','أبيض'],['#d4a64a','ذهبي'],['#e23b48','أحمر'],['#2f6df6','أزرق'],['#1f9d63','أخضر'],['#8a5a3c','بني']];
-const DUR={30:'نص ساعة',60:'ساعة',120:'ساعتين',180:'3 ساعات'},toMin=t=>t.slice(0,2)*60+ +t.slice(3),toTime=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const DUR={15:'ربع ساعة',30:'نص ساعة',45:'45 دقيقة',60:'ساعة',120:'ساعتين',180:'3 ساعات'},toMin=t=>t.slice(0,2)*60+ +t.slice(3),toTime=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 const at=m=>m===1440?'12:00 بالليل':clock(toTime(m))+' '+half(toTime(m));
-let conf={barber:'',share:null,shop:'',tpl:TPL,from:10,to:23,durs:[30],prices:{},pg:{bio:'',logo:'',cover:'',gallery:[],accent:'#ffffff',theme:'dark',insta:'',map_url:''},id:'',slug:''},screen='auth',view='next',edit=null,cur=null,warned='',undo=null,timer;
+let conf={barber:'',share:null,shop:'',tpl:TPL,from:10,to:23,durs:[30],prices:{},pg:{bio:'',logo:'',cover:'',gallery:[],accent:'#ffffff',theme:'dark',insta:'',map_url:'',layout:'menu'},svc:[],id:'',slug:''},screen='auth',view='next',edit=null,cur=null,warned='',undo=null,timer;
 const URL_='https://vobppjsfwcrtxrqjiqir.supabase.co',KEY='sb_publishable_mtZmhQ2n1NIz2NdVMZh_QA_SHsmJ15I';
 let step=1,more='',ses=null,known=null,busy=0,refreshing=null;
 try{ses=JSON.parse(localStorage.getItem('barber-ses'))}catch{}
 // Guest: the same app over a small store on this phone, with example bookings. Nothing is sent anywhere.
 let G=null;const GK='ustavu-guest',gsave=()=>{try{localStorage.setItem(GK,JSON.stringify(G))}catch{}},gread=()=>{try{return JSON.parse(localStorage.getItem(GK))}catch{return null}};
 function gnew(){const n=new Date().getHours(),h=Math.max(12,Math.min(n+1,19)),A=(k,name,d,t,mins,status)=>({id:'ex'+k,name,phone:'',day:day(d),start:toTime(t*60)+':00',mins,status,source:'web',by_shop:false,missed:false,price:null,guest:''});
-  return{on:true,shop:{id:'guest',slug:'',code:'',barber:'',name:'',share:null,cancel_h:2,notify:{},wallet:{},tpl:TPL,open_h:10,close_h:23,durations:[30],prices:{},bio:'',logo:'',cover:'',gallery:[],accent:'#cfae45',theme:'dark',insta:'',map_url:''},bl:[],
+  return{on:true,shop:{id:'guest',slug:'',code:'',barber:'',name:'',share:null,cancel_h:2,notify:{},wallet:{},tpl:TPL,open_h:10,close_h:23,durations:[30],prices:{},services:[],layout:'menu',bio:'',logo:'',cover:'',gallery:[],accent:'#cfae45',theme:'dark',insta:'',map_url:''},bl:[],
     ap:[A(1,'خالد',0,h-1.5,30,'ok'),A(2,'سعد',0,h,30,'ok'),A(3,'فهد',0,h+1,60,'sent'),A(4,'ماجد',0,h+2.5,30,'new'),A(5,'عبدالرحمن',1,17,30,'new'),A(6,'تركي',1,18.5,30,'ok'),A(7,'ناصر',3,20,30,'ok'),...[['سلطان',-65,-51,-37,-23],['أبو سعود',-98,-68,-38],['خالد',-42,-28,-14],['ماجد',-20],['فهد',-50,-29,-8]].flatMap(([n,...d],i)=>d.map((k,j)=>A(`h${i}${j}`,n,k,17+i%3,30,'ok')))]}}
 function local(path,method,body){const t=path.split('?')[0],id=/[?&]id=eq\.([^&]+)/.exec(path)?.[1],key=t==='appointments'?'ap':'bl';let out;
   if(t==='shops'){if(method==='PATCH')Object.assign(G.shop,body);out=[G.shop]}
   else if(method==='GET')out=G[key];
-  else if(method==='POST'){const a={id:'g'+Date.now()+Math.random().toString(36).slice(2,6),...(key==='ap'?{status:'new',source:'app',by_shop:false,missed:false,price:null,guest:''}:{}),...body};if(key==='ap'&&a.start.length===5)a.start+=':00';G[key].push(a);out=[a]}
+  else if(method==='POST'){const a={id:'g'+Date.now()+Math.random().toString(36).slice(2,6),...(key==='ap'?{status:'new',source:'app',by_shop:false,missed:false,price:null,guest:''}:{}),...body};if(key==='ap'&&a.start.length===5)a.start+=':00';if(a.service)a.price=G.shop.services?.find(s=>s.n===a.service)?.p??null;G[key].push(a);out=[a]}
   else if(method==='PATCH'){out=G[key].filter(a=>a.id===id);out.forEach(a=>{Object.assign(a,body);if(a.start?.length===5)a.start+=':00'})}
   else{out=G[key].filter(a=>a.id===id);G[key]=G[key].filter(a=>a.id!==id)}
   if(method!=='GET')gsave();return JSON.parse(JSON.stringify(out))}
@@ -592,7 +601,7 @@ const take=j=>(G=null)||setSes({a:j.access_token,r:j.refresh_token,x:Date.now()+
 async function fresh(){if(ses.x>Date.now())return;refreshing??=post('token?grant_type=refresh_token',{refresh_token:ses.r}).then(take).finally(()=>refreshing=null);
   try{await refreshing}catch(e){if(e.status>=400&&e.status<500)leave();throw e}}
 async function api(path,method='GET',body){if(G)return local(path,method,body);await fresh();const q=await fetch(URL_+'/rest/v1/'+path,{method,headers:{apikey:KEY,Authorization:'Bearer '+ses.a,'Content-Type':'application/json',Prefer:'return=representation'},body:body&&JSON.stringify(body)});if(!q.ok)throw Error(q.status);return q.json()}
-const row=a=>({id:a.id,name:a.name,phone:a.phone,date:a.day,time:a.start.slice(0,5),st:a.status,web:a.source==='web',mins:a.mins,mine:a.by_shop,missed:a.missed,price:a.price,token:a.token,guest:a.guest||''});
+const row=a=>({id:a.id,name:a.name,phone:a.phone,date:a.day,time:a.start.slice(0,5),st:a.status,web:a.source==='web',mins:a.mins,mine:a.by_shop,missed:a.missed,price:a.price,token:a.token,guest:a.guest||'',svc:a.service||''});
 const back=new URLSearchParams(location.hash.slice(1));let fromMail='';
 if(back.get('access_token')){setSes({a:back.get('access_token'),r:back.get('refresh_token'),x:Date.now()+((+back.get('expires_in')||3600)-60)*1000});fromMail=back.get('type')||'';history.replaceState(null,'',location.pathname)}
 else if(back.get('error_code')||back.get('error')){fromMail='bad';history.replaceState(null,'',location.pathname)}
@@ -606,14 +615,14 @@ async function sync(){if(!ses||busy)return;if(!G)api('rpc/my_cards','POST',{}).t
 function showUrl(){$('prev').href='/'+conf.slug+'?app'}
 async function enter(){let s=(await api('shops?select=*'))[0];let moved=false;if(!s){s=(await api('shops','POST',{name:'',tpl:TPL}))[0];const g=gread();
     // what he set up as a guest comes with him. The examples stay behind.
-    if(g){const{barber,name,share,cancel_h,tpl,open_h,close_h,durations,prices}=g.shop;try{s=(await api('shops?id=eq.'+s.id,'PATCH',{barber,name,share,cancel_h,tpl,open_h,close_h,durations,prices}))[0]||s;moved=!!(barber||name);
-      for(const a of g.ap.filter(a=>a.id[0]==='g'&&a.status!=='no'&&a.day>=day(0)))await api('appointments','POST',{shop_id:s.id,name:a.name,phone:a.phone,day:a.day,start:a.start,mins:a.mins,status:a.status})}catch{}}}
+    if(g){const{barber,name,share,cancel_h,tpl,open_h,close_h,durations,prices,services=[],layout='menu'}=g.shop;try{s=(await api('shops?id=eq.'+s.id,'PATCH',{barber,name,share,cancel_h,tpl,open_h,close_h,durations,prices,services,layout}))[0]||s;moved=!!(barber||name);
+      for(const a of g.ap.filter(a=>a.id[0]==='g'&&a.status!=='no'&&a.day>=day(0)))await api('appointments','POST',{shop_id:s.id,name:a.name,phone:a.phone,day:a.day,start:a.start,mins:a.mins,status:a.status,service:a.service||''})}catch{}}}
   if(!G){try{localStorage.removeItem(GK)}catch{}
     if(canPush&&Notification.permission==='granted')getSub().then(u=>u&&keepSub(u)).catch(()=>{})}
-  conf={barber:s.barber||'',share:s.share??null,cancel:s.cancel_h||2,shop:s.name,tpl:s.tpl||TPL,from:s.open_h,to:s.close_h,durs:s.durations,prices:s.prices||{},notify:{new:true,off:true,move:true,...s.notify},w:{name:'',line:'',name2:'',line2:'',col:'',btn:'',tel:'',design:'',qr:false,...s.wallet},pg:Object.fromEntries(['bio','logo','cover','gallery','accent','theme','insta','map_url'].map(k=>[k,s[k]])),id:s.id,slug:s.slug,code:s.code};
+  conf={barber:s.barber||'',share:s.share??null,cancel:s.cancel_h||2,shop:s.name,tpl:s.tpl||TPL,from:s.open_h,to:s.close_h,durs:s.durations,prices:s.prices||{},notify:{new:true,off:true,move:true,...s.notify},w:{name:'',line:'',name2:'',line2:'',col:'',btn:'',tel:'',design:'',qr:false,...s.wallet},pg:Object.fromEntries(['bio','logo','cover','gallery','accent','theme','insta','map_url'].map(k=>[k,s[k]]).concat([['layout',s.layout||'menu']])),svc:Array.isArray(s.services)?s.services:[],id:s.id,slug:s.slug,code:s.code};
   $('bname').value=conf.barber;$('sname').value=conf.shop;$('tpl').value=conf.tpl;$('from').value=conf.from;$('to').value=conf.to;
-  fillPrices();fillShare();fillCan();showUrl();
-  if(screen==='auth'||screen==='newpw'){screen=location.hash==='#link'?'link':'home';let want='';try{want=sessionStorage.getItem('ustavu-want')||'';if(!G)sessionStorage.removeItem('ustavu-want')}catch{}if((want==='link'||want==='wcard')&&!G)screen=want;if(!G&&!called()&&!skipped()){screen='start';step=1;fillStart()}};if(location.hash)history.replaceState(null,'',location.pathname);draw();const p=fee()||Math.max(0,...Object.values(conf.prices).map(Number));if(p&&Object.keys(DUR).some(k=>+conf.prices[k]!==p)){conf={...conf,prices:same(p)};fillPrices();saveShop({prices:conf.prices})}
+  fillShare();fillCan();showUrl();
+  if(screen==='auth'||screen==='newpw'){screen=location.hash==='#link'?'link':'home';let want='';try{want=sessionStorage.getItem('ustavu-want')||'';if(!G)sessionStorage.removeItem('ustavu-want')}catch{}if((want==='link'||want==='wcard')&&!G)screen=want;if(!G&&!called()&&!skipped()){screen='start';step=1;fillStart()}};if(location.hash)history.replaceState(null,'',location.pathname);draw();const p=fee()||Math.max(0,...Object.values(conf.prices).map(Number));if(p&&Object.keys(DUR).some(k=>+conf.prices[k]!==p)){conf={...conf,prices:same(p)};saveShop({prices:conf.prices})}
   await sync();if(moved)toast('نقلنا إعداداتك لحسابك')}
 const bad=()=>toast('ما انحفظ. شيك على النت وجرب مرة ثانية.');
 async function write(f){busy++;try{return await f()}catch{bad();return null}finally{busy--;sync().catch(()=>{})}}
@@ -627,22 +636,22 @@ for(const n of['touchend','touchcancel'])document.addEventListener(n,e=>{if(!e.t
 const mustWait=()=>{const n=performance.now();if(n-touched>4000&&n>movingTill)return false;clearTimeout(owed);owed=setTimeout(draw,360);return true};
 function draw(){
   if(mustWait())return;
-  const base=screen==='set'?under:screen,open=screen==='set',pan=base==='stats'||base==='card';
-  for(const s of['auth','newpw','start','home','book','stats','card','link','page','wal','mine','wcard'])$(s).hidden=s!==base&&!(pan&&s==='mine');$('pan').hidden=$('pveil').hidden=!pan;$('pan').inert=open;$('set').hidden=$('veil').hidden=!open;document.querySelector('main').inert=document.querySelector('nav').inert=open||pan||!$('tour').hidden;
+  const base=screen==='set'?under:screen,open=screen==='set',pan=['stats','card','svc'].includes(base);
+  for(const s of['auth','newpw','start','home','book','stats','card','svc','link','page','wal','mine','wcard'])$(s).hidden=s!==base&&!(pan&&s==='mine');$('pan').hidden=$('pveil').hidden=!pan;$('pan').inert=open;$('set').hidden=$('veil').hidden=!open;document.querySelector('main').inert=document.querySelector('nav').inert=open||pan||!$('tour').hidden;
   document.querySelector('nav').hidden=['auth','newpw','start','page','wal'].includes(base);
-  all('nav button').forEach(b=>b.dataset.s===({page:'link',wal:'wcard',stats:'mine',card:'mine'}[base]||base)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  all('nav button').forEach(b=>b.dataset.s===({page:'link',wal:'wcard',stats:'mine',card:'mine',svc:'mine'}[base]||base)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   all('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
   const live=items.filter(x=>x.st!=='no').sort(by);
   const hd=hday<day(0)?day(0):hday;$('shop').textContent=(new Date().getHours()<12?'صباح الخير':'مساء الخير')+(called()?`، ${called()}`:'');$('today').textContent=fmt(hd,{weekday:'long',day:'numeric',month:'long'}).replace(/ (?=\d)/,'، ').replace('،،','،');if(base==='home')drawDay(live);
   const pic=p=>p?`url("${URL_}/storage/v1/object/public/shop/${encodeURI(p)}")`:'';
   for(const n of[1,2,3])$('s'+n).hidden=step!==n;$('sstep').textContent=`خطوة ${step} من 3`;$('onext').textContent=step===3?'وريني الباركود':'التالي';if(screen==='link')poster();$('linkin').classList.toggle('locked',!!G);$('qsign').hidden=$('gb').hidden=!G;$('qp').textContent=G?'سجل حسابك وينفتح القفل، ويطلع لك باركود خاص فيك.':'صوره واحجز موعدك';$('out').textContent=G?'سجل حسابك':'تسجيل خروج';$('out').className=G?'main':'';$('del').hidden=!!G;
   $('acc').innerHTML=ACC.map(([c,n])=>`<button data-c="${c}" style="background:${c}" aria-label="${n}" aria-pressed="${c===conf.pg.accent}"></button>`).join('')+`<input type="color" id="cc" value="${conf.pg.accent}" aria-label="لون ثاني من اختيارك">`;
+  $('lay').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===conf.pg.layout));
   $('thm').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===conf.pg.theme));
-  $('durs').innerHTML=Object.keys(DUR).map(k=>`<button data-m="${k}" aria-pressed="${conf.durs.includes(+k)}">${DUR[k]}</button>`).join('');
   if(base==='book')drawBook(live);
   $('me').style.backgroundImage=pic(conf.pg.logo);$('me').textContent=conf.pg.logo?'':[...called()][0]||'U';
   for(const d of all('#set [data-sub]'))d.hidden=d.dataset.sub!==sub;$('sx').hidden=!!sub&&sub!=='time';$('sb').hidden=!sub||sub==='time';$('stt').textContent=document.querySelector(`#set [data-sub="${sub}"] h1`).textContent;
-  if(base==='stats')drawStats();if(base==='card')drawClients();if(base==='page')paintPage();if(base==='mine'||pan){drawMine();drawFind()}if(base==='wcard'||base==='wal')drawCard(base==='wal');if(base==='wcard')drawNum();if((base==='link'||base==='wcard')&&!G&&conf.id)packArt();
+  if(base==='stats')drawStats();if(base==='card')drawClients();if(base==='svc')drawSvc();if(base==='page')paintPage();if(base==='mine'||pan){drawMine();drawFind()}if(base==='wcard'||base==='wal')drawCard(base==='wal');if(base==='wcard')drawNum();if((base==='link'||base==='wcard')&&!G&&conf.id)packArt();
 }
 // One tap to call, for today's and coming bookings.
 const ring=x=>{const p=intl(x.phone);return p&&x.date>=day(0)?`<a class="call" href="tel:+${p}" aria-label="اتصل على ${esc(x.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.600 10.800a15 15 0 0 0 6.600 6.600l2.200-2.200a1 1 0 0 1 1-.250 11.400 11.400 0 0 0 3.600.570 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1 11.400 11.400 0 0 0 .570 3.600 1 1 0 0 1-.250 1z"/></svg></a>`:''};
@@ -654,7 +663,7 @@ const bWhen=x=>{const t=clock(x.time)+' '+half(x.time);if(x.date===day(0))return
 function drawBook(live){const past=view==='past',l=past?live.filter(ended).reverse():live.filter(x=>!ended(x)),first=l.find(x=>!gone(x))||l[0],up=more||(past?'':first?.id),n=toMin(new Date().toTimeString().slice(0,5)),
   st=x=>x.missed?'ما جا':gone(x)?(ended(x)?'خلص الموعد':'عندك الحين'):x.st==='ok'?'أكد الحضور ✓':(names[x.st]||'')+(x.st==='new'&&x.guest==='moved'?'، غيّر وقته بنفسه':'');
   const card=(x,i)=>{const o=x.id===up,g=gone(x),p=intl(x.phone);return `<article class="bk${o?' up':''}" style="--k:${Math.min(i,6)}" data-id="${esc(x.id)}"><button class="bh" aria-expanded="${o}"><b>${esc(x.name)}</b><span${x.missed?' class="x"':''}>${x.missed?'ما جا، ':''}${esc(bWhen(x))}</span></button><div class="bb"><div>
-<p>${esc(when(x.date))}، ${DUR[x.mins]||''}${x.web?'، حجز بنفسه':''}${onCard.has(x.id)?'<svg class="oc" viewBox="0 0 24 24" role="img" aria-label="عنده البطاقة"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.500h5a4 4 0 0 0 8 0h5"/></svg>':''}</p><p><bdi dir="ltr">${esc(x.phone)||(G?'مثال':'')}</bdi></p>
+${x.svc?`<p style="font-weight:700">${esc(x.svc)}${x.price>0?'، '+sar(x.price):''}</p>`:''}<p>${esc(when(x.date))}، ${DUR[x.mins]||''}${x.web?'، حجز بنفسه':''}${onCard.has(x.id)?'<svg class="oc" viewBox="0 0 24 24" role="img" aria-label="عنده البطاقة"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.500h5a4 4 0 0 0 8 0h5"/></svg>':''}</p><p><bdi dir="ltr">${esc(x.phone)||(G?'مثال':'')}</bdi></p>
 <div class="bs"><span>${st(x)}</span>${!g&&x.st!=='new'?'<button data-a="remind">أعد التذكير</button>':''}</div>
 ${g?'':x.st==='new'?'<div class="ba"><button class="dk" data-a="remind">ذكّره</button></div>':x.st==='sent'?'<div class="ba"><button class="dk" data-a="ok">أكد الحضور</button></div>':''}
 <div class="ba">${g?`<button data-a="${x.missed?'came':'miss'}">${x.missed?'لا، جا':'ما جا'}</button>`:''}${p&&!ended(x)?`<a class="go${!g&&x.st==='ok'?' dk':''}" href="tel:+${p}">اتصال</a>`:''}<button data-a="edit">تعديل</button><button data-a="cancel">إلغاء</button></div></div></div></article>`};
@@ -663,7 +672,7 @@ ${g?'':x.st==='new'?'<div class="ba"><button class="dk" data-a="remind">ذكّر
     +(l.length?`<div>${l.slice(0,past?oldN:1e4).map(card).join('')}</div>`:`<p class="empty">${past?'ما فيه مواعيد راحت للحين.':'ما عندك مواعيد جاية. اضغط "موعد جديد" وأضف أول واحد.'}</p>`)
     +(past&&l.length>oldN?'<button data-old style="width:100%;margin-top:16px">شوف الأقدم</button>':'')
     +(locks.length?`<div class="bl">${locks.map(b=>`<div class="bn"><span>${esc(when(b.day))}، ${isFull(b)?'مقفل كامل':`مقفل من ${at(b.from_min)} إلى ${at(b.to_min)}`}</span><button data-open="${esc(b.id)}">افتحه</button></div>`).join('')}</div>`:'')}
-const HR=64;let hday=day(0),slot=null,early=false;
+let HR=64;let hday=day(0),slot=null,early=false;
 const isFull=b=>b.from_min===0&&b.to_min===1440;
 function drawDay(live){
   if(hday<day(0)||hday>day(6))hday=day(0);
@@ -674,6 +683,7 @@ function drawDay(live){
   // Today opens at the hour before now. What is over waits behind one line, so the day stays calm.
   const o0=Math.min(conf.from,...l.map(x=>Math.floor(x.a/60))),h1=Math.max(conf.to,...l.map(x=>Math.ceil(x.z/60))),cut=nowOn?Math.min(h1-1,Math.floor(n/60)-(n%60<30?1:0)):0,over=l.filter(x=>x.z<=cut*60).length,h0=early||cut<=o0?o0:Math.min(cut,...l.filter(x=>x.z>cut*60).map(x=>Math.floor(x.a/60)));
   $('past').hidden=!nowOn||cut<=o0;$('past').textContent=early?'أخفِ اللي راح من اليوم':over?`خلص ${count(over,'موعد واحد','موعدين','مواعيد','موعد')}. شوف أول اليوم`:'شوف أول اليوم';
+  HR=l.some(x=>x.mins<30)?108:64;$('cal').style.setProperty('--hr',HR+'px'); // a quarter of an hour needs room for a name
   const y=m=>(m-h0*60)/60*HR,sh=h=>`${h%12||12} ${h%24<12?'ص':'م'}`;
   // Appointments that overlap share the width.
   let grp=[],end=-1;const close=()=>{const n=Math.max(0,...grp.map(x=>x.c+1));grp.forEach(x=>x.n=n);grp=[]};
@@ -681,7 +691,7 @@ function drawDay(live){
   const W='(100% - 52px)',box=(a,z)=>`top:${y(a)+2}px;height:${y(z)-y(a)-3}px;`,line=nowOn&&n>=h0*60&&n<=h1*60,near=h=>line&&Math.abs(h*60-n)<18;
   $('cal').innerHTML=[...Array(h1-h0).keys()].map(k=>`<button class="hr" data-h="${h0+k}" aria-label="${hour(h0+k)}، أضف موعد أو اقفل الوقت"><span>${near(h0+k)?'':sh(h0+k)}</span></button>`).join('')+`<div class="hr end"><span>${near(h1)?'':sh(h1)}</span></div>`
     +shut.filter(b=>b.day===hday&&b.to_min>h0*60&&b.from_min<h1*60).map(b=>`<div class="off" style="${box(Math.max(b.from_min,h0*60),Math.min(b.to_min,h1*60))}inset-inline:52px 0"><span>مقفل</span><button data-open="${esc(b.id)}">افتحه</button></div>`).join('')
-    +vis.map(x=>`<button class="ev ${gone(x)?'old':x.st}${x.missed?' miss':''}${x.n>1?' slim':''}${x.mins>30?' tall':''}" data-ev="${esc(x.id)}" style="${box(Math.max(x.a,h0*60),x.z)}inset-inline-start:calc(52px + ${W}*${x.c}/${x.n});width:calc(${W}/${x.n} - ${x.n>1?4:0}px)" aria-label="${esc(x.name)}، ${clock(x.time)} ${half(x.time)}"><span><b>${esc(x.name)}</b>${x.mins>30?`<time>${clock(x.time)} - ${clock(toTime(x.z%1440))}</time>`:''}</span><small>${x.missed?'ما جا':gone(x)?(nowOn&&x.z>n?'عندك الحين':'خلص'):x.st==='ok'?'أكد':x.st==='sent'?'ننتظر رده':'ما انرسل تذكير'}</small></button>`).join('')
+    +vis.map(x=>`<button class="ev ${gone(x)?'old':x.st}${x.missed?' miss':''}${x.n>1?' slim':''}${x.mins>45?' tall':''}" data-ev="${esc(x.id)}" style="${box(Math.max(x.a,h0*60),x.z)}inset-inline-start:calc(52px + ${W}*${x.c}/${x.n});width:calc(${W}/${x.n} - ${x.n>1?4:0}px)" aria-label="${esc(x.name)}، ${clock(x.time)} ${half(x.time)}"><span><b>${esc(x.name)}</b>${x.mins>30?`<time>${clock(x.time)} - ${clock(toTime(x.z%1440))}${x.svc?'، '+esc(x.svc):''}</time>`:''}</span><small>${x.missed?'ما جا':gone(x)?(nowOn&&x.z>n?'عندك الحين':'خلص'):x.st==='ok'?'أكد':x.st==='sent'?'ننتظر رده':'ما انرسل تذكير'}</small></button>`).join('')
     +(line?`<div class="now" style="top:${y(n)}px"><span>${clock(toTime(n))}</span></div>`:'');
 }
 function drawNext(x,n){$('next').hidden=!x;if(!x)return;const m=Math.round((new Date(x.date)-new Date(day(0)))/864e5)*1440+toMin(x.time)-n,H=Math.floor(m/60),M=m%60;
@@ -721,12 +731,14 @@ let stm='money';
 function days(n){const pay=conf.share===0,d=[...Array(n).keys()].map(i=>day(i-n+1)),v=Object.fromEntries(d.map(k=>[k,0]));for(const x of items)if(x.st!=='no'&&!x.missed&&gone(x)&&x.date in v)v[x.date]+=pay?1:val(x);return d.map(k=>[k,v[k]])}
 const dayBars=n=>{const l=days(n),mx=Math.max(...l.map(x=>x[1]));return mx?`<div class="mb${n>7?' thin':''}" aria-hidden="true">${l.map(([,v])=>`<i class="${v?'':'z'}" style="height:${Math.round(v/mx*100)}%"></i>`).join('')}</div>${n>7?'':`<div class="ml" aria-hidden="true">${l.map(([d],i)=>`<span>${i===n-1?'اليوم':fmt(d,{weekday:'long'}).replace(/^ال/,'')}</span>`).join('')}</div>`}`:''};
 const ARR='<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
-function drawMine(){const pay=conf.share===0,cur=days(7).reduce((a,x)=>a+x[1],0),old=days(14).slice(0,7).reduce((a,x)=>a+x[1],0),m=Math.round(cur),o=Math.round(old),priced=pay||fee()>0||m>0,df=Math.abs(m-o),un=pay?'':' ريال';
-  $('mrev').innerHTML=`<span>${pay?'حلاقاتك آخر 7 أيام':'دخلك آخر 7 أيام'}${ARR}</span>`+(priced?`<b>${m.toLocaleString('en-US')} <small>${pay?'حلاقة':'ريال'}</small></b><em>${!o?(m?'':'يطلع هنا أول ما يخلص موعد.'):df?`${m>o?'أكثر':'أقل'} من الأسبوع اللي قبله بـ ${df.toLocaleString('en-US')}${un}`:'نفس الأسبوع اللي قبله'}</em>${dayBars(7)}`:'<em>حط سعر الحلاقة ويطلع لك دخلك هنا.</em>');
+function drawMine(){const pay=conf.share===0,cur=days(7).reduce((a,x)=>a+x[1],0),old=days(14).slice(0,7).reduce((a,x)=>a+x[1],0),m=Math.round(cur),o=Math.round(old),priced=pay||fee()>0||m>0||conf.svc.some(x=>x.p>0),df=Math.abs(m-o),un=pay?'':' ريال';
+  $('mrev').innerHTML=`<span>${pay?'حلاقاتك آخر 7 أيام':'دخلك آخر 7 أيام'}${ARR}</span>`+(priced?`<b>${m.toLocaleString('en-US')} <small>${pay?'حلاقة':'ريال'}</small></b><em>${!o?(m?'':'يطلع هنا أول ما يخلص موعد.'):df?`${m>o?'أكثر':'أقل'} من الأسبوع اللي قبله بـ ${df.toLocaleString('en-US')}${un}`:'نفس الأسبوع اللي قبله'}</em>${dayBars(7)}`:'<em>أضف خدماتك وأسعارها ويطلع لك دخلك هنا.</em>');
   const c=clients(),late=c.filter(x=>x.late).length,rec=items.filter(x=>x.st!=='no'&&x.date>day(-60)&&x.date<=day(0)),w={};for(const x of rec){const k=fmt(x.date,{weekday:'long'});w[k]=(w[k]||0)+1}const top=Object.entries(w).sort((a,b)=>b[1]-a[1])[0];
-  const L=[['clients','زبائني',late?`<small class="hot">${late===1?'زبون واحد تأخر عن عادته':late===2?'زبونين تأخروا عن عادتهم':count(late,'','','زبائن','زبون')+' تأخروا عن عادتهم'}</small>`:`<small>${c.length?count(c.length,'زبون واحد','زبونين','زبائن','زبون'):'يطلعون هنا أول ما يحجزون'}</small>`,'<circle cx="9" cy="8.300" r="3.600"/><path d="M2.700 19.500c.4-3.700 3-5.700 6.300-5.700s5.900 2 6.300 5.700M15.500 5a3.500 3.500 0 0 1 0 6.600M17.800 14.300c2 .7 3.300 2.500 3.500 5.200"/>'],
+  const ps=conf.svc.map(x=>x.p).filter(p=>p>0),lo=Math.min(...ps),hi=Math.max(...ps);
+  const L=[['svc','خدماتي',conf.svc.length?`<small>${count(conf.svc.length,'خدمة وحدة','خدمتين','خدمات','خدمة')}${ps.length?`، ${lo===hi?sar(lo):`من ${lo.toLocaleString('en-US')} إلى ${sar(hi)}`}`:''}</small>`:`<small class="hot">أضف خدماتك عشان زبائنك يختارون منها</small>`,'<circle cx="6.500" cy="6.500" r="2.700"/><circle cx="6.500" cy="17.500" r="2.700"/><path d="M8.700 8.200 20 18M8.700 15.800 20 6"/>'],
+    ['clients','زبائني',late?`<small class="hot">${late===1?'زبون واحد تأخر عن عادته':late===2?'زبونين تأخروا عن عادتهم':count(late,'','','زبائن','زبون')+' تأخروا عن عادتهم'}</small>`:`<small>${c.length?count(c.length,'زبون واحد','زبونين','زبائن','زبون'):'يطلعون هنا أول ما يحجزون'}</small>`,'<circle cx="9" cy="8.300" r="3.600"/><path d="M2.700 19.500c.4-3.700 3-5.700 6.300-5.700s5.900 2 6.300 5.700M15.500 5a3.500 3.500 0 0 1 0 6.600M17.800 14.300c2 .7 3.300 2.500 3.500 5.200"/>'],
     ['stats','الإحصائيات',`<small>${rec.length>=10?`أزحم يوم عندك ${top[0]}`:'متى تزحم، ومين أكثر زبائنك زيارة'}</small>`,'<path d="M5 20v-6M12 20V4M19 20V9.500"/>'],
-    ['time','المواعيد والسعر',`<small>من ${hour(conf.from)} إلى ${hour(conf.to)}${fee()?`، ${sar(fee())}`:''}</small>`,'<circle cx="12" cy="12" r="8.300"/><path d="M12 7.300V12l3.200 2"/>']];
+    ['time','المواعيد',`<small>من ${hour(conf.from)} إلى ${hour(conf.to)}</small>`,'<circle cx="12" cy="12" r="8.300"/><path d="M12 7.300V12l3.200 2"/>']];
   $('mls').innerHTML=L.map(([k,t,x,i])=>`<button data-to="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${i}</svg><span><b>${t}</b>${x}</span>${ARR}</button>`).join('')}
 // Search in My shop: customers by name or number, then their bookings, the coming ones first. Each letter stays one letter, so the found part can be colored.
 const plain=t=>t.toLowerCase().replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
@@ -739,12 +751,31 @@ function drawFind(){const q=plain($('mq').value.trim()),on=!!q;$('mres').hidden=
     +(b.length?'<h2>مواعيد</h2>'+b.slice(0,12).map(x=>rw(`data-fb="${esc(x.id)}"`,x.name,`${esc(when(x.date))} ${clock(x.time)} ${half(x.time)}${x.missed?'، ما جا':ended(x)?'، خلص':gone(x)?'، عندك الحين':''}`)).join(''):'')}
 $('mq').oninput=drawFind;$('mq').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 $('mres').onclick=e=>{const c=e.target.closest('[data-fc]'),b=e.target.closest('[data-fb]');if(b)return openEv(b.dataset.fb);if(!c)return;cQ=$('cq').value='';cAll=false;cSel=c.dataset.fc;openPan('card')};
-$('mine').onclick=e=>{const k=e.target.closest('[data-to]')?.dataset.to;if(!k)return;if(k==='time'){openSet('time');return}if(k==='clients'){cSel=cQ=$('cq').value='';cAll=false;return openPan('card')}stm=k;openPan('stats')};
+$('mine').onclick=e=>{const k=e.target.closest('[data-to]')?.dataset.to;if(!k)return;if(k==='time'){openSet('time');return}if(k==='svc'){sEd=null;return openPan('svc')}if(k==='clients'){cSel=cQ=$('cq').value='';cAll=false;return openPan('card')}stm=k;openPan('stats')};
+// His services: a list, and one form for adding or changing. sEd is the open one, with an empty id while it is new.
+let sEd=null;const IDEAS=[['حلاقة',30],['لحية',15],['حلاقة ولحية',45],['صبغة',60]];
+function drawSvc(){$('slist').hidden=!!sEd;$('sone').hidden=!sEd;
+  if(sEd){$('svh').textContent=sEd.id?'تعديل الخدمة':'خدمة جديدة';$('svdel').hidden=!sEd.id;$('svm').innerHTML=Object.keys(DUR).map(m=>`<button type="button" data-m="${m}" aria-pressed="${+m===sEd.m}">${DUR[m]}</button>`).join('');return}
+  $('srows').innerHTML=conf.svc.map(x=>`<button data-id="${esc(x.id)}"><span><b>${esc(x.n)}</b><small>${DUR[x.m]||''}</small></span>${x.p>0?`<em>${x.p.toLocaleString('en-US')} <small>ريال</small></em>`:''}${ARR}</button>`).join('');
+  $('snew').hidden=conf.svc.length>=20;const left=IDEAS.filter(([n])=>!conf.svc.some(x=>x.n===n));
+  $('sidea').innerHTML=conf.svc.length<4&&left.length?`<h2>${conf.svc.length?'أو اختر من هذي':'ابدأ بوحدة من هذي'}</h2>`+left.map(([n,m])=>`<button data-idea="${n}"><span><b>${n}</b><small>${DUR[m]}</small></span><i>+ أضف</i></button>`).join(''):''}
+function editSvc(x){sEd={...x};$('svn').value=x.n;$('svp').value=x.p>0?x.p:'';$('sverr').hidden=true;draw();$('pan').scrollTop=0}
+const backSvc=()=>{document.activeElement?.blur();sEd=null;draw();$('pan').scrollTop=0},setSvc=l=>{conf={...conf,svc:l};return saveShop({services:l})};
+$('srows').onclick=e=>{const x=conf.svc.find(x=>x.id===e.target.closest('[data-id]')?.dataset.id);if(x)editSvc(x)};
+$('snew').onclick=()=>editSvc({id:'',n:'',m:30,p:null});
+$('sidea').onclick=e=>{const b=e.target.closest('[data-idea]');if(b){const[n,m]=IDEAS.find(i=>i[0]===b.dataset.idea);editSvc({id:'',n,m,p:n==='حلاقة'&&fee()||null})}};
+$('svm').onclick=e=>{const b=e.target.closest('[data-m]');if(b){sEd.m=+b.dataset.m;draw()}};$('svback').onclick=backSvc;
+$('svp').oninput=()=>{$('svp').value=digits($('svp').value).replace(/\D/g,'').slice(0,5)};
+$('sone').onsubmit=async e=>{e.preventDefault();const no=t=>{$('sverr').textContent=t;$('sverr').hidden=false},n=$('svn').value.trim().replace(/\s+/g,' '),p=+$('svp').value||null;if(!n)return no('اكتب اسم الخدمة');
+  if(conf.svc.some(x=>x.n===n&&x.id!==sEd.id))return no('عندك خدمة بنفس الاسم');if(sEd.m>(conf.to-conf.from)*60)return no('المدة أطول من وقت دوامك');
+  const old=conf.svc,x={id:sEd.id||Date.now().toString(36)+Math.random().toString(36).slice(2,5),n,m:sEd.m,p},b=$('sone').querySelector('.main');b.disabled=true;
+  const ok=await setSvc(sEd.id?old.map(y=>y.id===x.id?x:y):[...old,x]);b.disabled=false;if(!ok){conf={...conf,svc:old};return no('ما انحفظ. شيك على النت وجرب مرة ثانية.')}backSvc();toast('انحفظت '+n)};
+$('svdel').onclick=()=>{const old=conf.svc,n=sEd.n;setSvc(old.filter(y=>y.id!==sEd.id)).then(ok=>{if(!ok){conf={...conf,svc:old};draw()}});backSvc();toast('انحذفت '+n,()=>{setSvc(old);draw()})};
 // Money, customers and statistics rise from below, and My shop stays behind them where he left it.
 let pback=null;
 function openPan(s){pback=document.activeElement;screen=s;$('toast').hidden=true;for(const i of['pan','pveil'])$(i).classList.remove('bye');$('pan').style.cssText=$('pveil').style.cssText='';draw();$('pan').scrollTop=0;$('pan').focus({preventScroll:true})}
-function closePan(){if(screen!=='stats'&&screen!=='card'||$('pan').classList.contains('bye'))return;document.activeElement?.blur();for(const i of['pan','pveil'])$(i).classList.add('bye');
-  setTimeout(()=>{for(const i of['pan','pveil'])$(i).classList.remove('bye');$('pan').style.cssText=$('pveil').style.cssText='';if(screen==='stats'||screen==='card'){screen='mine';draw();pback?.isConnected&&pback.focus({preventScroll:true})}},300)}
+function closePan(){if(!['stats','card','svc'].includes(screen)||$('pan').classList.contains('bye'))return;document.activeElement?.blur();for(const i of['pan','pveil'])$(i).classList.add('bye');
+  setTimeout(()=>{for(const i of['pan','pveil'])$(i).classList.remove('bye');$('pan').style.cssText=$('pveil').style.cssText='';if(['stats','card','svc'].includes(screen)){screen='mine';draw();pback?.isConnected&&pback.focus({preventScroll:true})}},300)}
 $('pveil').onclick=closePan;document.addEventListener('click',e=>{if(e.target.closest('[data-mine]'))closePan()});
 // The card page: how it looks, how many have it, and who was reminded on it.
 let cCount=0,cLog=[];
@@ -757,7 +788,7 @@ function drawStats(){
   const live=items.filter(x=>x.st!=='no'),past=live.filter(gone),done=past.filter(x=>!x.missed),inn=(x,a,b)=>x.date>day(a)&&x.date<=day(b);
   const cur=done.filter(x=>inn(x,-per,0)),old=done.filter(x=>inn(x,-2*per,-per)),miss=past.filter(x=>x.missed&&inn(x,-per,0)),sum=l=>Math.round(l.reduce((a,x)=>a+val(x),0)),pay=conf.share===0;
   const priced=!pay&&(fee()>0||done.some(x=>x.price>0)),m=sum(cur),pm=sum(old),next=sum(live.filter(x=>!gone(x)&&x.date<=day(7))),span=per===7?'الأسبوع اللي قبله':'الشهر اللي قبله';
-  $('money').innerHTML=pay?`<div class="orb full"><span>${per===7?'آخر 7 أيام':'آخر 30 يوم'}</span><b>${cur.length}</b><small>${cur.length>2&&cur.length<11?'حلاقات':'حلاقة'}</small></div><p class="under">${!old.length?'':cur.length===old.length?`نفس ${span}`:`${cur.length>old.length?'أكثر':'أقل'} من ${span} بـ ${Math.abs(cur.length-old.length)}`}</p>`:priced?`<div class="orb full"><span>دخلك من المواعيد</span><b>${m.toLocaleString('en-US')}</b><small>ريال</small></div><p class="under">${conf.share>0&&conf.share<100?`محسوب على نسبتك ${conf.share}%<br>`:''}${!old.length?'':m===pm?`نفس ${span}`:`${m>pm?'أكثر':'أقل'} من ${span} بـ ${sar(Math.abs(m-pm))}`}${old.length&&next?'<br>':''}${next?`وعندك مواعيد الأسبوع الجاي بـ ${sar(next)}`:''}</p>`:'<div class="orb"><strong>كم تدخل من مواعيدك؟</strong></div><p class="under">حط سعر الحلاقة مرة وحدة، والتطبيق يحسب دخلك لحاله.</p><button class="main" id="toprice" style="width:100%;margin-top:14px">حط السعر</button>';
+  $('money').innerHTML=pay?`<div class="orb full"><span>${per===7?'آخر 7 أيام':'آخر 30 يوم'}</span><b>${cur.length}</b><small>${cur.length>2&&cur.length<11?'حلاقات':'حلاقة'}</small></div><p class="under">${!old.length?'':cur.length===old.length?`نفس ${span}`:`${cur.length>old.length?'أكثر':'أقل'} من ${span} بـ ${Math.abs(cur.length-old.length)}`}</p>`:priced?`<div class="orb full"><span>دخلك من المواعيد</span><b>${m.toLocaleString('en-US')}</b><small>ريال</small></div><p class="under">${conf.share>0&&conf.share<100?`محسوب على نسبتك ${conf.share}%<br>`:''}${!old.length?'':m===pm?`نفس ${span}`:`${m>pm?'أكثر':'أقل'} من ${span} بـ ${sar(Math.abs(m-pm))}`}${old.length&&next?'<br>':''}${next?`وعندك مواعيد الأسبوع الجاي بـ ${sar(next)}`:''}</p>`:'<div class="orb"><strong>كم تدخل من مواعيدك؟</strong></div><p class="under">أضف خدماتك وأسعارها، والتطبيق يحسب دخلك لحاله.</p><button class="main" id="toprice" style="width:100%;margin-top:14px">أضف خدماتك</button>';
   const seen=new Set(cur.map(who)),first={};done.forEach(x=>{const k=who(x);if(!first[k]||x.date<first[k])first[k]=x.date});const back=[...seen].filter(k=>first[k]<=day(-per)||done.filter(x=>who(x)===k).length>1).length;
   $('nums').innerHTML=[pay?[seen.size,'زبون','بدون تكرار']:[cur.length,'حلاقة','المواعيد اللي خلصت'],[seen.size?Math.round(back/seen.size*100)+'%':'0%','رجعوا لك',seen.size?`${back} من ${seen.size} زبون`:'زبائن جوك أكثر من مرة'],[miss.length,'ما جوا',miss.length&&priced?`ضاع عليك ${sar(sum(miss))}`:'اضغط "ما جا" على الموعد'],[items.filter(x=>x.st==='no'&&!x.mine&&inn(x,-per,0)).length,'اعتذروا','زبائن ألغوا موعدهم']].map(([a,b,c])=>`<div${String(a).endsWith('%')?` class="ring" style="--p:${a}"`:''}><b>${a}</b><span>${b}</span><small>${c}</small></div>`).join('');
   const ppl={};done.forEach(x=>{const p=ppl[who(x)]??={k:who(x),n:0,sum:0,last:'',name:''};p.n++;p.sum+=val(x);if(x.date>=p.last){p.last=x.date;p.name=x.name}});
@@ -771,19 +802,18 @@ function drawStats(){
     rec.forEach(x=>{const h=+x.time.slice(0,2);H[h]=(H[h]||0)+1});const mx=Math.max(...D.map(x=>x[1])),mn=Math.min(...D.map(x=>x[1])),hh=+Object.entries(H).sort((a,b)=>b[1]-a[1])[0][0],q=D.filter(x=>x[1]===mn).map(x=>x[0]);
     $('busy').textContent=`أزحم وقت عندك ${D.find(x=>x[1]===mx)[0]}، وأكثر المواعيد حوالي الساعة ${hour(hh)}. ${q.length<=2?`أهدى ${q.length===1?'يوم':'أيامك'}: ${q.join(' و')}.`:''} (آخر شهرين)`;
     $('bars').innerHTML=D.map(([a,b])=>`<div class="${b===mx?'mx':''}"><b>${b}</b><i style="height:${Math.max(3,Math.round(96*b/mx))}px"></i>${a.replace(/^ال/,'')}</div>`).join('')}
+  const sc={};done.filter(x=>x.svc&&x.date>day(-60)).forEach(x=>sc[x.svc]=(sc[x.svc]||0)+1);const ts=Object.entries(sc).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  $('stop').innerHTML=ts.length?`<h2>أكثر خدماتك طلبًا</h2>${ts.map(([n,c])=>`<div class="cv">${esc(n)}<small>${count(c,'مرة','مرتين','مرات','مرة')}</small></div>`).join('')}`:'';
   const best=Object.values(ppl).filter(p=>p.n>1).sort((a,b)=>b.n-a.n||b.sum-a.sum).slice(0,5);
   $('best').innerHTML=best.length?`<div class="people">${best.map(p=>`<div>${ava(p)}<span><b>${esc(p.name)}</b><small>آخر زيارة ${agoT(ago(p.last))}</small></span><span style="flex:none;text-align:left">${count(p.n,'زيارة','زيارتين','زيارات','زيارة')}${Math.round(p.sum)?`<small>${sar(Math.round(p.sum))}</small>`:''}</span></div>`).join('')}</div>`:'<p class="note">يطلعون هنا أول ما يجيك زبون أكثر من مرة.</p>';
 }
 $('per').onclick=e=>{const b=e.target.closest('button');if(b){per=+b.dataset.n;drawStats()}};
-$('money').onclick=e=>{if(e.target.id==='toprice'){openSet('time');$('price').scrollIntoView({block:'center'});$('price').focus({preventScroll:true})}};
-let pt;
-// The price is for one haircut, whatever its length. It is stored under every length so each booking keeps the price of its day.
+$('money').onclick=e=>{if(e.target.id==='toprice'){sEd=null;openPan('svc')}};
+// The one price a barber had before services. It still counts for his bookings that have no service.
 const fee=()=>+conf.prices[conf.durs[0]]||0,same=v=>v?Object.fromEntries(Object.keys(DUR).map(k=>[k,v])):{};
-const fillPrices=()=>{$('price').value=fee()||''};
-$('price').oninput=()=>{const v=digits($('price').value).replace(/\D/g,'').slice(0,5);$('price').value=v;conf={...conf,prices:same(+v)};clearTimeout(pt);pt=setTimeout(()=>saveShop({prices:conf.prices}),700)};
 function fillShare(){const s=conf.share,w=s===0?'pay':s===null||s===100?'all':'part';$('share').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===w));
-  $('pctl').hidden=w!=='part';$('pbox').hidden=w==='pay';if(w==='part'&&document.activeElement!==$('pct'))$('pct').value=s;
-  $('snote').textContent=w==='pay'?'ما نحسب لك فلوس. الإحصائيات تبين لك عدد حلاقاتك وزبائنك.':w==='part'?'نحسب لك نصيبك أنت من كل حلاقة. الزبون ما يشوف هذا.':'نحسب لك دخلك في الإحصائيات. الزبون ما يشوف هذا.'}
+  $('pctl').hidden=w!=='part';if(w==='part'&&document.activeElement!==$('pct'))$('pct').value=s;
+  $('snote').textContent=w==='pay'?'ما نحسب لك فلوس. الإحصائيات تبين لك عدد حلاقاتك وزبائنك.':w==='part'?'نحسب لك نصيبك أنت من سعر كل خدمة. الزبون ما يشوف هذا.':'نحسب لك دخلك في الإحصائيات. الزبون ما يشوف هذا.'}
 const setShare=n=>{conf={...conf,share:n};fillShare();clearTimeout(sht);sht=setTimeout(()=>saveShop({share:conf.share}),500)};let sht;
 $('share').onclick=e=>{const b=e.target.closest('button');if(!b)return;const part=conf.share>0&&conf.share<100;if(b.dataset.w==='part'){if(!part)setShare(50)}else setShare(b.dataset.w==='pay'?0:100)};
 $('pct').oninput=()=>{const v=digits($('pct').value).replace(/\D/g,'').slice(0,3);$('pct').value=v;if(+v>0&&+v<100)setShare(+v)};$('pct').onblur=()=>fillShare();
@@ -796,7 +826,8 @@ function closeSet(){if(screen!=='set'||$('set').classList.contains('bye'))return
 function go(s){if(s==='mine')$('mq').value='';if(s==='book'){view='next';more='';oldN=30}still();pinned=false;fold(false);if(screen==='wal'&&s!=='wal'&&wSaved){if(wDirty()){leaveTo=s;$('pdlg').showModal();return}wSaved=null}if(screen==='page'&&s!=='page'&&pgSaved){if(dirty()){leaveTo=s;$('pdlg').showModal();return}sweep(refs(conf.pg));pgSaved=null}screen=s;$('toast').hidden=true;document.querySelector('main').scrollTop=0;if(s==='home'){hday=day(0);early=false}draw();document.querySelector('main').scrollTop=0}
 function toast(m,old){$('toast').lastElementChild.hidden=!old;$('toast').firstElementChild.textContent=m;undo=old;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,7000)}
 function openForm(x){edit=x&&x.id||null;warned='';$('err').hidden=true;$('ft').textContent=edit?'تعديل الموعد':'موعد جديد';
-  $('name').value=x?x.name:'';$('phone').value=x?x.phone:'';$('date').value=x?x.date:day(0);$('time').value=x?x.time:'17:00';$('mins').value=x&&x.mins||conf.durs[0];$('dlg').showModal()}
+  $('name').value=x?x.name:'';$('phone').value=x?x.phone:'';$('date').value=x?x.date:day(0);$('time').value=x?x.time:'17:00';const kept=x&&x.svc&&!conf.svc.some(s=>s.n===x.svc)?[{n:x.svc,m:x.mins}]:[],sv=x?x.svc||'':conf.svc[0]?.n||'';$('msb').hidden=!conf.svc.length&&!kept.length;
+  $('msv').innerHTML=[...conf.svc,...kept].map(s=>`<option>${esc(s.n)}</option>`).join('')+'<option value="">بدون خدمة</option>';$('msv').value=sv;$('mins').value=x&&x.mins||conf.svc[0]?.m||conf.durs[0];$('dlg').showModal()}
 function fail(m,el){$('err').textContent=m;$('err').hidden=false;el.focus()}
 function link(){const p=intl(cur.phone);$('wa').hidden=!p;if(p)$('wa').href='https://wa.me/'+p+'?text='+encodeURIComponent($('text').value)}
 const tplFor=x=>conf.tpl.split('[الاسم]').join(x.name).split('[اليوم]').join(when(x.date)).split('[الوقت]').join(clock(x.time)+' '+half(x.time));
@@ -807,9 +838,8 @@ function remind(x){cur=x;$('text').value=tplFor(x)+sign()+(x.token&&conf.code?`\
 const setSt=(x,st,mine=false)=>{items=items.map(i=>i.id===x.id?{...i,st,mine}:i);draw();return write(()=>api('appointments?id=eq.'+x.id,'PATCH',{status:st,by_shop:mine}))};
 const addShut=b=>write(async()=>{const q=await api('blocks','POST',{...b,shop_id:conf.id});shut=shut.concat(q);draw();return q[0]});
 const openShut=id=>{shut=shut.filter(b=>b.id!==id);draw();return write(()=>api('blocks?id=eq.'+id,'DELETE'))};
+$('msv').onchange=()=>{const s=conf.svc.find(s=>s.n===$('msv').value);if(s)$('mins').value=s.m};
 $('mins').innerHTML=Object.keys(DUR).map(k=>`<option value="${k}">${DUR[k]}</option>`).join('');
-$('durs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=+b.dataset.m,has=conf.durs.includes(m);if(has&&conf.durs.length===1)return toast('لازم تبقى مدة وحدة على الأقل');
-  conf={...conf,durs:(has?conf.durs.filter(x=>x!==m):conf.durs.concat(m)).sort((a,b)=>a-b)};draw();saveShop({durations:conf.durs})};
 const clink=()=>{const p=intl(cur.phone);$('cwa').hidden=!p;if(p)$('cwa').href='https://wa.me/'+p+'?text='+encodeURIComponent($('ctext').value)};
 function askOff(x){cur=x;$('ckeep').checked=true;$('ctext').value=`السلام عليكم ${x.name}، نعتذر منك، ما نقدر نستقبلك ${when(x.date)} الساعة ${clock(x.time)} ${half(x.time)}. تقدر تختار وقت ثاني يناسبك من هنا:\n${location.origin}/${conf.slug}${sign()}`;clink();$('cdlg').showModal()}
 async function off(){const x=cur,was=x.st,keep=$('ckeep').checked,f=toMin(x.time);$('cdlg').close();
@@ -880,7 +910,7 @@ function drawClients(){const l=clients(),c=cSel&&l.find(x=>x.k===cSel);if(cSel&&
     $('crhy').innerHTML=c.every?cLine(c):c.d.length?`<p class="note">بعد ${c.d.length>1?'زيارة':'زيارتين'} نعرف كل كم يحلق.</p>`:'';
     $('cact').innerHTML=(c.next?'':cBtn(c,true))+'<button data-new>احجز له موعد</button>';
     $('cnbox').hidden=!intl(c.phone)&&!G;if(!typing&&$('cnote').dataset.k!==c.k+'|'+(cInfo[c.k]?.note||'')){$('cnote').dataset.k=c.k+'|'+(cInfo[c.k]?.note||'');$('cnote').value=cInfo[c.k]?.note||''}
-    const v=[...c.v].reverse();$('cvis').innerHTML=v.length?`<h2>زياراته، ${count(v.length,'زيارة وحدة','زيارتين','زيارات','زيارة')}</h2>`+v.slice(0,12).map(x=>`<div class="cv">${esc(nice(x.date))}<small>${DUR[x.mins]||''}</small></div>`).join(''):'';return}
+    const v=[...c.v].reverse();$('cvis').innerHTML=v.length?`<h2>زياراته، ${count(v.length,'زيارة وحدة','زيارتين','زيارات','زيارة')}</h2>`+v.slice(0,12).map(x=>`<div class="cv">${esc(nice(x.date))}<small>${esc(x.svc)||DUR[x.mins]||''}</small></div>`).join(''):'';return}
   const q=cQ.trim(),dq=digits(q).replace(/^\+|^00|^0/,''),hit=l.filter(c=>!q||c.name.includes(q)||dq.length>2&&digits(c.phone).includes(dq)),late=q?[]:l.filter(c=>c.late).sort((a,b)=>(cAt(a)!==null)-(cAt(b)!==null)||b.v.length-a.v.length||a.late-b.late);
   const show=cAll?late:late.slice(0,5);
   $('clate').innerHTML=!late.length?'':`<h2>تأخروا عن عادتهم</h2><p class="note">ما عندهم موعد جاي. ذكرهم برسالة.</p>`+show.map(c=>`<div class="cl2"><button data-k="${esc(c.k)}"><b>${esc(c.name)}</b><small><em>متأخر ${cDays(c.late)}</em>، يحلق ${cEvery(c.every)}</small></button>${cBtn(c)}</div>`).join('')+(late.length>5&&!cAll?`<button id="cmore" style="width:100%;margin-top:14px">شوف الباقي، ${late.length-5}</button>`:'');
@@ -930,7 +960,7 @@ const savePg=b=>{conf={...conf,pg:{...conf.pg,...b}};draw();return true};
 const sweep=keep=>{for(const p of new Set([...refs(pgSaved),...ups]))if(!keep.includes(p))store('DELETE',p).catch(()=>{});ups=[]};
 const seeing=()=>$('peye').getAttribute('aria-pressed')==='true';
 function paintPage(){let w;try{w=$('fr').contentWindow}catch{}if(!w?.paint)return;const k=JSON.stringify([pgNow(),seeing()]);if(k===painted)return;painted=k;const p=conf.pg;
-  w.paint({barber:conf.barber.trim(),name:conf.shop.trim(),bio:p.bio.trim(),logo:p.logo,cover:p.cover,gallery:p.gallery,accent:p.accent,theme:p.theme,insta:p.insta,map:p.map_url},seeing())}
+  w.paint({barber:conf.barber.trim(),name:conf.shop.trim(),bio:p.bio.trim(),logo:p.logo,cover:p.cover,gallery:p.gallery,accent:p.accent,theme:p.theme,insta:p.insta,map:p.map_url,layout:p.layout,services:conf.svc,durations:conf.durs,open:conf.from,close:conf.to,busy:[],blocks:[],today:day(0),now:'00:00',cancel:conf.cancel},seeing())}
 window.ustavuReady=()=>{painted='';if(screen==='page')paintPage()};
 $('fr').onload=()=>{let ok=0;try{ok=$('fr').contentWindow.paint}catch{}if(!ok&&screen==='page')toast('ما قدرنا نفتح صفحتك. شيك على النت وجرب مرة ثانية.')};
 async function donePg(){const p={...conf.pg,bio:conf.pg.bio.trim()},n={barber:conf.barber.trim(),name:conf.shop.trim()};$('pdone').disabled=true;
@@ -940,6 +970,7 @@ const fillNames=()=>{$('bname').value=conf.barber;$('sname').value=conf.shop};
 const perr=m=>{$('pgerr').textContent=m;$('pgerr').hidden=!m;return false};
 const ETT={name:'الاسم',bio:'نبذة عنك',insta:'حساب الانستقرام',map:'موقع المحل',cover:'صورة الغلاف',logo:'الشعار',gal:'صور شغلك',wname:'النص على البطاقة',wbtn:'الزر الثاني'};let ek='';
 window.ustavuEdit=(k,i)=>{if(k==='del'){const old=conf.pg.gallery;savePg({gallery:old.filter((_,n)=>n!==i)});return toast('انحذفت الصورة',()=>savePg({gallery:old}))}
+  if(k==='svc')return toast('خدماتك تعدلها من محلي، في "خدماتي".');
   ek=k;perr('');$('eh').textContent=ETT[k];all('#edlg [data-e]').forEach(d=>d.hidden=d.dataset.e!==k);$('eok').hidden=['cover','logo','gal'].includes(k);if(k[0]==='w')fillW();
   $('ebar').value=conf.barber;$('eshp').value=conf.shop;$('bio').value=conf.pg.bio;$('insta').value=conf.pg.insta;$('map').value=conf.pg.map_url;$('xcover').hidden=!conf.pg.cover;$('xlogo').hidden=!conf.pg.logo;$('edlg').showModal()};
 $('eno').onclick=()=>$('edlg').close();
@@ -1039,6 +1070,7 @@ $('acc').addEventListener('change',e=>{if(e.target.id==='cc')savePg({accent:e.ta
 const COLS=[['night','#211c14','ليل دافئ'],['char','#161513','فحمي'],['brown','#23170b','بني غامق']];
 const showCols=()=>{const c=document.documentElement.dataset.c;$('cols').innerHTML=COLS.map(([k,b,n])=>`<button data-k="${k}" aria-pressed="${k===c}"><i style="--b:${b}"></i>${n}</button>`).join('')};showCols();
 $('cols').onclick=e=>{const b=e.target.closest('button');if(!b)return;setColor(b.dataset.k);try{localStorage.setItem('ustavu-color',b.dataset.k)}catch{}showCols()};
+$('lay').onclick=e=>{const b=e.target.closest('button');if(b)savePg({layout:b.dataset.k})};
 $('thm').onclick=e=>{const b=e.target.closest('button');if(b)savePg({theme:b.dataset.k})};
 $('design').onclick=()=>{pgSaved=structuredClone(pgNow());ups=[];painted='';if(seeing())$('peye').click();go('page');let ok=0;try{ok=$('fr').contentWindow.paint}catch{}if(!ok)$('fr').src='/book.html?edit'};$('pback').onclick=()=>go('link');
 $('pdone').onclick=async()=>{if(await donePg()){go('link');toast('انحفظت التعديلات، وصارت عند زبائنك')}};
@@ -1096,12 +1128,12 @@ $('forgot').onclick=async()=>{const m=$('email').value.trim(),say=t=>{$('aerr').
 $('nf').onsubmit=async e=>{e.preventDefault();const b=$('nf').querySelector('button'),say=t=>{$('nerr').textContent=t;$('nerr').hidden=!t};say('');b.disabled=true;
   try{await fresh();const q=await fetch(URL_+'/auth/v1/user',{method:'PUT',headers:{apikey:KEY,Authorization:'Bearer '+ses.a,'Content-Type':'application/json'},body:JSON.stringify({password:$('pass2').value})}),j=await q.json().catch(()=>({}));if(!q.ok)throw Error(j.error_code||q.status);$('pass2').value='';await enter();toast('تغيرت كلمة السر')}
   catch(x){say({same_password:'هذي نفس كلمة السر القديمة. اختر وحدة ثانية.',weak_password:'كلمة السر ضعيفة. خلها أطول.'}[x.message]||'ما ضبط. ممكن الرابط قديم، اطلب رابط جديد من صفحة الدخول.')}finally{b.disabled=false}};
-function fillStart(){$('ofrom').innerHTML=$('from').innerHTML;$('oto').innerHTML=$('to').innerHTML;$('omins').innerHTML=$('mins').innerHTML;$('obar').value=conf.barber;$('oname').value=conf.shop;$('ofrom').value=conf.from;$('oto').value=conf.to;$('omins').value=conf.durs[0]}
+function fillStart(){$('ofrom').innerHTML=$('from').innerHTML;$('oto').innerHTML=$('to').innerHTML;$('omins').innerHTML=$('mins').innerHTML;$('obar').value=conf.barber;$('oname').value=conf.shop;$('ofrom').value=conf.from;$('oto').value=conf.to;$('omins').value=conf.svc[0]?.m||conf.durs[0]}
 $('oskip').onclick=()=>{try{localStorage.setItem('ustavu-later',conf.id)}catch{}go('home')};
 $('onext').onclick=async()=>{const say=t=>{$('oerr').textContent=t;$('oerr').hidden=!t},no='ما انحفظ. شيك على النت وجرب مرة ثانية.';say('');$('onext').disabled=true;
   try{if(step===1){const b=$('obar').value.trim(),v=$('oname').value.trim();if(!b)return say('اكتب اسمك');await api('shops?id=eq.'+conf.id,'PATCH',{barber:b,name:v});conf={...conf,barber:b,shop:v};$('bname').value=b;$('sname').value=v;step=2}
     else if(step===2){const f=+$('ofrom').value,t=+$('oto').value,m=+$('omins').value;if(t<=f)return say('وقت الإقفال لازم يكون بعد وقت الفتح');if(m>(t-f)*60)return say('مدة الموعد أطول من الدوام');
-      const d=conf.durs.includes(m)?conf.durs:[m];await api('shops?id=eq.'+conf.id,'PATCH',{open_h:f,close_h:t,durations:d});conf={...conf,from:f,to:t,durs:d};$('from').value=f;$('to').value=t;step=3}
+      const v=conf.svc.length?conf.svc:[{id:'s1',n:'حلاقة',m,p:null}];await api('shops?id=eq.'+conf.id,'PATCH',{open_h:f,close_h:t,services:v});conf={...conf,from:f,to:t,svc:v};$('from').value=f;$('to').value=t;step=3}
     else{go('link');return}
     draw()}
   catch(x){say(no)}finally{$('onext').disabled=false}};
@@ -1143,7 +1175,7 @@ $('form').onsubmit=e=>{e.preventDefault();
   const c=items.find(x=>x.id!==edit&&x.st!=='no'&&x.date===d&&toMin(x.time)<toMin(t)+mm&&toMin(x.time)+x.mins>toMin(t)),k=shut.some(b=>b.day===d&&b.from_min<toMin(t)+mm&&b.to_min>toMin(t));
   if((c||k)&&warned!==d+t+mm){warned=d+t+mm;return fail(`${c?c.name+' عنده موعد بنفس الوقت':'هذا الوقت مقفل'}. اضغط حفظ مرة ثانية إذا تبغاه.`,$('time'))}
   const old=items.find(x=>x.id===edit),moved=!old||old.date!==d||old.time!==t;
-  const b={name:n,phone:digits(p),day:d,start:t,mins:mm,status:moved?'new':old.st,...(moved?{missed:false,...(edit?{guest:''}:{})}:{})},id=edit;
+  const b={name:n,phone:digits(p),day:d,start:t,mins:mm,service:$('msb').hidden?'':$('msv').value,status:moved?'new':old.st,...(moved?{missed:false,...(edit?{guest:''}:{})}:{})},id=edit;
   $('form').querySelector('.main').disabled=true;
   write(()=>id?api('appointments?id=eq.'+id,'PATCH',b):api('appointments','POST',{...b,shop_id:conf.id})).then(q=>{$('form').querySelector('.main').disabled=false;
     if(!q)return fail('ما انحفظ الموعد. شيك على النت وجرب مرة ثانية.',$('name'));
