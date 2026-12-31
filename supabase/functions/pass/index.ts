@@ -41,7 +41,8 @@ async function build(p: Row) {
   if (p.appt_id) { const { data } = await db.from('appointments').select('name,day,start,mins,status').eq('id', p.appt_id).maybeSingle(); a = data; }
   const at = a && new Date(`${a.day}T${a.start}+03:00`), on = a && a.status !== 'no' && +at + a.mins * 6e4 > Date.now();
   const w = s.wallet || {}, who = String(w.name || s.barber || s.name || 'Ustavu');
-  const bg = color(w.bg, color(s.accent, '#161513')), fg = color(w.fg, 1.05 / (lum(bg) + .05) > 4 || 1.05 / (lum(bg) + .05) >= (lum(bg) + .05) / .05 ? '#ffffff' : '#000000');
+  const drawn = color(w.abg, '') && color(w.afg, '');
+  const bg = drawn ? w.abg : color(w.bg, color(s.accent, '#161513')), fg = drawn ? w.afg : color(w.fg, 1.05 / (lum(bg) + .05) > 4 || 1.05 / (lum(bg) + .05) >= (lum(bg) + .05) / .05 ? '#ffffff' : '#000000');
   const link = `${p.base}/${s.slug}?c=${p.key}`, share = `${p.base}/${s.slug}`;
   const [h, m] = on ? a.start.split(':').map(Number) : [0, 0], dt = on ? new Date(a.day + 'T00:00:00Z') : null;
   const clock = `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'صباحًا' : 'مساءً'}`;
@@ -70,16 +71,27 @@ async function build(p: Row) {
       backFields: back,
     },
     featuredActions: actions,
-    barcodes: [{ format: 'PKBarcodeFormatQR', message: share, messageEncoding: 'iso-8859-1', altText: 'خل صاحبك يصوره ويحجز' }],
+    ...(w.qr ? { barcodes: [{ format: 'PKBarcodeFormatQR', message: share, messageEncoding: 'iso-8859-1', altText: 'خل صاحبك يصوره ويحجز' }] } : {}),
   };
   if (on) { pass.relevantDate = at!.toISOString().replace('.000', ''); pass.relevantDates = [{ date: pass.relevantDate }]; }
-  const files: Record<string, Uint8Array> = { 'pass.json': strToU8(JSON.stringify(pass)) };
+  const files: Record<string, Uint8Array> = {};
   const pic = (k: string) => /^[0-9a-f-]{36}\/[0-9a-f]+\.png$/.test(String(w[k] || '')) ? image(`${URL_}/storage/v1/object/public/shop/${w[k]}`) : null;
-  const [icon, logo, strip, dflt] = await Promise.all([pic('aicon'), pic('alogo'), pic('astrip'), image(SITE + '/icon-180.png')]);
+  const [icon, logo, strip, poster, plogo, dflt] = await Promise.all([pic('aicon'), pic('alogo'), pic('astrip'), pic('aposter'), pic('aplogo'), image(SITE + '/icon-180.png')]);
   const ic = icon || dflt; if (!ic) throw Error('no icon');
   files['icon.png'] = files['icon@2x.png'] = files['icon@3x.png'] = ic;
   if (logo) files['logo@3x.png'] = files['logo@2x.png'] = files['logo.png'] = logo;
   if (strip) files[(strip[18] << 8 | strip[19]) > 1000 ? 'strip@3x.png' : 'strip@2x.png'] = strip;
+  const wide = (b: Uint8Array) => b[18] << 8 | b[19];
+  if (poster) { // iOS 27 shows the full picture. Older phones skip this part and use the store card above.
+    files[wide(poster) > 1000 ? 'artwork@3x.png' : 'artwork@2x.png'] = poster; if (plogo) files['primaryLogo@3x.png'] = plogo;
+    pass.posterGeneric = {
+      ...(on ? { headerFields: [{ key: 'pdate', label: 'التاريخ', value: `${dt!.getUTCDate()} ${MONTHS[dt!.getUTCMonth()]}` }] } : {}),
+      primaryFields: on ? [{ key: 'pwhen', value: `${DAYS[dt!.getUTCDay()]}، ${clock}` }, { key: 'pname', label: 'الاسم', value: a.name }, { key: 'pdur', label: 'المدة', value: DUR[a.mins] || a.mins + ' دقيقة' }]
+        : [{ key: 'pwhen', value: 'ما عندك موعد' }, { key: 'phow', label: 'للحجز', value: 'اضغط الزر تحت' }],
+      backFields: back,
+    };
+  }
+  files['pass.json'] = strToU8(JSON.stringify(pass));
   const man: Record<string, string> = {};
   for (const k in files) man[k] = hex(await crypto.subtle.digest('SHA-1', files[k]));
   const mj = JSON.stringify(man); files['manifest.json'] = strToU8(mj);
