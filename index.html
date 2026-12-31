@@ -157,11 +157,11 @@ li b{font-size:18px;overflow-wrap:anywhere}
 .tel{color:var(--soft);unicode-bidi:isolate;direction:ltr}
 /* Bookings: a stack of cards, like the ones in Wallet. The next customer is open, the rest show their name and time. */
 #book .tabs{gap:26px;margin-bottom:18px;border-bottom:1px solid var(--line)}#book .tabs button{flex:none;position:relative;padding:4px 0 10px;border:0;border-radius:0;background:none;color:var(--soft)}#book .tabs [aria-pressed=true]{color:var(--ac)}#book .tabs [aria-pressed=true]::after{content:"";position:absolute;bottom:-1px;inset-inline:0;height:2px;border-radius:2px;background:var(--ac)}
-.bk{position:relative;padding-bottom:26px;border-radius:24px;background:color-mix(in srgb,var(--ink) calc(var(--k)*2%),var(--card));box-shadow:0 -7px 18px #0005,inset 0 1px #ffffff1c;transition:background-color .3s,color .3s}.bk+.bk{margin-top:-26px}.bk:last-child{padding-bottom:4px}
+.bk{position:relative;padding-bottom:26px;border-radius:24px;background:color-mix(in srgb,var(--ink) calc(var(--k)*2%),var(--card));box-shadow:0 -7px 18px #0005,inset 0 1px #ffffff1c;transition:background-color .15s,color .15s}.bk+.bk{margin-top:-26px}.bk:last-child{padding-bottom:4px}
 .bh{display:flex;justify-content:space-between;gap:14px;width:100%;min-height:64px;padding:10px 20px;border:0;border-radius:24px;text-align:start;font-weight:400}.bh:active:not(:disabled){transform:none;filter:none}
-.bh b{min-width:0;font-size:19px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:font-size .3s}.bh span{flex:none;color:var(--ac);font-size:15px}.bh span.x{color:var(--red)}
+.bh b{min-width:0;font-size:19px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transform-origin:right center}.bh span{flex:none;color:var(--ac);font-size:15px;transform-origin:left center}.bh span.x{color:var(--red)}
 .bk.up{background:var(--ac);color:var(--on)}.bk.up .bh b{font-size:27px;white-space:normal;overflow-wrap:anywhere}.bk.up .bh span{color:inherit;font-size:17px;font-weight:700}
-.bb{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .34s cubic-bezier(.2,.9,.25,1),visibility .34s}.up .bb{grid-template-rows:1fr;visibility:visible}.bb>div{overflow:hidden;padding:0 20px}
+.bb{display:none}.up .bb{display:block}.bk.dn .bb{display:block;position:absolute;inset:64px 0 auto;padding-bottom:26px;border-radius:0 0 24px 24px;background:inherit;pointer-events:none}.bb>div{overflow:hidden;padding:0 20px}
 .bb p{margin:0;font-size:15px}.bb .oc{stroke:currentColor}.bb .bs{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-top:6px;font-weight:700}.bb .bs button{min-height:44px;padding:0;border:0;font-size:15px;text-decoration:underline;text-underline-offset:4px}
 .ba{display:flex;gap:8px;padding:6px 0 12px}.ba>*{flex:1;min-height:46px;padding:6px 8px;border-color:color-mix(in srgb,var(--on) 45%,transparent);font-weight:700}.ba .dk{background:var(--on);border-color:var(--on);color:var(--ac)}
 .bn{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;color:var(--soft);font-size:15px}.bn b{color:var(--ink)}.bn button{min-height:44px;padding:0 6px;border:0;color:var(--ac)}.bl{margin-top:26px;border-top:1px solid var(--line);padding-top:6px}
@@ -197,13 +197,13 @@ textarea{padding:14px 18px;min-height:130px;resize:vertical}
 #set .chips button{margin:0}.chips [aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:700}
 .check{display:flex;align-items:center;gap:10px;min-height:44px}.check input{width:22px;min-height:22px;height:22px;margin:0;accent-color:var(--ac)}
 .danger{color:var(--red)}
-#set{position:fixed;z-index:3;inset:max(7%,calc(env(safe-area-inset-top,0px) + 14px)) 0 0;width:100%;max-width:560px;margin:0 auto;padding:0 16px calc(32px + env(safe-area-inset-bottom,0px));overflow:hidden auto;overscroll-behavior:contain;background:var(--bg);border-top:1px solid var(--line);border-radius:40px 40px 0 0;box-shadow:0 -12px 40px #0008;animation:rise .38s cubic-bezier(.2,.9,.25,1)}@keyframes rise{from{transform:translateY(100%)}}
-#set.bye{transform:translateY(100%)!important;transition:transform .26s cubic-bezier(.5,0,.8,.4)}
+#set{position:fixed;z-index:3;inset:max(7%,calc(env(safe-area-inset-top,0px) + 14px)) 0 0;width:100%;max-width:560px;margin:0 auto;padding:0 16px calc(32px + env(safe-area-inset-bottom,0px));overflow:hidden auto;overscroll-behavior:none;background:var(--bg);border-top:1px solid var(--line);border-radius:40px 40px 0 0;box-shadow:0 -12px 40px #0008;animation:rise .38s cubic-bezier(.2,.9,.25,1)}@keyframes rise{from{transform:translateY(100%)}}
+#set.bye{transform:translateY(100%)!important;transition:transform .3s cubic-bezier(.3,.7,.4,1)}
 #veil{position:fixed;z-index:2;inset:0;background:#000a;animation:dim .3s}@keyframes dim{from{opacity:0}}#veil.bye{opacity:0;transition:opacity .26s}
 /* The pages of My shop rise over it */
 #pveil{position:fixed;z-index:2;inset:0;background:#000a;animation:dim .3s}#pveil.bye{opacity:0;transition:opacity .26s}
-#pan{position:fixed;z-index:2;inset:max(7%,calc(env(safe-area-inset-top,0px) + 14px)) 0 0;width:100%;max-width:560px;margin:0 auto;overflow:hidden auto;overscroll-behavior:contain;background:var(--bg);border-top:1px solid var(--line);border-radius:40px 40px 0 0;box-shadow:0 -12px 40px #0008;outline:0;animation:rise .38s cubic-bezier(.2,.9,.25,1)}
-#pan.bye{transform:translateY(100%)!important;transition:transform .26s cubic-bezier(.5,0,.8,.4)}
+#pan{position:fixed;z-index:2;inset:max(7%,calc(env(safe-area-inset-top,0px) + 14px)) 0 0;width:100%;max-width:560px;margin:0 auto;overflow:hidden auto;overscroll-behavior:none;background:var(--bg);border-top:1px solid var(--line);border-radius:40px 40px 0 0;box-shadow:0 -12px 40px #0008;outline:0;animation:rise .38s cubic-bezier(.2,.9,.25,1)}
+#pan.bye{transform:translateY(100%)!important;transition:transform .3s cubic-bezier(.3,.7,.4,1)}
 #pan section{padding:0 16px calc(40px + env(safe-area-inset-bottom,0px))}#pan .ctop{position:sticky;z-index:3;top:0;margin:0 -16px;padding:16px 18px 12px;background:linear-gradient(var(--bg) 82%,transparent)}#pan .ctop+h1{margin-top:4px}#pan .ctop .rnd{background:var(--card)}
 /* first opening: three slides, then sign in */
 #tour{position:fixed;z-index:7;inset:0;display:flex;flex-direction:column;background:var(--bg);overflow:hidden}
@@ -347,7 +347,7 @@ textarea{padding:14px 18px;min-height:130px;resize:vertical}
 </div>
 <div id="veil" hidden></div>
 <section id="set" role="dialog" aria-modal="true" aria-label="الإعدادات" hidden>
-<div id="sh"><button class="rnd" id="sx" aria-label="إغلاق الإعدادات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div id="sh"><button class="rnd" id="sx" aria-label="إغلاق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <button class="rnd" id="sb" aria-label="رجوع للإعدادات" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><b id="stt" aria-hidden="true"></b></div>
 <div data-sub=""><h1>الإعدادات</h1>
 <div class="grp"><button class="rw big" data-go="plan"><i class="lg"><svg viewBox="12 9 76 80" aria-hidden="true"><path d="M21.500 17H38.500V53a11.500 11.500 0 0 0 23 0V46.360L78.500 34.220V53a28.500 28.500 0 0 1-57 0zM61.500 39.640V21.430L67.700 17H78.500V27.500z"/></svg></i><span>باقات <bdi>Ustavu</bdi></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div>
@@ -372,7 +372,6 @@ textarea{padding:14px 18px;min-height:130px;resize:vertical}
 <button class="rw" data-soon><i style="--i:#2fa866"><svg viewBox="0 0 24 24" aria-hidden="true"><g style="fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="12" r="8.800"/><path d="M3.200 12h17.600M12 3.200c-5 5-5 12.600 0 17.600M12 3.200c5 5 5 12.600 0 17.600"/></g></svg></i><span>اللغة</span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
 </div>
 <h2 class="gh">شغلك</h2><div class="grp">
-<button class="rw" data-go="time"><i style="--i:#f28b54"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.300l3.500 2" style="fill:none;stroke:var(--i);stroke-width:2.200"/></svg></i><span>المواعيد والسعر</span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
 <button class="rw" data-go="msg"><i style="--i:#3fae6b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500c5 0 9 3.300 9 7.600s-4 7.600-9 7.600c-1 0-2-.100-2.900-.400L4.500 20.500l1.200-3.700C4 15.400 3 13.400 3 11.100c0-4.300 4-7.600 9-7.600z"/></svg></i><span>رسالة التذكير</span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
 </div>
 <h2 class="gh">المساعدة</h2><div class="grp">
@@ -620,7 +619,13 @@ async function write(f){busy++;try{return await f()}catch{bad();return null}fina
 const called=()=>conf.barber.trim()||conf.shop.trim(),sign=()=>{const t=[conf.barber.trim(),conf.shop.trim()].filter(Boolean).join('، ');return t?'\n'+t:''};
 const names={new:'ما انرسل تذكير',sent:'انرسل، ننتظر رده',ok:'أكد الحضور'};
 const by=(a,b)=>(a.date+a.time).localeCompare(b.date+b.time);
+// A page that is drawn again under a finger stops the finger's move, so drawing waits until he lets go or the cards settle.
+let touched=-1e4,movingTill=0,owed=0;
+for(const n of['touchstart','touchmove'])document.addEventListener(n,()=>{touched=performance.now()},{passive:true,capture:true});
+for(const n of['touchend','touchcancel'])document.addEventListener(n,e=>{if(!e.touches.length)touched=-1e4},{passive:true,capture:true});
+const mustWait=()=>{const n=performance.now();if(n-touched>4000&&n>movingTill)return false;clearTimeout(owed);owed=setTimeout(draw,360);return true};
 function draw(){
+  if(mustWait())return;
   const base=screen==='set'?under:screen,open=screen==='set',pan=base==='stats'||base==='card';
   for(const s of['auth','newpw','start','home','book','stats','card','link','page','wal','mine','wcard'])$(s).hidden=s!==base&&!(pan&&s==='mine');$('pan').hidden=$('pveil').hidden=!pan;$('pan').inert=open;$('set').hidden=$('veil').hidden=!open;document.querySelector('main').inert=document.querySelector('nav').inert=open||pan||!$('tour').hidden;
   document.querySelector('nav').hidden=['auth','newpw','start','page','wal'].includes(base);
@@ -635,7 +640,7 @@ function draw(){
   $('durs').innerHTML=Object.keys(DUR).map(k=>`<button data-m="${k}" aria-pressed="${conf.durs.includes(+k)}">${DUR[k]}</button>`).join('');
   if(base==='book')drawBook(live);
   $('me').style.backgroundImage=pic(conf.pg.logo);$('me').textContent=conf.pg.logo?'':[...called()][0]||'U';
-  for(const d of all('#set [data-sub]'))d.hidden=d.dataset.sub!==sub;$('sx').hidden=!!sub;$('sb').hidden=!sub;$('stt').textContent=document.querySelector(`#set [data-sub="${sub}"] h1`).textContent;
+  for(const d of all('#set [data-sub]'))d.hidden=d.dataset.sub!==sub;$('sx').hidden=!!sub&&sub!=='time';$('sb').hidden=!sub||sub==='time';$('stt').textContent=document.querySelector(`#set [data-sub="${sub}"] h1`).textContent;
   if(base==='stats')drawStats();if(base==='card')drawClients();if(base==='page')paintPage();if(base==='mine'||pan)drawMine();if(base==='wcard'||base==='wal')drawCard(base==='wal');if(base==='wcard')drawNum();if((base==='link'||base==='wcard')&&!G&&conf.id)packArt();
 }
 // One tap to call, for today's and coming bookings.
@@ -687,10 +692,14 @@ $('me').onclick=()=>openSet();$('sx').onclick=$('veil').onclick=closeSet;$('sb')
 $('set').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)openSet(b.dataset.go)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&screen==='set'&&!document.querySelector('dialog[open]'))closeSet();else if(e.key==='Escape'&&!document.querySelector('dialog[open]'))closePan()});
 // Pulling the sheet down from its top closes it.
-for(const[t,shutIt]of[[$('set'),()=>closeSet()],[$('pan'),()=>closePan()]]){let y0=null,dy=0;
-t.addEventListener('touchstart',e=>{y0=t.scrollTop<=0&&e.touches.length===1&&!e.target.closest('input,textarea,select')?e.touches[0].clientY:null;dy=0},{passive:true});
-t.addEventListener('touchmove',e=>{if(y0===null)return;dy=e.touches[0].clientY-y0;if(dy<=0&&!t.style.transform){y0=null;return}if(e.cancelable)e.preventDefault();t.style.transform=`translateY(${Math.max(0,dy)}px)`},{passive:false});
-const end=()=>{if(y0===null)return;y0=null;if(dy>110)shutIt();else t.style.transform=''};t.addEventListener('touchend',end);t.addEventListener('touchcancel',end)}
+// The pull can start at the top or in the middle of a scroll that reached the top. It follows the finger, and a quick flick is enough.
+for(const[t,v,shutIt]of[[$('set'),$('veil'),()=>closeSet()],[$('pan'),$('pveil'),()=>closePan()]]){let p=null;
+t.addEventListener('touchstart',e=>{const y=e.touches[0].clientY;p=e.touches.length>1||e.target.closest('textarea')||e.target===document.activeElement&&e.target.matches('input,select')||t.classList.contains('bye')?null:{base:y,last:y,at:e.timeStamp,v:0,on:false,d:0}},{passive:true});
+t.addEventListener('touchmove',e=>{if(!p)return;const y=e.touches[0].clientY,dt=Math.max(1,e.timeStamp-p.at);p.v=p.v*.4+(y-p.last)/dt*.6;p.last=y;p.at=e.timeStamp;
+  if(!p.on){if(t.scrollTop>0||y<p.base){p.base=y;return}if(y===p.base)return;if(e.cancelable)e.preventDefault();if(y-p.base<5)return;p.on=true;p.base+=5;t.style.animation=t.style.transition=v.style.animation=v.style.transition='none'}
+  if(e.cancelable)e.preventDefault();p.d=Math.max(0,y-p.base);t.style.transform=`translateY(${p.d}px)`;v.style.opacity=Math.max(.15,1-p.d/t.offsetHeight)},{passive:false});
+const end=e=>{const q=p;p=null;if(!q?.on)return;const go=e.type==='touchend'&&e.timeStamp-q.at<90&&q.v>.45&&q.d>12||q.d>120&&q.v>-.2;
+  t.style.transition=go?'':'transform .34s cubic-bezier(.2,.9,.25,1)';v.style.transition=go?'':'opacity .34s';if(go)shutIt();else t.style.transform='';v.style.opacity=''};t.addEventListener('touchend',end);t.addEventListener('touchcancel',end)}
 $('set').addEventListener('scroll',()=>$('sh').classList.toggle('on',$('set').scrollTop>46),{passive:true});
 $('week').onclick=e=>{const b=e.target.closest('button');if(b){hday=b.dataset.d;early=false;draw()}};
 $('cal').onclick=e=>{const o=e.target.closest('[data-open]'),v=e.target.closest('[data-ev]'),h=e.target.closest('button[data-h]');
@@ -721,9 +730,9 @@ function drawMine(){const pay=conf.share===0,cur=days(7).reduce((a,x)=>a+x[1],0)
 $('mine').onclick=e=>{const k=e.target.closest('[data-to]')?.dataset.to;if(!k)return;if(k==='time'){openSet('time');return}if(k==='clients'){cSel=cQ=$('cq').value='';cAll=false;return openPan('card')}stm=k;openPan('stats')};
 // Money, customers and statistics rise from below, and My shop stays behind them where he left it.
 let pback=null;
-function openPan(s){pback=document.activeElement;screen=s;$('toast').hidden=true;for(const i of['pan','pveil'])$(i).classList.remove('bye');$('pan').style.transform='';draw();$('pan').scrollTop=0;$('pan').focus({preventScroll:true})}
+function openPan(s){pback=document.activeElement;screen=s;$('toast').hidden=true;for(const i of['pan','pveil'])$(i).classList.remove('bye');$('pan').style.cssText=$('pveil').style.cssText='';draw();$('pan').scrollTop=0;$('pan').focus({preventScroll:true})}
 function closePan(){if(screen!=='stats'&&screen!=='card'||$('pan').classList.contains('bye'))return;document.activeElement?.blur();for(const i of['pan','pveil'])$(i).classList.add('bye');
-  setTimeout(()=>{for(const i of['pan','pveil'])$(i).classList.remove('bye');$('pan').style.transform='';if(screen==='stats'||screen==='card'){screen='mine';draw();pback?.isConnected&&pback.focus({preventScroll:true})}},260)}
+  setTimeout(()=>{for(const i of['pan','pveil'])$(i).classList.remove('bye');$('pan').style.cssText=$('pveil').style.cssText='';if(screen==='stats'||screen==='card'){screen='mine';draw();pback?.isConnected&&pback.focus({preventScroll:true})}},300)}
 $('pveil').onclick=closePan;document.addEventListener('click',e=>{if(e.target.closest('[data-mine]'))closePan()});
 // The card page: how it looks, how many have it, and who was reminded on it.
 let cCount=0,cLog=[];
@@ -770,8 +779,8 @@ const setMiss=(x,missed)=>{items=items.map(i=>i.id===x.id?{...i,missed}:i);draw(
 const fillCan=()=>$('can').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.h===conf.cancel));
 $('can').onclick=e=>{const b=e.target.closest('button');if(!b)return;conf={...conf,cancel:+b.dataset.h};fillCan();saveShop({cancel_h:conf.cancel})};
 let sub='',under='home';
-function openSet(to=''){if(screen!=='set')under=screen;sub=to;screen='set';$('toast').hidden=true;$('set').classList.remove('bye');$('veil').classList.remove('bye');$('set').style.transform='';draw();$('set').scrollTop=0;if(to==='noti')showNoti()}
-function closeSet(){if(screen!=='set'||$('set').classList.contains('bye'))return;$('set').classList.add('bye');$('veil').classList.add('bye');setTimeout(()=>{$('set').classList.remove('bye');$('veil').classList.remove('bye');$('set').style.transform='';if(screen==='set'){screen=under;draw();if(under==='home')$('me').focus({preventScroll:true})}},260)}
+function openSet(to=''){if(screen!=='set'){under=screen;$('set').style.cssText=$('veil').style.cssText=''}sub=to;screen='set';$('toast').hidden=true;$('set').classList.remove('bye');$('veil').classList.remove('bye');draw();$('set').scrollTop=0;if(to==='noti')showNoti()}
+function closeSet(){if(screen!=='set'||$('set').classList.contains('bye'))return;$('set').classList.add('bye');$('veil').classList.add('bye');setTimeout(()=>{$('set').classList.remove('bye');$('veil').classList.remove('bye');$('set').style.cssText=$('veil').style.cssText='';if(screen==='set'){screen=under;draw();if(under==='home')$('me').focus({preventScroll:true})}},300)}
 function go(s){if(s==='book'){view='next';more='';oldN=30}still();pinned=false;fold(false);if(screen==='wal'&&s!=='wal'&&wSaved){if(wDirty()){leaveTo=s;$('pdlg').showModal();return}wSaved=null}if(screen==='page'&&s!=='page'&&pgSaved){if(dirty()){leaveTo=s;$('pdlg').showModal();return}sweep(refs(conf.pg));pgSaved=null}screen=s;$('toast').hidden=true;document.querySelector('main').scrollTop=0;if(s==='home'){hday=day(0);early=false}draw();document.querySelector('main').scrollTop=0}
 function toast(m,old){$('toast').lastElementChild.hidden=!old;$('toast').firstElementChild.textContent=m;undo=old;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,7000)}
 function openForm(x){edit=x&&x.id||null;warned='';$('err').hidden=true;$('ft').textContent=edit?'تعديل الموعد':'موعد جديد';
@@ -797,7 +806,7 @@ async function off(){const x=cur,was=x.st,keep=$('ckeep').checked,f=toMin(x.time
   toast('انلغى موعد '+x.name,()=>{setSt(x,was);if(b)openShut(b.id)})}
 $('ctext').oninput=clink;$('cwa').onclick=()=>{off()};$('cno').onclick=()=>off();$('cback').onclick=()=>$('cdlg').close();
 const lerr=m=>{$('lkerr').textContent=m;$('lkerr').hidden=!m};
-const askLock=(d,a,b)=>{lerr('');$('lday').value=d;$('lday').min=day(0);$('lall').checked=false;$('ltimes').hidden=false;$('lfrom').value=toTime(a);$('lto').value=toTime(b);$('ldlg').showModal()};
+const askLock=(d,a,b)=>{lerr('');$('lday').value=d;$('lday').min=day(0);$('lall').checked=false;$('ltimes').hidden=false;$('lfrom').value=toTime(a);$('lto').value=toTime(b);$('lform').inert=true;$('ldlg').showModal();$('lform').inert=false}; // inert for a moment, or iPhone jumps straight into the date
 $('lock').onclick=()=>{const n=new Date(),a=Math.min(1380,Math.ceil((n.getHours()*60+n.getMinutes())/30)*30);askLock(day(0),a,Math.min(1439,a+60))};
 $('lall').onchange=()=>$('ltimes').hidden=$('lall').checked;$('lback').onclick=()=>$('ldlg').close();
 $('lform').onsubmit=async e=>{e.preventDefault();const d=$('lday').value,al=$('lall').checked,a=al?0:$('lfrom').value&&toMin($('lfrom').value),b=al?1440:$('lto').value&&(toMin($('lto').value)||1440);
@@ -840,7 +849,7 @@ $('to').innerHTML=[...Array(24).keys()].map(h=>`<option value="${h+1}">${hour(h+
 // My customers. The app learns how often each one comes from his past visits, and shows who is late.
 let cInfo={},cCards=new Set(),cSel='',cQ='',cAll=false;
 const cKey=x=>who(x)||'n:'+x.name.trim(),cAgo=d=>Math.round((new Date(day(0))-new Date(d))/864e5);
-async function loadClients(){if(G||!ses)return;const q=await api('rpc/my_clients','POST',{});if(!q?.info)return;const now=()=>JSON.stringify([cInfo,[...cCards],cCount,cLog]),old=now();cInfo=Object.fromEntries(q.info.map(c=>[c.k,c]));cCards=new Set(q.cards);cCount=q.count||0;cLog=q.log||[];if(now()!==old){if(screen==='card')drawClients();if(screen==='wcard')drawNum()}}
+async function loadClients(){if(G||!ses)return;const q=await api('rpc/my_clients','POST',{});if(!q?.info)return;const now=()=>JSON.stringify([cInfo,[...cCards],cCount,cLog]),old=now();cInfo=Object.fromEntries(q.info.map(c=>[c.k,c]));cCards=new Set(q.cards);cCount=q.count||0;cLog=q.log||[];if(now()!==old&&!mustWait()){if(screen==='card')drawClients();if(screen==='wcard')drawNum()}}
 const cEvery=n=>n<=5?`كل ${n} أيام`:n<=9?'كل أسبوع':n<=17?'كل أسبوعين':n<=25?'كل 3 أسابيع':n<=36?'كل شهر':`كل ${n} يوم`,cDays=n=>count(n,'يوم','يومين','أيام','يوم');
 function clients(){const m=new Map();
   for(const x of [...items].sort(by)){if(x.st==='no')continue;const k=cKey(x);let c=m.get(k);if(!c)m.set(k,c={k,name:'',phone:'',v:[],next:null});c.name=x.name;c.phone=x.phone||c.phone;if(!gone(x))c.next??=x;else if(!x.missed)c.v.push(x)}
@@ -1093,10 +1102,22 @@ let st;
 $('bname').oninput=$('sname').oninput=$('tpl').oninput=()=>{conf={...conf,barber:$('bname').value,shop:$('sname').value,tpl:$('tpl').value};draw();clearTimeout(st);st=setTimeout(()=>saveShop({barber:conf.barber.trim(),name:conf.shop.trim(),tpl:conf.tpl.slice(0,1000)}),700)};
 $('reset').onclick=()=>{$('tpl').value=TPL;$('tpl').oninput()};
 $('toast').lastElementChild.onclick=()=>{$('toast').hidden=true;undo?.()};
-// Opening a card only changes its class, so it moves smoothly. The page is not drawn again.
+// Opening a card: everything takes its new place at once, then each card slides there from where it was. Only sliding and clipping move, so iPhone keeps it smooth.
+let flips=0;
+function flip(c){const L=$('list'),cards=[...L.querySelectorAll('.bk')],mv=[...cards,...L.querySelectorAll('.bl,[data-old]')],was=c.classList.contains('up'),old=cards.find(k=>k.classList.contains('up'));
+  const a=mv.map(k=>k.getBoundingClientRect()),id=++flips,ms=400,o={duration:ms,easing:'cubic-bezier(.25,.85,.3,1)'};
+  L.getAnimations({subtree:true}).forEach(x=>x.cancel());for(const k of cards)k.classList.remove('dn');
+  more=was?'-':c.dataset.id;for(const k of cards){const on=k===c&&!was;k.classList.toggle('up',on);k.querySelector('.bh').setAttribute('aria-expanded',on)}
+  if(!c.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  still();movingTill=performance.now()+ms+40;if(old)old.classList.add('dn');
+  const b=mv.map(k=>k.getBoundingClientRect()),name=(k,n,t)=>{k.querySelector('.bh b').animate([{transform:`scale(${n})`},{transform:'none'}],o);k.querySelector('.bh span').animate([{transform:`scale(${t})`},{transform:'none'}],o)};
+  mv.forEach((k,i)=>{const d=a[i].top-b[i].top;if(Math.abs(d)>.5)k.animate([{transform:`translateY(${d}px)`},{transform:'none'}],o)});
+  if(!was){const i=cards.indexOf(c),d=Math.max(0,b[i].height-a[i].height);c.animate([{clipPath:`inset(-30px 0 ${d}px round 0 0 24px 24px)`},{clipPath:'inset(-30px 0 0 round 0 0 24px 24px)'}],o);c.querySelector('.bb>div').animate([{opacity:0},{opacity:1}],o);name(c,19/27,15/17)}
+  if(old){old.querySelector('.bb').animate([{clipPath:'inset(0 0 0 round 0 0 24px 24px)'},{clipPath:'inset(0 0 calc(100% - 26px) round 0 0 24px 24px)'}],{...o,fill:'forwards'});old.querySelector('.bb>div').animate([{opacity:1},{opacity:0}],{...o,duration:ms*.6,fill:'forwards'});name(old,27/19,17/15)}
+  setTimeout(()=>{if(id!==flips||!old)return;old.classList.remove('dn');old.getAnimations({subtree:true}).forEach(x=>x.cancel())},ms+20)}
 $('list').onclick=e=>{const o=e.target.closest('[data-open]');if(o){openShut(o.dataset.open);return}if(e.target.closest('[data-old]')){oldN+=50;return draw()}
   const c=e.target.closest('.bk');if(!c)return;
-  if(e.target.closest('.bh')){const was=c.classList.contains('up');more=was?'-':c.dataset.id;for(const k of $('list').querySelectorAll('.bk')){const on=k===c&&!was;k.classList.toggle('up',on);k.querySelector('.bh').setAttribute('aria-expanded',on)}return}
+  if(e.target.closest('.bh'))return flip(c);
   const b=e.target.closest('[data-a]'),x=b&&items.find(i=>i.id===c.dataset.id);if(!x)return;more=x.id;
   const a=b.dataset.a;if(a==='remind')onCard.has(x.id)?cardRemind(x,b):remind(x);else if(a==='edit')openForm(x);else if(a==='ok')setSt(x,'ok');else if(a==='miss'){setMiss(x,true);toast('سجلنا إن '+x.name+' ما جا',()=>setMiss(x,false))}else if(a==='came')setMiss(x,false);
   else{cur=x;$('xt').textContent=`مين ألغى موعد ${x.name}؟`;$('xoff').hidden=gone(x);$('xdlg').showModal()}};
