@@ -499,6 +499,12 @@ dialog h2{margin-bottom:14px}
 .err{color:var(--red);font-weight:500;margin:0 0 12px}
 #toast{position:fixed;inset-inline:16px;bottom:calc(102px + env(safe-area-inset-bottom,0px));max-width:440px;margin:auto;background:var(--ac);color:var(--on);border-radius:30px;padding:8px 22px;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 #toast button{border-color:currentColor}
+/* The line under the words runs out when the message is about to leave. */
+#toast span{position:relative;padding:4px 0 10px}
+#toast span:before,#toast span:after{content:'';position:absolute;inset-inline:0;bottom:0;height:3px;border-radius:3px;background:currentColor}
+#toast span:before{opacity:.22}
+#toast.run span:after{transform-origin:right;animation:tleft 7s linear both!important}
+@keyframes tleft{to{transform:scaleX(0)}}
 </style>
 <dialog id="dlg" aria-labelledby="ft"><form id="form" novalidate>
 <h2 id="ft">موعد جديد</h2>
@@ -854,7 +860,7 @@ let sub='',under='home';
 function openSet(to=''){if(screen!=='set'){under=screen;$('set').style.cssText=$('veil').style.cssText=''}sub=to;screen='set';$('toast').hidden=true;$('set').classList.remove('bye');$('veil').classList.remove('bye');draw();$('set').scrollTop=0;if(to==='noti')showNoti()}
 function closeSet(){if(screen!=='set'||$('set').classList.contains('bye'))return;$('set').classList.add('bye');$('veil').classList.add('bye');setTimeout(()=>{$('set').classList.remove('bye');$('veil').classList.remove('bye');$('set').style.cssText=$('veil').style.cssText='';if(screen==='set'){screen=under;draw();if(under==='home')$('me').focus({preventScroll:true})}},300)}
 function go(s){if(s==='mine')$('mq').value='';if(s==='book'){view='next';more='';oldN=30}still();pinned=false;fold(false);if(screen==='wal'&&s!=='wal'&&wSaved){if(wDirty()){leaveTo=s;$('pdlg').showModal();return}wSaved=null}if(screen==='page'&&s!=='page'&&pgSaved){if(dirty()){leaveTo=s;$('pdlg').showModal();return}sweep(refs(conf.pg));pgSaved=null}screen=s;$('toast').hidden=true;document.querySelector('main').scrollTop=0;if(s==='home'){hday=day(0);early=false}draw();document.querySelector('main').scrollTop=0}
-function toast(m,old){$('toast').lastElementChild.hidden=!old;$('toast').firstElementChild.textContent=m;undo=old;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,7000)}
+function toast(m,old){$('toast').lastElementChild.hidden=!old;$('toast').firstElementChild.textContent=m;undo=old;$('toast').hidden=false;$('toast').classList.remove('run');void $('toast').offsetWidth;$('toast').classList.add('run');clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,7000)}
 function openForm(x){edit=x&&x.id||null;warned='';$('err').hidden=true;$('ft').textContent=edit?'تعديل الموعد':'موعد جديد';
   $('name').value=x?x.name:'';$('phone').value=x?x.phone:'';$('date').value=x?x.date:day(0);$('time').value=x?x.time:'17:00';const kept=x&&x.svc&&!conf.svc.some(s=>s.n===x.svc)?[{n:x.svc,m:x.mins}]:[],sv=x?x.svc||'':conf.svc[0]?.n||'';$('msb').hidden=!conf.svc.length&&!kept.length;
   $('msv').innerHTML=[...conf.svc,...kept].map(s=>`<option>${esc(s.n)}</option>`).join('')+'<option value="">بدون خدمة</option>';$('msv').value=sv;$('mins').value=x&&x.mins||conf.svc[0]?.m||conf.durs[0];$('dlg').showModal()}
