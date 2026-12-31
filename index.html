@@ -167,35 +167,26 @@ li b{font-size:18px;overflow-wrap:anywhere}
 <ul id="list"></ul>
 </section>
 <style>
-.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 0}
-.people{background:var(--card);border:1px solid var(--line);border-radius:32px}
-.nums{max-width:420px;margin-inline:auto}
-.nums div{display:grid;align-content:center;justify-items:center;text-align:center;aspect-ratio:1;border-radius:50%;padding:14px;background:var(--card);border:1px solid var(--line)}
-.nums .ring{border:0;background:radial-gradient(closest-side,var(--card) calc(100% - 9px),#0000 calc(100% - 8px)),conic-gradient(var(--ac) var(--p),var(--line) 0)}
-.nums b{font-size:36px;line-height:1.1}.nums span{font-weight:500}.nums small{color:var(--soft);font-size:13px;line-height:1.35;max-width:15ch}
-.hero{margin-top:20px}
-.soon{display:grid;justify-items:center;text-align:center;padding:16vh 16px 0}.soon i{display:grid;place-content:center;width:112px;height:112px;margin-bottom:20px;border-radius:50%;background:var(--card);border:3px solid var(--ac);color:var(--ac)}.soon svg{width:46px;height:46px;fill:none;stroke:currentColor;stroke-width:1.800;stroke-linecap:round;stroke-linejoin:round}.soon strong{font-size:24px}.soon p{margin:6px 0 0;max-width:28ch;color:var(--soft)}
-#stats h2{margin:32px 0 4px}
-.people{padding:6px 18px}.people div{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.people div:last-child{border:0}
-.people span{flex:1;overflow-wrap:anywhere}.people small{display:block;color:var(--soft);font-size:14px}
-#bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:12px}
-.dot{display:grid;place-items:center;aspect-ratio:1;margin-bottom:4px}.dot b{display:grid;place-content:center;aspect-ratio:1;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:14px;line-height:1}
-.mx .dot b{background:var(--ac);border-color:var(--ac);color:var(--on)}.mx{font-weight:700}
+.ctop+h1{margin-top:16px}
+/* My shop: the money first, then a line for each thing with its news on it */
+#mrev{display:block;width:100%;margin-top:18px;padding:20px 20px 16px;border:0;border-radius:24px;background:var(--card);text-align:start;font-weight:400}#mrev>span{display:flex;align-items:center;justify-content:space-between;color:var(--soft);font-size:15px}#mrev>b{display:block;margin-top:2px;font-size:44px;line-height:1.25}#mrev>b small{font-size:18px;font-weight:500}#mrev>em{display:block;color:var(--soft);font-style:normal;font-size:14.500px}
+.mb{display:flex;align-items:flex-end;gap:6px;height:84px;margin-top:18px}.mb.thin{gap:2px}.mb i{flex:1;min-height:3px;border-radius:4px;background:color-mix(in srgb,var(--ac) 45%,var(--card))}.mb i.z{background:var(--line)}.mb i:last-child{background:var(--ac)}.ml{display:flex;gap:6px;margin-top:6px;color:var(--soft);font-size:12px}.ml span{flex:1;text-align:center}.ml span:last-child{color:var(--ac);font-weight:700}
+#mls{margin-top:14px}#mls button{display:flex;align-items:center;gap:16px;width:100%;min-height:76px;padding:12px 2px;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:start;font-weight:400}#mls button:last-child{border:0}#mls span{flex:1;min-width:0}#mls b{display:block;font-size:18px;line-height:1.4}#mls small{color:var(--soft);font-size:14.500px}#mls .hot{color:var(--ac);font-weight:700}
+#mls svg,#mrev>span svg{flex:none;width:25px;height:25px;fill:none;stroke:var(--ink);stroke-width:1.500;stroke-linecap:round;stroke-linejoin:round}#mls .ar,#mrev .ar{width:18px;height:18px;stroke:var(--soft);stroke-width:1.800}
+#stats h2{margin:34px 0 4px}#money .orb{display:block;justify-items:normal;width:auto;aspect-ratio:auto;padding:0;border:0;border-radius:0;background:none;color:var(--ink);text-align:start;overflow:visible}#money .orb>span{display:block;max-width:none;margin:0;color:var(--soft);font-size:15px;text-align:start}#money{text-align:start}#money .orb b{display:inline;font-size:58px;line-height:1.2}#money .orb small{margin-inline-start:8px;font-size:20px}#money .orb strong{display:block;margin-bottom:12px}#money .under{margin:0;max-width:none;text-align:start}
+.hero{margin-top:22px}#mday .mb{height:120px}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:26px;border-top:1px solid var(--line)}.nums div{padding:16px 0;border-bottom:1px solid var(--line)}.nums div:nth-child(even){padding-inline-start:18px;border-inline-start:1px solid var(--line)}.nums b{display:block;font-size:32px;line-height:1.2}.nums span{display:block;font-weight:500}.nums small{color:var(--soft);font-size:13.500px;line-height:1.4}
+.people div{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.people i{flex:none;display:grid;place-content:center;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:none;color:var(--ac);font-style:normal;font-size:17px;font-weight:700}.people span{flex:1;overflow-wrap:anywhere}.people small{display:block;color:var(--soft);font-size:14px}
+#bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;margin-top:18px;text-align:center;font-size:12px;color:var(--soft)}#bars b{display:block;margin-bottom:4px;font-size:14px;color:var(--ink)}#bars i{display:block;margin-bottom:6px;border-radius:5px;background:color-mix(in srgb,var(--ac) 30%,var(--card))}#bars .mx,#bars .mx b{color:var(--ac);font-weight:700}#bars .mx i{background:var(--ac)}
+#wnum .big{display:flex;align-items:baseline;gap:10px;margin:26px 0 0;padding:14px 0;border-block:1px solid var(--line);font-size:17px}#wnum .big b{font-size:36px;line-height:1.1}#wnum h2{margin:26px 0 4px;font-size:18px}
 </style>
 <section id="stats" hidden>
-<h1>الإحصائيات</h1>
-<div class="soon"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.700 6.300a1 1 0 0 0 0 1.400l1.600 1.600a1 1 0 0 0 1.400 0l3.300-3.300a6 6 0 0 1-7.900 7.900l-6.500 6.500a2.100 2.100 0 0 1-3-3l6.500-6.500a6 6 0 0 1 7.900-7.900z"/></svg></i><strong>قيد الصيانة</strong><p>نجهز لك شي أفضل هنا. مواعيدك وبياناتك محفوظة.</p></div>
-<div id="full" hidden>
-<div class="tabs" id="per" style="margin-top:14px"><button data-n="7">آخر 7 أيام</button><button data-n="30">آخر 30 يوم</button></div>
-<div class="hero" id="money"></div>
-<div class="nums" id="nums"></div>
-<h2>زبائن ما رجعوا</h2><p class="note" style="margin-top:0">آخر زيارة لهم قبل أكثر من شهر، وما عندهم موعد جاي.</p>
-<div id="lost"></div>
-<h2>متى تزحم؟</h2><p class="note" id="busy" style="margin-top:0"></p>
-<div id="bars"></div>
-<h2>أكثر زبائنك زيارة</h2>
-<div id="best" style="margin-top:10px"></div>
-</div>
+<div class="ctop"><button class="rnd" data-mine aria-label="رجوع لمحلي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><h1 id="sth"></h1>
+<div id="srev"><div class="tabs" id="per" style="margin-top:14px"><button data-n="7">آخر 7 أيام</button><button data-n="30">آخر 30 يوم</button></div>
+<div class="hero" id="money"></div><div id="mday"></div><div class="nums" id="nums"></div></div>
+<div id="sbusy"><h2>متى تزحم؟</h2><p class="note" id="busy" style="margin-top:0"></p><div id="bars"></div>
+<h2>أكثر زبائنك زيارة</h2><div id="best"></div>
+<h2>زبائن ما رجعوا</h2><p class="note" style="margin-top:0">آخر زيارة لهم قبل أكثر من شهر، وما عندهم موعد جاي.</p><div id="lost"></div></div>
 </section>
 <style>
 label{display:block;font-weight:500;margin-bottom:14px}
@@ -296,11 +287,6 @@ textarea{padding:14px 18px;min-height:130px;resize:vertical}
 <div id="qc"><b id="qn"></b><small id="qs"></small><div id="qr" role="img" aria-label="باركود الحجز"></div><p>صوره واحجز موعدك</p></div>
 <div class="row"><button id="design">صمم صفحتك</button><a class="go" id="prev">شوف صفحة الزبون</a></div>
 <p class="note">الباركود ثابت لك، ما يتغير حتى لو غيرت اسمك أو انتقلت لمحل ثاني.</p>
-<h2 class="gh" style="margin-top:30px">بطاقة <bdi>Wallet</bdi></h2>
-<p class="note" style="margin:0 0 14px">الزبون يضيفها في جواله، ويشوف موعده ويحجز منها، ويوصله تذكيرك عليها. تشتغل على الآيفون، والأندرويد قريبًا.</p>
-<div class="seg" data-ws aria-label="شكلها على"><button data-v="0">جوال عربي</button><button data-v="1">جوال إنجليزي</button></div>
-<div class="wc" id="wview"></div>
-<button id="wdes" style="width:100%">صمم البطاقة</button>
 <h2 class="gh" style="margin-top:30px">ورقة الطباعة</h2>
 <p class="note" style="margin:0 0 14px">اطبعها وحطها على طاولة الحلاقة. الزبون يصورها بجواله ويحجز، والموعد يطلع عندك هنا.</p>
 <img id="poster" alt="ورقة الباركود الجاهزة للطباعة" style="display:block;width:62%;max-width:240px;margin:0 auto 16px;border-radius:20px;background:#fff;aspect-ratio:1240/1748">
@@ -315,8 +301,15 @@ textarea{padding:14px 18px;min-height:130px;resize:vertical}
 .cbx{position:relative;margin-top:20px;padding:18px 18px 42px;border-radius:24px;background:var(--card)}.cbx svg{display:block;width:100%;margin-top:8px}.cbx path{fill:none;stroke:color-mix(in srgb,var(--soft) 60%,var(--card));stroke-width:1.500;stroke-linecap:round}.cbx circle{fill:var(--ink)}.cbx .due{fill:var(--card);stroke:var(--ac);stroke-width:2}.cbx p{position:absolute;bottom:14px;margin:0;transform:translateX(-50%);white-space:nowrap;color:var(--ac);font-size:13.500px}
 #cact{display:flex;gap:10px;align-items:center;margin-top:16px}#cact>*{flex:1;min-height:50px}#cact .cdid{display:grid;place-content:center}#cnote{width:100%;min-height:92px;margin:10px 0 0;padding:14px 18px;border:1px solid #0000;border-radius:24px;background:var(--card);line-height:1.7;resize:vertical}.cv{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}.cv small{color:var(--soft);font-size:14px}
 </style>
+<section id="wcard" hidden><h1>البطاقة</h1>
+<p class="note" style="margin:4px 0 16px">الزبون يضيفها في <bdi>Apple Wallet</bdi>، يحجز منها ويوصله تذكيرك عليها.</p>
+<div class="row" id="wact" style="margin:0 0 18px"><button class="main" id="wsend">أرسلها لزبائنك</button><button id="wdes">عدّل التصميم</button></div><button class="main" id="wsign" data-sign="wcard" style="width:100%;margin:0 0 18px" hidden>سجل وصمم بطاقتك</button>
+<div class="seg" data-ws aria-label="شكلها على"><button data-v="0">جوال عربي</button><button data-v="1">جوال إنجليزي</button></div>
+<div class="wc" id="wview"></div>
+<div id="wnum"></div></section>
+<section id="mine" hidden><h1>محلي</h1><button id="mrev" data-to="money"></button><div id="mls"></div></section>
 <section id="card" hidden>
-<div id="clist"><h1>زبائني</h1><label class="fnd"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4 4"/></svg><input id="cq" type="search" autocomplete="off" aria-label="دور باسم الزبون أو رقمه" placeholder="دور باسم الزبون أو رقمه"></label><div id="clate"></div><div id="call"></div></div>
+<div id="clist"><div class="ctop"><button class="rnd" data-mine aria-label="رجوع لمحلي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><h1>زبائني</h1><label class="fnd"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4 4"/></svg><input id="cq" type="search" autocomplete="off" aria-label="دور باسم الزبون أو رقمه" placeholder="دور باسم الزبون أو رقمه"></label><div id="clate"></div><div id="call"></div></div>
 <div id="cone" hidden><div class="ctop"><button class="rnd" id="cback" aria-label="رجوع لزبائني"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><a class="go" id="ccall" aria-label="اتصل عليه"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h3l2 5-2.500 1.500a11 11 0 0 0 5 5L15 12l5 2v3a3 3 0 0 1-3 3A14 14 0 0 1 3 6a3 3 0 0 1 3-3z"/></svg></a></div>
 <h1 id="cname"></h1><p id="cst"></p><div id="crhy"></div><div id="cact"></div><div id="cnbox"><h2>ملاحظاتك عنه</h2><textarea id="cnote" maxlength="500" aria-label="ملاحظاتك عنه" placeholder="مثال: تدريج 2 من الجنب، وما يحب الموس"></textarea><p class="note">ما يشوفها إلا أنت.</p></div><div id="cvis"></div></div>
 </section>
@@ -448,8 +441,8 @@ nav #open[aria-current=page]::after{bottom:2px}
 
 <nav aria-label="القائمة">
 <div class="pill">
-<button data-s="card" aria-label="زبائني"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.300" r="3.600"/><path d="M2.700 19.500c.4-3.700 3-5.700 6.300-5.700s5.900 2 6.300 5.700M15.500 5a3.500 3.500 0 0 1 0 6.600M17.800 14.300c2 .7 3.300 2.500 3.500 5.200"/></svg></button>
-<button data-s="stats" aria-label="الإحصائيات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V4M19 20V9.500"/></svg></button>
+<button data-s="mine" aria-label="محلي"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.500" cy="6.500" r="2.700"/><circle cx="6.500" cy="17.500" r="2.700"/><path d="M8.700 8.200 20 18M8.700 15.800 20 6"/></svg></button>
+<button data-s="wcard" aria-label="البطاقة"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.500" width="18" height="13.200" rx="2"/><path d="M3 10h18M6.700 14.800h4"/></svg></button>
 <div class="hub"><button id="open" data-s="link" aria-label="الباركود"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M21.500 17H38.500V53a11.500 11.500 0 0 0 23 0V46.360L78.500 34.220V53a28.500 28.500 0 0 1-57 0zM61.500 39.640V21.430L67.700 17H78.500V27.500z"/><linearGradient id="fb" gradientUnits="userSpaceOnUse" x1="51" y1="74" x2="74" y2="36"><stop offset="0" style="stop-color:var(--ac);stop-opacity:.12"/><stop offset=".35" style="stop-color:var(--ac);stop-opacity:.34"/><stop offset="1" style="stop-color:var(--ac);stop-opacity:.5"/></linearGradient><path style="fill:url(#fb)" d="M47 64A11.5 11.5 0 0 0 61.5 53V46.36L78.5 34.22V53A28.5 28.5 0 0 1 56 80.86L50 64.5Z"/></svg><canvas id="morph" width="160" height="160" aria-hidden="true"></canvas></button></div>
 <button data-s="book" aria-label="الحجوزات"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.500" width="16" height="14.700" rx="2"/><path d="M4 10h16M8.300 3.500v3.700M15.700 3.500v3.700"/></svg></button>
 <button data-s="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.800 12 4l8 6.800V19a1.200 1.200 0 0 1-1.200 1.200H5.200A1.200 1.200 0 0 1 4 19z"/><path d="M9.800 20v-5.200h4.400V20"/></svg></button>
@@ -579,7 +572,7 @@ const back=new URLSearchParams(location.hash.slice(1));let fromMail='';
 if(back.get('access_token')){setSes({a:back.get('access_token'),r:back.get('refresh_token'),x:Date.now()+((+back.get('expires_in')||3600)-60)*1000});fromMail=back.get('type')||'';history.replaceState(null,'',location.pathname)}
 else if(back.get('error_code')||back.get('error')){fromMail='bad';history.replaceState(null,'',location.pathname)}
 const skipped=()=>{try{return localStorage.getItem('ustavu-later')===conf.id}catch{return false}};
-function leave(){more='';cInfo={};cCards=new Set();cSel='';setSes(null);items=[];shut=[];known=null;conf={...conf,id:'',slug:''};screen='auth';draw()}
+function leave(){more='';cInfo={};cCards=new Set();cCount=0;cLog=[];cSel='';setSes(null);items=[];shut=[];known=null;conf={...conf,id:'',slug:''};screen='auth';draw()}
 let onCard=new Set();
 async function sync(){if(!ses||busy)return;if(!G)api('rpc/my_cards','POST',{}).then(l=>{const k=[...onCard].join();onCard=new Set(l);if([...onCard].join()!==k)draw()}).catch(()=>{});
   const [la,sh]=await Promise.all([api(`appointments?select=*&shop_id=eq.${conf.id}&order=day.desc,start.desc&limit=1000`),api(`blocks?select=*&shop_id=eq.${conf.id}&day=gte.${day(0)}&order=day,from_min&limit=500`)]),l=la.map(row);if(busy||!ses)return;shut=sh;const was=known?new Map(items.map(x=>[x.id,x])):new Map(),did=l.filter(x=>was.has(x.id)&&x.guest&&!gone(x)&&(x.guest!==was.get(x.id).guest||x.guest==='moved'&&x.date+x.time!==was.get(x.id).date+was.get(x.id).time));
@@ -595,7 +588,7 @@ async function enter(){let s=(await api('shops?select=*'))[0];let moved=false;if
   conf={barber:s.barber||'',share:s.share??null,cancel:s.cancel_h||2,shop:s.name,tpl:s.tpl||TPL,from:s.open_h,to:s.close_h,durs:s.durations,prices:s.prices||{},notify:{new:true,off:true,move:true,...s.notify},w:{name:'',line:'',name2:'',line2:'',col:'',btn:'',tel:'',design:'',qr:false,...s.wallet},pg:Object.fromEntries(['bio','logo','cover','gallery','accent','theme','insta','map_url'].map(k=>[k,s[k]])),id:s.id,slug:s.slug,code:s.code};
   $('bname').value=conf.barber;$('sname').value=conf.shop;$('tpl').value=conf.tpl;$('from').value=conf.from;$('to').value=conf.to;
   fillPrices();fillShare();fillCan();showUrl();
-  if(screen==='auth'||screen==='newpw'){screen=location.hash==='#link'?'link':'home';let want='';try{want=sessionStorage.getItem('ustavu-want')||'';if(!G)sessionStorage.removeItem('ustavu-want')}catch{}if(want==='link'&&!G)screen='link';if(!G&&!called()&&!skipped()){screen='start';step=1;fillStart()}};if(location.hash)history.replaceState(null,'',location.pathname);draw();const p=fee()||Math.max(0,...Object.values(conf.prices).map(Number));if(p&&Object.keys(DUR).some(k=>+conf.prices[k]!==p)){conf={...conf,prices:same(p)};fillPrices();saveShop({prices:conf.prices})}
+  if(screen==='auth'||screen==='newpw'){screen=location.hash==='#link'?'link':'home';let want='';try{want=sessionStorage.getItem('ustavu-want')||'';if(!G)sessionStorage.removeItem('ustavu-want')}catch{}if((want==='link'||want==='wcard')&&!G)screen=want;if(!G&&!called()&&!skipped()){screen='start';step=1;fillStart()}};if(location.hash)history.replaceState(null,'',location.pathname);draw();const p=fee()||Math.max(0,...Object.values(conf.prices).map(Number));if(p&&Object.keys(DUR).some(k=>+conf.prices[k]!==p)){conf={...conf,prices:same(p)};fillPrices();saveShop({prices:conf.prices})}
   await sync();if(moved)toast('نقلنا إعداداتك لحسابك')}
 const bad=()=>toast('ما انحفظ. شيك على النت وجرب مرة ثانية.');
 async function write(f){busy++;try{return await f()}catch{bad();return null}finally{busy--;sync().catch(()=>{})}}
@@ -604,9 +597,9 @@ const names={new:'ما انرسل تذكير',sent:'انرسل، ننتظر رد
 const by=(a,b)=>(a.date+a.time).localeCompare(b.date+b.time);
 function draw(){
   const base=screen==='set'?under:screen,open=screen==='set';
-  for(const s of['auth','newpw','start','home','book','stats','card','link','page','wal'])$(s).hidden=s!==base;$('set').hidden=$('veil').hidden=!open;document.querySelector('main').inert=document.querySelector('nav').inert=open||!$('tour').hidden;
+  for(const s of['auth','newpw','start','home','book','stats','card','link','page','wal','mine','wcard'])$(s).hidden=s!==base;$('set').hidden=$('veil').hidden=!open;document.querySelector('main').inert=document.querySelector('nav').inert=open||!$('tour').hidden;
   document.querySelector('nav').hidden=['auth','newpw','start','page','wal'].includes(base);
-  all('nav button').forEach(b=>b.dataset.s===(base==='page'||base==='wal'?'link':base)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  all('nav button').forEach(b=>b.dataset.s===({page:'link',wal:'wcard',stats:'mine',card:'mine'}[base]||base)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   all('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
   const live=items.filter(x=>x.st!=='no').sort(by);
   const hd=hday<day(0)?day(0):hday;$('shop').textContent=(new Date().getHours()<12?'صباح الخير':'مساء الخير')+(called()?`، ${called()}`:'');$('today').textContent=fmt(hd,{weekday:'long',day:'numeric',month:'long'}).replace(/ (?=\d)/,'، ').replace('،،','،');if(base==='home')drawDay(live);
@@ -625,7 +618,7 @@ function draw(){
 <div class="acts" data-id="${esc(x.id)}">${gone(x)?(x.missed?'<button data-a="came" style="flex:1">لا، جا</button>':'<button data-a="miss" style="flex:1">ما جا</button>'):x.st==='new'?'<button class="main" data-a="remind">تذكير</button>':x.st==='sent'?'<button class="main" data-a="ok">أكد</button>':''}<button data-a="more" aria-expanded="${more===x.id}">${more===x.id?'أقل':'المزيد'}</button>${more!==x.id?'':`${x.st==='new'?'':'<button data-a="remind">أعد التذكير</button>'}<button data-a="edit">تعديل</button><button data-a="no">الزبون اعتذر</button><button data-a="off" class="danger">ما أقدر</button>`}</div></li>`).join('')||(locks||outs?'':'<li class="empty">ما فيه مواعيد هنا. اضغط "موعد جديد" وأضف أول واحد.</li>'));
   $('me').style.backgroundImage=pic(conf.pg.logo);$('me').textContent=conf.pg.logo?'':[...called()][0]||'U';
   for(const d of all('#set [data-sub]'))d.hidden=d.dataset.sub!==sub;$('sx').hidden=!!sub;$('sb').hidden=!sub;$('stt').textContent=document.querySelector(`#set [data-sub="${sub}"] h1`).textContent;
-  if(base==='stats')drawStats();if(base==='card')drawClients();if(base==='page')paintPage();if(base==='link'&&!G||base==='wal')drawCard(base==='wal');if(base==='link'&&!G&&conf.id)packArt();
+  if(base==='stats')drawStats();if(base==='card')drawClients();if(base==='page')paintPage();if(base==='mine')drawMine();if(base==='wcard'||base==='wal')drawCard(base==='wal');if(base==='wcard')drawNum();if((base==='link'||base==='wcard')&&!G&&conf.id)packArt();
 }
 // One tap to call, for today's and coming bookings.
 const ring=x=>{const p=intl(x.phone);return p&&x.date>=day(0)?`<a class="call" href="tel:+${p}" aria-label="اتصل على ${esc(x.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.600 10.800a15 15 0 0 0 6.600 6.600l2.200-2.200a1 1 0 0 1 1-.250 11.400 11.400 0 0 0 3.600.570 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1 11.400 11.400 0 0 0 .570 3.600 1 1 0 0 1-.250 1z"/></svg></a>`:''};
@@ -678,7 +671,27 @@ const count=(n,one,two,few,many)=>n===1?one:n===2?two:n<=10?n+' '+few:n+' '+many
 const agoT=n=>n===0?'اليوم':n===1?'أمس':n===2?'قبل يومين':n<=10?`قبل ${n} أيام`:`قبل ${n} يوم`;
 const ava=p=>`<i class="ava" aria-hidden="true" style="font-style:normal">${esc([...p.name.trim()][0]||'')}</i>`;
 let per=7;
+// What came in over the last days, one bar a day. A barber on a salary sees his haircuts instead of money.
+let stm='money';
+function days(n){const pay=conf.share===0,d=[...Array(n).keys()].map(i=>day(i-n+1)),v=Object.fromEntries(d.map(k=>[k,0]));for(const x of items)if(x.st!=='no'&&!x.missed&&gone(x)&&x.date in v)v[x.date]+=pay?1:val(x);return d.map(k=>[k,v[k]])}
+const dayBars=n=>{const l=days(n),mx=Math.max(...l.map(x=>x[1]));return mx?`<div class="mb${n>7?' thin':''}" aria-hidden="true">${l.map(([,v])=>`<i class="${v?'':'z'}" style="height:${Math.round(v/mx*100)}%"></i>`).join('')}</div>${n>7?'':`<div class="ml" aria-hidden="true">${l.map(([d],i)=>`<span>${i===n-1?'اليوم':fmt(d,{weekday:'long'}).replace(/^ال/,'')}</span>`).join('')}</div>`}`:''};
+const ARR='<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+function drawMine(){const pay=conf.share===0,cur=days(7).reduce((a,x)=>a+x[1],0),old=days(14).slice(0,7).reduce((a,x)=>a+x[1],0),m=Math.round(cur),o=Math.round(old),priced=pay||fee()>0||m>0,df=Math.abs(m-o),un=pay?'':' ريال';
+  $('mrev').innerHTML=`<span>${pay?'حلاقاتك آخر 7 أيام':'دخلك آخر 7 أيام'}${ARR}</span>`+(priced?`<b>${m.toLocaleString('en-US')} <small>${pay?'حلاقة':'ريال'}</small></b><em>${!o?(m?'':'يطلع هنا أول ما يخلص موعد.'):df?`${m>o?'أكثر':'أقل'} من الأسبوع اللي قبله بـ ${df.toLocaleString('en-US')}${un}`:'نفس الأسبوع اللي قبله'}</em>${dayBars(7)}`:'<em>حط سعر الحلاقة ويطلع لك دخلك هنا.</em>');
+  const c=clients(),late=c.filter(x=>x.late).length,rec=items.filter(x=>x.st!=='no'&&x.date>day(-60)&&x.date<=day(0)),w={};for(const x of rec){const k=fmt(x.date,{weekday:'long'});w[k]=(w[k]||0)+1}const top=Object.entries(w).sort((a,b)=>b[1]-a[1])[0];
+  const L=[['clients','زبائني',late?`<small class="hot">${late===1?'زبون واحد تأخر عن عادته':late===2?'زبونين تأخروا عن عادتهم':count(late,'','','زبائن','زبون')+' تأخروا عن عادتهم'}</small>`:`<small>${c.length?count(c.length,'زبون واحد','زبونين','زبائن','زبون'):'يطلعون هنا أول ما يحجزون'}</small>`,'<circle cx="9" cy="8.300" r="3.600"/><path d="M2.700 19.500c.4-3.700 3-5.700 6.300-5.700s5.900 2 6.300 5.700M15.500 5a3.500 3.500 0 0 1 0 6.600M17.800 14.300c2 .7 3.300 2.500 3.500 5.200"/>'],
+    ['stats','الإحصائيات',`<small>${rec.length>=10?`أزحم يوم عندك ${top[0]}`:'متى تزحم، ومين أكثر زبائنك زيارة'}</small>`,'<path d="M5 20v-6M12 20V4M19 20V9.500"/>'],
+    ['time','المواعيد والسعر',`<small>من ${hour(conf.from)} إلى ${hour(conf.to)}${fee()?`، ${sar(fee())}`:''}</small>`,'<circle cx="12" cy="12" r="8.300"/><path d="M12 7.300V12l3.200 2"/>']];
+  $('mls').innerHTML=L.map(([k,t,x,i])=>`<button data-to="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${i}</svg><span><b>${t}</b>${x}</span>${ARR}</button>`).join('')}
+$('mine').onclick=e=>{const k=e.target.closest('[data-to]')?.dataset.to;if(!k)return;if(k==='time'){openSet('time');return}if(k==='clients'){cSel=cQ=$('cq').value='';cAll=false;return go('card')}stm=k;go('stats')};
+document.addEventListener('click',e=>{if(e.target.closest('[data-mine]'))go('mine')});
+// The card page: how it looks, how many have it, and who was reminded on it.
+let cCount=0,cLog=[];
+function drawNum(){$('wact').hidden=!!G;$('wsign').hidden=!G;if(G){$('wnum').innerHTML='';return}const nm={};for(const x of items){const k=who(x);if(k)nm[k]=x.name}
+  const l=cLog.filter(x=>nm[x.k]);$('wnum').innerHTML=(cCount?`<p class="big"><b>${cCount}</b>${cCount>2&&cCount<11?'زبائن عندهم بطاقتك':'زبون عنده بطاقتك'}</p>`:'<p class="note" style="margin-top:22px">ما أضافها أحد للحين. أرسلها لزبائنك، وكل واحد يضيفها يطلع لك هنا.</p>')+(l.length?`<h2>آخر التذكيرات عليها</h2>${l.map(x=>{const d=new Date(x.at);return `<div class="cv">${esc(nm[x.k])}<small>${agoT(cAgo([d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-')))}، ${clock(pad(d.getHours())+':'+pad(d.getMinutes()))} ${half(pad(d.getHours())+':00')}</small></div>`}).join('')}`:'')}
+$('wsend').onclick=async()=>{const u='https://ustavu.netlify.app/'+conf.slug,t=`${called()?`معك ${called()}. `:''}هذي بطاقتي، افتح الرابط من الآيفون واضغط "أضف البطاقة إلى Wallet"، وتحجز منها متى ما تبي:`;if(navigator.share){try{await navigator.share({text:t,url:u});return}catch(e){if(e.name==='AbortError')return}}open('https://wa.me/?text='+encodeURIComponent(t+'\n'+u),'_blank','noopener')};
 function drawStats(){
+  const rv=stm==='money';$('sth').textContent=rv?'الإيرادات':'الإحصائيات';$('srev').hidden=!rv;$('sbusy').hidden=rv;$('mday').innerHTML=rv&&(conf.share===0||fee()>0||items.some(x=>x.price>0))?dayBars(per):'';
   all('#per button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===per));
   const live=items.filter(x=>x.st!=='no'),past=live.filter(gone),done=past.filter(x=>!x.missed),inn=(x,a,b)=>x.date>day(a)&&x.date<=day(b);
   const cur=done.filter(x=>inn(x,-per,0)),old=done.filter(x=>inn(x,-2*per,-per)),miss=past.filter(x=>x.missed&&inn(x,-per,0)),sum=l=>Math.round(l.reduce((a,x)=>a+val(x),0)),pay=conf.share===0;
@@ -696,7 +709,7 @@ function drawStats(){
   else{const wd=d=>{const[y,mo,dd]=d.split('-');return new Date(y,mo-1,dd).getDay()},D=[0,1,2,3,4,5,6].map(i=>[new Date(2026,1,1+i).toLocaleDateString('ar-SA-u-ca-gregory',{weekday:'long'}),rec.filter(x=>wd(x.date)===i).length]),H={};
     rec.forEach(x=>{const h=+x.time.slice(0,2);H[h]=(H[h]||0)+1});const mx=Math.max(...D.map(x=>x[1])),mn=Math.min(...D.map(x=>x[1])),hh=+Object.entries(H).sort((a,b)=>b[1]-a[1])[0][0],q=D.filter(x=>x[1]===mn).map(x=>x[0]);
     $('busy').textContent=`أزحم وقت عندك ${D.find(x=>x[1]===mx)[0]}، وأكثر المواعيد حوالي الساعة ${hour(hh)}. ${q.length<=2?`أهدى ${q.length===1?'يوم':'أيامك'}: ${q.join(' و')}.`:''} (آخر شهرين)`;
-    $('bars').innerHTML=D.map(([a,b])=>`<div class="${b===mx?'mx':''}"><div class="dot"><b style="width:${58+42*b/mx}%">${b}</b></div>${a.replace(/^ال/,'')}</div>`).join('')}
+    $('bars').innerHTML=D.map(([a,b])=>`<div class="${b===mx?'mx':''}"><b>${b}</b><i style="height:${Math.max(3,Math.round(96*b/mx))}px"></i>${a.replace(/^ال/,'')}</div>`).join('')}
   const best=Object.values(ppl).filter(p=>p.n>1).sort((a,b)=>b.n-a.n||b.sum-a.sum).slice(0,5);
   $('best').innerHTML=best.length?`<div class="people">${best.map(p=>`<div>${ava(p)}<span><b>${esc(p.name)}</b><small>آخر زيارة ${agoT(ago(p.last))}</small></span><span style="flex:none;text-align:left">${count(p.n,'زيارة','زيارتين','زيارات','زيارة')}${Math.round(p.sum)?`<small>${sar(Math.round(p.sum))}</small>`:''}</span></div>`).join('')}</div>`:'<p class="note">يطلعون هنا أول ما يجيك زبون أكثر من مرة.</p>';
 }
@@ -773,7 +786,7 @@ mn.addEventListener('scroll',()=>{const y=mn.scrollTop,d=y-last,max=mn.scrollHei
 const unfold=()=>{pinned=true;fold(false)};
 nav.addEventListener('touchstart',e=>{eaten='';if(e.target.closest('.hub')&&nav.classList.contains('mini')){eaten='open';unfold()}},{passive:true});
 mn.addEventListener('touchstart',()=>{pinned=false;run=0},{passive:true});mn.addEventListener('wheel',()=>{if(performance.now()-moved>150)pinned=false},{passive:true});
-nav.onclick=e=>{const b=e.target.closest('button');if(eaten&&b?.id===eaten){eaten='';return}if(b?.id==='open'&&nav.classList.contains('mini'))return unfold();if(b){if(b.id==='open'){met++;try{localStorage.setItem('ustavu-qr',met)}catch{}}if(b.dataset.s==='book')view='today';if(b.dataset.s==='card'){cSel=cQ=$('cq').value='';cAll=false;loadClients().catch(()=>{})}go(b.dataset.s)}};
+nav.onclick=e=>{const b=e.target.closest('button');if(eaten&&b?.id===eaten){eaten='';return}if(b?.id==='open'&&nav.classList.contains('mini'))return unfold();if(b){if(b.id==='open'){met++;try{localStorage.setItem('ustavu-qr',met)}catch{}}if(b.dataset.s==='book')view='today';if(['mine','wcard'].includes(b.dataset.s))loadClients().catch(()=>{});go(b.dataset.s)}};
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b){view=b.dataset.v;draw()}};
 $('add').onclick=()=>openForm();
 const pad=n=>String(n).padStart(2,'0'),hour=h=>h===24?'12 بالليل':clock(pad(h)+':00')+' '+half(pad(h)+':00');
@@ -782,7 +795,7 @@ $('to').innerHTML=[...Array(24).keys()].map(h=>`<option value="${h+1}">${hour(h+
 // My customers. The app learns how often each one comes from his past visits, and shows who is late.
 let cInfo={},cCards=new Set(),cSel='',cQ='',cAll=false;
 const cKey=x=>who(x)||'n:'+x.name.trim(),cAgo=d=>Math.round((new Date(day(0))-new Date(d))/864e5);
-async function loadClients(){if(G||!ses)return;const q=await api('rpc/my_clients','POST',{});if(!q?.info)return;const n=Object.fromEntries(q.info.map(c=>[c.k,c])),old=JSON.stringify([cInfo,[...cCards]]);cInfo=n;cCards=new Set(q.cards);if(screen==='card'&&JSON.stringify([cInfo,[...cCards]])!==old)drawClients()}
+async function loadClients(){if(G||!ses)return;const q=await api('rpc/my_clients','POST',{});if(!q?.info)return;const now=()=>JSON.stringify([cInfo,[...cCards],cCount,cLog]),old=now();cInfo=Object.fromEntries(q.info.map(c=>[c.k,c]));cCards=new Set(q.cards);cCount=q.count||0;cLog=q.log||[];if(now()!==old){if(screen==='card')drawClients();if(screen==='wcard')drawNum()}}
 const cEvery=n=>n<=5?`كل ${n} أيام`:n<=9?'كل أسبوع':n<=17?'كل أسبوعين':n<=25?'كل 3 أسابيع':n<=36?'كل شهر':`كل ${n} يوم`,cDays=n=>count(n,'يوم','يومين','أيام','يوم');
 function clients(){const m=new Map();
   for(const x of [...items].sort(by)){if(x.st==='no')continue;const k=cKey(x);let c=m.get(k);if(!c)m.set(k,c={k,name:'',phone:'',v:[],next:null});c.name=x.name;c.phone=x.phone||c.phone;if(!gone(x))c.next??=x;else if(!x.missed)c.v.push(x)}
@@ -879,7 +892,7 @@ const isAr=s=>/[\u0600-\u06ff]/.test(s),wLogo=()=>conf.pg.logo;
 // The words on the card. A phone in English shows the English ones when he wrote them.
 const wHasEn=()=>!!(conf.w.name2||conf.w.line2),wTxt=en=>{const w=conf.w,n=w.name||called()||'محل الحلاقة';return en&&wHasEn()?[w.name2||n,w.line2||'']:[n,w.line||'']};
 const WF={metal:[300,'Alexandria'],lines:[400,'Amiri']},wf=(d,z)=>`${WF[d][0]} ${z}px ${WF[d][1]},"IBM Plex Sans Arabic",Tahoma,sans-serif`;
-const imgs={};const wImg=p=>{if(!p)return null;let i=imgs[p];if(!i){i=imgs[p]=new Image();i.crossOrigin='anonymous';i.onload=()=>{i.ok=true;if(screen==='link'||screen==='wal')draw()};i.src=URL_+'/storage/v1/object/public/shop/'+encodeURI(p)}return i.ok?i:null};
+const imgs={};const wImg=p=>{if(!p)return null;let i=imgs[p];if(!i){i=imgs[p]=new Image();i.crossOrigin='anonymous';i.onload=()=>{i.ok=true;if(screen==='wcard'||screen==='link'||screen==='wal')draw()};i.src=URL_+'/storage/v1/object/public/shop/'+encodeURI(p)}return i.ok?i:null};
 const fill=(x,i,a,b,f=.5)=>{const k=Math.max(a/i.naturalWidth,b/i.naturalHeight),q=i.naturalWidth*k,z=i.naturalHeight*k;x.drawImage(i,(a-q)/2,(b-z)*f,q,z)};
 const lin=(x,a,b,c,d,l)=>{const g=x.createLinearGradient(a,b,c,d);l.forEach(([p,q])=>g.addColorStop(p,q));return g};
 const say=(x,d,s,px,py,z,max,col,al)=>{if(!s)return z;x.font=wf(d,z);const w=x.measureText(s).width;if(w>max){z*=max/w;x.font=wf(d,z)}x.direction=isAr(s)?'rtl':'ltr';x.textAlign=al;x.textBaseline='alphabetic';x.fillStyle=col;x.fillText(s,px,py);return z};
@@ -901,7 +914,7 @@ function paintCard(x,W,H,d,en,show){const k=W/358,s=448/FACE,c=wBase(d),ink=wInk
 function paintStrip(x,W,H,d,en){const k=W/375,c=wBase(d),ink=wInk(d),qr=!!conf.w.qr,[n,l]=wTxt(en),r=isAr(n)||qr;x.setTransform(k,0,0,k,0,0);
   {x.fillStyle=d==='metal'?lin(x,0,0,375,144,[[0,mix(c,'#ffffff',.12)],[.5,c],[1,mix(c,'#000000',.2)]]):c;x.fillRect(0,0,375,144);if(d==='metal')brush(x,0,0,375,144,false,.55);else wave(x,qr?375:0,190,ink+'70')}
   const m=qr?230:340;say(x,d,n,r?357:18,l?74:84,38,m,ink,r?'right':'left');say(x,d,l,r?357:18,102,16,m,ink+'c8',r?'right':'left');if(qr)code(x,18,36,72)}
-let wFont=false;Promise.all(Object.keys(WF).map(d=>document.fonts.load(wf(d,40),'عبد Ab'))).then(()=>{wFont=true;if(screen==='link'||screen==='wal')draw()}).catch(()=>{wFont=true});
+let wFont=false;Promise.all(Object.keys(WF).map(d=>document.fonts.load(wf(d,40),'عبد Ab'))).then(()=>{wFont=true;if(screen==='wcard'||screen==='link'||screen==='wal')draw()}).catch(()=>{wFont=true});
 const wDirty=()=>!!wSaved&&JSON.stringify(wSaved)!==JSON.stringify(conf.w),saveW=b=>{conf={...conf,w:{...conf.w,...b}};draw();return true};
 async function doneW(){$('wdone').disabled=true;const ok=!wDirty()||await write(()=>api('shops?id=eq.'+conf.id,'PATCH',{wallet:conf.w}));$('wdone').disabled=false;if(!ok)return false;wSaved=null;return true}
 const PENI='<i class="wpen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.500 4.500l3 3L8 19z"/></svg></i>';
@@ -935,8 +948,8 @@ async function packArt(){if(packing||G||!conf.id||!wFont||conf.w.art===artKey()|
   catch(e){if(e.message!=='changed')packBad++;for(const p of made)store('DELETE',p).catch(()=>{})}finally{packing=false}}
 const wEdit=e=>{const t=e.target.closest('[data-w]');if(t)ustavuEdit(t.dataset.w)};$('wedit').onclick=wEdit;$('wedit').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();wEdit(e)}};
 $('wcol').onclick=e=>{const b=e.target.closest('[data-c]');if(b)saveW({col:b.dataset.c})};
-$('wdes').onclick=()=>{wAt='';wSaved=structuredClone(conf.w);go('wal');$('wbody').scrollTop=0};$('wback').onclick=()=>go('link');
-$('wdone').onclick=async()=>{if(await doneW()){go('link');toast('انحفظ تصميم البطاقة')}};
+$('wdes').onclick=()=>{wAt='';wSaved=structuredClone(conf.w);go('wal');$('wbody').scrollTop=0};$('wback').onclick=()=>go('wcard');
+$('wdone').onclick=async()=>{if(await doneW()){go('wcard');toast('انحفظ تصميم البطاقة')}};
 const paintBtn=()=>{all('#wbt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.b===wb));$('wtl').hidden=wb!=='call';$('wpl').hidden=wb!=='place';$('wpl').textContent=!conf.pg.map_url?'أضف رابط موقعك أول من "صمم صفحتك".':/apple/.test(conf.pg.map_url)?'بيفتح موقع محلك.':'رابطك من قوقل ماب. على الآيفون يحتاج رابط من خرائط أبل، فالأحسن تغيره من "صمم صفحتك".'};
 function fillW(){const w=conf.w;$('wnm').value=w.name;$('wnm').placeholder=called();$('wln').value=w.line;$('wnm2').value=w.name2;$('wln2').value=w.line2;$('wtel').value=w.tel;wb=w.btn;paintBtn()}
 $('wbt').onclick=e=>{const b=e.target.closest('button');if(b){wb=b.dataset.b;perr('');paintBtn()}};
