@@ -40,7 +40,7 @@ nav button:active:not(:disabled){filter:none;transform:scale(.88)}
 nav #open:active:not(:disabled),nav .hub:active>#open{transform:scale(.78);filter:brightness(.8)}
 .tap{flex:1;position:relative;display:flex}.tap:active>button{transform:scale(.88)}
 .hx{position:absolute;z-index:2;inset:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.hub>.hx{inset:auto;top:-15px;left:4px;width:50px;height:50px;border-radius:50%}
+.hub>.hx{inset:auto;top:1px;left:4px;width:50px;height:50px;border-radius:50%}
 .hx input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;pointer-events:none}
 </style>
 </head>
@@ -416,49 +416,35 @@ textarea{padding:14px 18px;min-height:130px;resize:vertical}
 <ul><li>كل اللي في <bdi>Pro</bdi></li><li>تذكير يوصل بطاقة الزبون بضغطة</li><li>كل تصاميم البطاقة وألوانها</li><li>باركود على البطاقة وزر ثاني من اختيارك</li><li>تذكير واتساب يرسل نفسه، لين 300 بالشهر<em>قريبًا</em></li><li>بطاقة ولاء لزبائنك<em>قريبًا</em></li><li>إحصائيات دخلك وزبائنك<em>قريبًا</em></li></ul></div></div>
 </section>
 <style>
-nav,#sheet{--glass:var(--bar);--b:max(14px,calc(env(safe-area-inset-bottom,0px) - 6px));position:fixed;z-index:1;inset-inline:max(21px,calc(50% - 184px))}
-nav{bottom:var(--b);display:flex;gap:8px}
+nav{--glass:var(--bar);position:fixed;z-index:1;inset-inline:max(30px,calc(50% - 170px));bottom:max(14px,calc(env(safe-area-inset-bottom,0px) - 6px));display:flex}
 nav{pointer-events:none}nav>*{pointer-events:auto}
-.pill{--e:.42s cubic-bezier(.3,1.18,.4,1);position:relative;flex:none;width:calc(100% - 70px);margin-inline-start:auto;display:flex;padding:5px;transition:width var(--e),padding var(--e)}
+.pill{--e:.42s cubic-bezier(.3,1.18,.4,1);position:relative;flex:none;width:100%;margin-inline-start:auto;display:flex;padding:5px;transition:width var(--e),padding var(--e)}
 .pill>:not(.hub){transition:opacity .22s .12s,visibility .3s,transform .22s}
 .mini .pill{width:62px;padding:5px 0}
 .mini .pill>:not(.hub){overflow:hidden;opacity:0;visibility:hidden;transition:opacity .12s,visibility .12s;pointer-events:none}
-.pill::before,#plus,#sheet{background:linear-gradient(180deg,#ffffff24,#ffffff08 45%,#ffffff12),var(--glass);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid #ffffff2e}
-.pill::before{content:"";position:absolute;z-index:-1}
-.pill::before,#plus,#sheet{box-shadow:inset 0 1px 0 #ffffff3d,inset 0 -1px 0 #ffffff14,0 10px 30px #0008}
-.pill::before{inset:0;border-radius:31px}
-nav button{flex:1;flex-direction:column;border:0;border-radius:26px;min-height:52px;font-size:11px;line-height:1.2;color:var(--ink);gap:3px;padding:0;white-space:nowrap}
-nav svg{width:23px;height:23px;fill:currentColor;stroke:currentColor;stroke-width:0;stroke-linecap:round;stroke-linejoin:round}
-nav button[aria-current=page]{color:var(--ac);font-weight:700;background:#0006}
+.pill::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:31px;background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);border:1px solid #ffffff17;box-shadow:0 8px 24px #0006}
+nav button{position:relative;flex:1;border:0;border-radius:26px;min-height:52px;color:var(--soft);padding:0}
+nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current=page]{color:var(--ac);background:none}nav button[aria-current=page]::after{content:"";position:absolute;bottom:3px;left:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:var(--ac)}nav.mini button::after{display:none}
 nav :focus-visible{outline-offset:-4px}
 .hub{flex:0 0 58px;position:relative;transition:flex-basis var(--e)}.mini .hub{flex-basis:62px}
-nav #open{position:absolute;top:-15px;left:4px;width:50px;height:50px;min-height:0;border-radius:50%;background:var(--ac);color:var(--on);box-shadow:0 0 0 4px var(--bg);transition:top var(--e),left var(--e),transform .28s cubic-bezier(.3,1.5,.5,1),filter .22s,box-shadow .2s}
-nav.mini #open{top:1px;left:6px;transform:scale(1.06);box-shadow:none}nav.mini .hub>.hx{top:-5px;left:0;width:62px;height:62px}
-nav #open svg{width:40px;height:40px;transition:opacity .12s}
-#morph{position:absolute;inset:0;margin:auto;width:40px;height:40px;pointer-events:none;opacity:0;transition:opacity .12s}#open.sq #morph{opacity:1}nav #open.sq svg{opacity:0}
-nav #open[aria-current=page]{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ac)}
-nav #open:focus-visible,#plus:focus-visible{outline-offset:3px}
-nav .tap.one{flex:none}
-nav #plus{flex:none;width:62px;height:62px;border:1px solid #ffffff2e;border-radius:50%}
-#plus svg{width:28px;height:28px;stroke-width:2.600;transition:transform .28s cubic-bezier(.3,1.5,.5,1)}#plus[aria-expanded=true] svg{transform:rotate(45deg)}
-#sheet{bottom:calc(var(--b) + 84px);height:min(316px,calc(100% - 180px));border-radius:36px;padding:20px 12px;overflow:hidden auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 6px;align-content:start;transform-origin:calc(100% - 31px) 100%;transition:transform .26s cubic-bezier(.3,1.25,.5,1),opacity .16s,visibility .26s}
-#sheet:not(.on){opacity:0;visibility:hidden;transform:translateY(24px) scale(.6)}
-#scrim{position:fixed;z-index:1;inset:0;background:#0007;transition:opacity .2s,visibility .2s}#scrim:not(.on){opacity:0;visibility:hidden}
-@media(max-width:380px){nav,#sheet{inset-inline:14px}nav button{font-size:10.400px}}
-@media(max-width:350px){nav,#sheet{inset-inline:8px}nav button{font-size:9.300px}.pill{width:calc(100% - 62px)}nav{gap:6px}nav #plus{width:56px;height:56px;align-self:center}nav.mini .pill{width:62px}}
-@media(prefers-reduced-transparency:reduce){nav,#sheet{--glass:var(--card)}}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){nav,#sheet{--glass:var(--card)}}
+nav #open{position:absolute;top:1px;left:4px;width:50px;height:50px;min-height:0;border-radius:50%;background:none;color:var(--ac);transition:left var(--e),transform .28s cubic-bezier(.3,1.5,.5,1),filter .22s}
+nav.mini #open{left:6px}nav.mini .hub>.hx{top:-5px;left:0;width:62px;height:62px}
+nav #open svg{width:38px;height:38px;fill:currentColor;stroke:none;transition:opacity .12s}
+#morph{position:absolute;inset:0;margin:auto;width:38px;height:38px;pointer-events:none;opacity:0;transition:opacity .12s}#open.sq #morph{opacity:1}nav #open.sq svg{opacity:0}
+nav #open[aria-current=page]::after{bottom:2px}
+@media(max-width:350px){nav{inset-inline:16px}}
+@media(prefers-reduced-transparency:reduce){nav{--glass:var(--card)}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){nav{--glass:var(--card)}}
 </style>
-<div id="scrim"></div>
-<div id="sheet" role="region" aria-label="قائمة الإضافة"></div>
+
 <nav aria-label="القائمة">
-<button id="plus" aria-label="إضافة" aria-expanded="false" aria-controls="sheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.500v15M4.500 12h15"/></svg></button>
 <div class="pill">
-<button data-s="card"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.500" width="20" height="15" rx="3.500"/><path d="M12 7.300l1.450 2.940 3.240.470-2.350 2.290.560 3.230L12 14.700l-2.900 1.530.560-3.230-2.350-2.290 3.240-.470z" style="fill:var(--card)"/></svg>بطاقة ولاء</button>
-<button data-s="stats"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12" width="5" height="9" rx="1.700"/><rect x="9.500" y="3" width="5" height="18" rx="1.700"/><rect x="16" y="8" width="5" height="13" rx="1.700"/></svg>الإحصائيات</button>
+<button data-s="card" aria-label="بطاقة ولاء"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.500" width="18" height="13.200" rx="2"/><path d="M3 10h18M6.700 14.800h4"/></svg></button>
+<button data-s="stats" aria-label="الإحصائيات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V4M19 20V9.500"/></svg></button>
 <div class="hub"><button id="open" data-s="link" aria-label="الباركود"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M21.500 17H38.500V53a11.500 11.500 0 0 0 23 0V46.360L78.500 34.220V53a28.500 28.500 0 0 1-57 0zM61.500 39.640V21.430L67.700 17H78.500V27.500z"/><linearGradient id="fb" gradientUnits="userSpaceOnUse" x1="51" y1="74" x2="74" y2="36"><stop offset="0" style="stop-color:var(--ac);stop-opacity:.12"/><stop offset=".35" style="stop-color:var(--ac);stop-opacity:.34"/><stop offset="1" style="stop-color:var(--ac);stop-opacity:.5"/></linearGradient><path style="fill:url(#fb)" d="M47 64A11.5 11.5 0 0 0 61.5 53V46.36L78.5 34.22V53A28.5 28.5 0 0 1 56 80.86L50 64.5Z"/></svg><canvas id="morph" width="160" height="160" aria-hidden="true"></canvas></button></div>
-<button data-s="book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2a1.200 1.200 0 0 1 1.200 1.200V4.500h7.600V3.200a1.200 1.200 0 0 1 2.400 0V4.500H18.500A2.500 2.500 0 0 1 21 7v1.800H3V7a2.500 2.500 0 0 1 2.500-2.500h.300V3.200A1.200 1.200 0 0 1 7 2zM3 10.300h18v8.200a2.500 2.500 0 0 1-2.500 2.500h-13A2.500 2.500 0 0 1 3 18.500z"/><path d="M8.700 15.500l2.300 2.200 4.300-4.200" style="fill:none;stroke:var(--card);stroke-width:2"/></svg>الحجوزات</button>
-<button data-s="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.700 3a2 2 0 0 1 2.600 0l7 6A2 2 0 0 1 21 10.500V19a2 2 0 0 1-2 2h-3.500a1 1 0 0 1-1-1v-4a1 1 0 0 0-1-1h-3a1 1 0 0 0-1 1v4a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2v-8.500A2 2 0 0 1 3.700 9z"/></svg>الرئيسية</button>
+<button data-s="book" aria-label="الحجوزات"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.500" width="16" height="14.700" rx="2"/><path d="M4 10h16M8.300 3.500v3.700M15.700 3.500v3.700"/></svg></button>
+<button data-s="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.800 12 4l8 6.800V19a1.200 1.200 0 0 1-1.200 1.200H5.200A1.200 1.200 0 0 1 4 19z"/><path d="M9.800 20v-5.200h4.400V20"/></svg></button>
 </div>
 </nav>
 <style>
@@ -755,11 +741,9 @@ $('lform').onsubmit=async e=>{e.preventDefault();const d=$('lday').value,al=$('l
   view=d===day(0)?'today':d===day(1)?'tom':'all';$('ldlg').close();draw();
   const n=items.filter(x=>x.st!=='no'&&x.date===d&&toMin(x.time)<b&&toMin(x.time)+x.mins>a).length;toast(n?`انقفل الوقت. عندك ${n} من المواعيد فيه، ألغها بيدك إذا ما تقدر.`:'انقفل الوقت',()=>openShut(q.id))};
 // iPhone has no navigator.vibrate. A real tap on the label of a native switch plays the system tick, so a hidden one covers each bar button.
-if(!navigator.vibrate&&'switch' in HTMLInputElement.prototype)all('nav button').forEach(b=>{let w=b.parentNode;if(!w.classList.contains('hub')){w=document.createElement('span');w.className=b.id==='plus'?'tap one':'tap';b.replaceWith(w);w.append(b)}
+if(!navigator.vibrate&&'switch' in HTMLInputElement.prototype)all('nav button').forEach(b=>{let w=b.parentNode;if(!w.classList.contains('hub')){w=document.createElement('span');w.className='tap';b.replaceWith(w);w.append(b)}
   const l=document.createElement('label'),i=document.createElement('input');l.className='hx';l.setAttribute('aria-hidden','true');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;l.append(i);w.append(l);
   l.addEventListener('click',e=>{e.stopPropagation();if(e.target!==i)b.click()})});
-const sheet=on=>{if(on)unfold();for(const i of['sheet','scrim'])$(i).classList.toggle('on',on);$('plus').setAttribute('aria-expanded',on);$('plus').setAttribute('aria-label',on?'إغلاق':'إضافة')};
-$('scrim').onclick=()=>sheet(false);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sheet').classList.contains('on')){sheet(false);$('plus').focus()}});
 // Scrolling down folds the bar into the U on the left. It opens again only at the very top or by tapping the U.
 let met=0;try{met=+localStorage.getItem('ustavu-qr')||0}catch{}
 const nav=document.querySelector('nav'),mn=document.querySelector('main');let last=0,run=0,hold=0,moved=-1e4,pinned=false,eaten='';
@@ -768,13 +752,12 @@ function still(){hold=performance.now()+250;run=0}
 mn.addEventListener('scroll',()=>{const y=mn.scrollTop,d=y-last,max=mn.scrollHeight-mn.clientHeight;last=y;moved=performance.now();$('home').style.setProperty('--s',Math.max(0,Math.min(1,y/64)).toFixed(3));if(moved<hold)return;
   if(y<24){run=0;return fold(false)}if(y>max-2||d===0)return;
   run=Math.sign(d)===Math.sign(run)?run+d:d;if(run>14&&!pinned)fold(true)},{passive:true});
-// While the page is still gliding, iPhone spends the first tap on stopping it and sends no click, so the U and the plus answer the touch itself.
+// While the page is still gliding, iPhone spends the first tap on stopping it and sends no click, so the U answers the touch itself.
 // "eaten" skips the click that may follow that touch. "pinned" keeps the bar open until the next scroll the barber starts himself.
 const unfold=()=>{pinned=true;fold(false)};
-nav.addEventListener('touchstart',e=>{eaten='';if(e.target.closest('.hub')&&nav.classList.contains('mini')){eaten='open';unfold()}
-  else if(performance.now()-moved<150&&(e.target.closest('#plus')||e.target.closest('.tap.one'))){eaten='plus';sheet(!$('sheet').classList.contains('on'))}},{passive:true});
+nav.addEventListener('touchstart',e=>{eaten='';if(e.target.closest('.hub')&&nav.classList.contains('mini')){eaten='open';unfold()}},{passive:true});
 mn.addEventListener('touchstart',()=>{pinned=false;run=0},{passive:true});mn.addEventListener('wheel',()=>{if(performance.now()-moved>150)pinned=false},{passive:true});
-nav.onclick=e=>{const b=e.target.closest('button');if(eaten&&b?.id===eaten){eaten='';return}if(b?.id==='open'&&nav.classList.contains('mini'))return unfold();if(b?.id==='plus')return sheet(!$('sheet').classList.contains('on'));if(b){if(b.id==='open'){met++;try{localStorage.setItem('ustavu-qr',met)}catch{}}sheet(false);if(b.dataset.s==='book')view='today';go(b.dataset.s)}};
+nav.onclick=e=>{const b=e.target.closest('button');if(eaten&&b?.id===eaten){eaten='';return}if(b?.id==='open'&&nav.classList.contains('mini'))return unfold();if(b){if(b.id==='open'){met++;try{localStorage.setItem('ustavu-qr',met)}catch{}}if(b.dataset.s==='book')view='today';go(b.dataset.s)}};
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b){view=b.dataset.v;draw()}};
 $('add').onclick=()=>openForm();
 const pad=n=>String(n).padStart(2,'0'),hour=h=>h===24?'12 بالليل':clock(pad(h)+':00')+' '+half(pad(h)+':00');
@@ -1028,7 +1011,7 @@ for(let y=17;y<82;y+=5.800)for(let x=21.500;x<78;x+=5.700)if(g.isPointInPath(U,x
 const by=(a,b)=>a[0]-b[0]||a[1]-b[1];to.sort(by);from.sort(by);
 const sq=from.map((f,k)=>({f,t:to[Math.floor(k*to.length/from.length)],w:((k*37)%from.length)/from.length*.35}));
 const GO=750,STAY=1500,ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,calm=matchMedia('(prefers-reduced-motion:reduce)');
-const free=()=>screen==='home'&&conf.id&&!calm.matches&&!document.hidden&&!document.getElementById('intro')&&!nav.classList.contains('mini')&&!$('sheet').classList.contains('on')&&!document.querySelector('dialog[open]')&&performance.now()-moved>800;
+const free=()=>screen==='home'&&conf.id&&!calm.matches&&!document.hidden&&!document.getElementById('intro')&&!nav.classList.contains('mini')&&!document.querySelector('dialog[open]')&&performance.now()-moved>800;
 function paint(p){g.setTransform(1.600,0,0,1.600,0,0);g.clearRect(0,0,100,100);g.fillStyle=getComputedStyle($('open')).color;
   for(const{f,t,w}of sq){const e=ease(Math.max(0,Math.min(1,(p-w)/.65))),z=6.100+(7.400-6.100)*e,b=Math.sin(e*Math.PI)*.9;g.fillRect(f[0]+(t[0]-f[0])*e+b,f[1]+(t[1]-f[1])*e+b,z-2*b,z-2*b)}}
 function play(){const t0=performance.now();paint(0);$('open').classList.add('sq');
