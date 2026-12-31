@@ -260,7 +260,7 @@ textarea{padding:14px 18px;min-height:130px;resize:vertical}
 .lkd{display:none}.locked .lkd{position:absolute;inset:0;display:grid;place-items:center;border-radius:inherit;background:#ffffff4d}.lkd span{display:grid;place-content:center;width:70px;height:70px;border-radius:50%;background:#161513;color:var(--ac);box-shadow:0 0 0 1.500px var(--ac),0 10px 26px #0006}.lkd svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.600;stroke-linecap:round;stroke-linejoin:round}
 #qbox,#pbx{position:relative}#qbox{width:min(250px,100%);margin:18px auto 16px;border-radius:30px;overflow:hidden}#qbox #qr{width:100%;margin:0;border-radius:0}#pbx{width:62%;max-width:240px;margin:0 auto 16px;border-radius:20px;overflow:hidden}
 .locked #qr svg{filter:blur(4px)}.locked #poster{filter:blur(3px)}.locked #pbx .lkd span{width:54px;height:54px}.locked #pbx .lkd svg{width:24px;height:24px}
-.locked .row>*,.locked #print{opacity:.5}#qc .main{width:100%;margin-top:14px}.locked #qc p{color:var(--ink);font-weight:500;font-size:15px}
+.locked .row>*,.locked #print{opacity:.5}#qc .main{width:100%;margin-top:14px}.note+.gh{scroll-margin-top:20px}#qc p{max-width:26ch;margin-inline:auto;line-height:1.6}.locked #qc p{max-width:none;color:var(--ink);font-weight:500;font-size:15px}
 #toast{z-index:4}
 #sh{position:sticky;z-index:2;top:0;display:flex;align-items:center;margin:0 -16px;padding:18px 16px 12px;border-bottom:1px solid transparent}
 #sh.on{border-color:var(--line);background:color-mix(in srgb,var(--card) 74%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
@@ -648,7 +648,7 @@ function draw(){
   const live=items.filter(x=>x.st!=='no').sort(by);
   const hd=hday<day(0)?day(0):hday;$('shop').textContent=(new Date().getHours()<12?'صباح الخير':'مساء الخير')+(called()?`، ${called()}`:'');$('today').textContent=fmt(hd,{weekday:'long',day:'numeric',month:'long'}).replace(/ (?=\d)/,'، ').replace('،،','،');if(base==='home')drawDay(live);
   const pic=p=>p?`url("${URL_}/storage/v1/object/public/shop/${encodeURI(p)}")`:'';
-  for(const n of[1,2,3])$('s'+n).hidden=step!==n;$('sstep').textContent=`خطوة ${step} من 3`;$('onext').textContent=step===3?'وريني الباركود':'التالي';if(screen==='link')poster();$('linkin').classList.toggle('locked',!!G);$('qsign').hidden=$('gb').hidden=!G;$('qp').textContent=G?'سجل حسابك وينفتح القفل، ويطلع لك باركود خاص فيك.':'صوره واحجز موعدك';$('out').textContent=G?'سجل حسابك':'تسجيل خروج';$('out').className=G?'main':'';$('del').hidden=!!G;
+  for(const n of[1,2,3])$('s'+n).hidden=step!==n;$('sstep').textContent=`خطوة ${step} من 3`;$('onext').textContent=step===3?'وريني الباركود':'التالي';if(screen==='link')poster();$('linkin').classList.toggle('locked',!!G);$('qsign').hidden=$('gb').hidden=!G;$('qp').textContent=G?'سجل حسابك وينفتح القفل، ويطلع لك باركود خاص فيك.':'خلي الزبون يصور الباركود وبتحفظ بطاقتك عنده';$('out').textContent=G?'سجل حسابك':'تسجيل خروج';$('out').className=G?'main':'';$('del').hidden=!!G;
   $('acc').innerHTML=ACC.map(([c,n])=>`<button data-c="${c}" style="background:${c}" aria-label="${n}" aria-pressed="${c===conf.pg.accent}"></button>`).join('')+`<input type="color" id="cc" value="${conf.pg.accent}" aria-label="لون ثاني من اختيارك">`;
   $('lay').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===conf.pg.layout));
   $('thm').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===conf.pg.theme));
@@ -785,7 +785,7 @@ $('pveil').onclick=closePan;document.addEventListener('click',e=>{if(e.target.cl
 let cCount=0,cLog=[];
 function drawNum(){$('wact').hidden=!!G;$('wsign').hidden=!G;if(G){$('wnum').innerHTML='';return}const nm={};for(const x of items){const k=who(x);if(k)nm[k]=x.name}
   const l=cLog.filter(x=>nm[x.k]);$('wnum').innerHTML=(cCount?`<p class="big"><b>${cCount}</b>${cCount>2&&cCount<11?'زبائن عندهم بطاقتك':'زبون عنده بطاقتك'}</p>`:'<p class="note" style="margin-top:22px">ما أضافها أحد للحين. أرسلها لزبائنك، وكل واحد يضيفها يطلع لك هنا.</p>')+(l.length?`<h2>آخر التذكيرات عليها</h2>${l.map(x=>{const d=new Date(x.at);return `<div class="cv">${esc(nm[x.k])}<small>${agoT(cAgo([d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-')))}، ${clock(pad(d.getHours())+':'+pad(d.getMinutes()))} ${half(pad(d.getHours())+':00')}</small></div>`}).join('')}`:'')}
-$('wsend').onclick=async()=>{const u='https://ustavu.netlify.app/'+conf.slug,t=`${called()?`معك ${called()}. `:''}هذي بطاقتي، افتح الرابط من الآيفون واضغط "أضف البطاقة إلى Wallet"، وتحجز منها متى ما تبي:`;if(navigator.share){try{await navigator.share({text:t,url:u});return}catch(e){if(e.name==='AbortError')return}}open('https://wa.me/?text='+encodeURIComponent(t+'\n'+u),'_blank','noopener')};
+$('wsend').onclick=async()=>{const u=WEB+'/'+conf.slug,t=`${called()?`معك ${called()}. `:''}هذي بطاقتي، افتح الرابط من الآيفون واضغط "أضف البطاقة إلى Wallet"، وتحجز منها متى ما تبي:`;if(navigator.share){try{await navigator.share({text:t,url:u});return}catch(e){if(e.name==='AbortError')return}}open('https://wa.me/?text='+encodeURIComponent(t+'\n'+u),'_blank','noopener')};
 function drawStats(){
   const rv=stm==='money';$('sth').textContent=rv?'الإيرادات':'الإحصائيات';$('srev').hidden=!rv;$('sbusy').hidden=rv;$('mday').innerHTML=rv&&(conf.share===0||fee()>0||items.some(x=>x.price>0))?dayBars(per):'';
   all('#per button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===per));
@@ -1089,10 +1089,13 @@ $('dform').onsubmit=async e=>{e.preventDefault();if($('dword').value.trim()!=='�
     const q=await fetch(URL_+'/rest/v1/rpc/delete_my_account',{method:'POST',headers:h,body:'{}'});if(!q.ok)throw Error(q.status);
     try{localStorage.removeItem('ustavu-later')}catch{}$('ddlg').close();$('email').value=$('pass').value='';leave();toast('انحذف حسابك')}
   catch{$('derr').textContent='ما اكتمل الحذف. شيك على النت وجرب مرة ثانية.';$('derr').hidden=false;$('dgo').disabled=false}finally{busy--;$('dback').disabled=false}};
-const CODE=()=>G?'USTAVU / EXAMPLE / 0000000000':'https://ustavu.netlify.app/q/'+conf.code;
+// In the test version, the barcode on the screen and the link he sends open the test version too, so the whole trip can be tried.
+// What gets printed or saved on a Wallet card always carries the real address.
+const SITE='https://ustavu.netlify.app',WEB=/^deploy-preview-\d+--ustavu\.netlify\.app$/.test(location.hostname)?location.origin:SITE;
+const CODE=(at=SITE)=>G?'USTAVU / EXAMPLE / 0000000000':at+'/q/'+conf.code;
 let posterKey='',posterBlob=null;
 async function poster(){const key=[G?'guest':conf.code,conf.barber,conf.shop,conf.pg.logo].join('|');if(!G&&!conf.code||key===posterKey)return;posterKey=key;posterBlob=null;$('print').disabled=true;
-  {const q=makeQR(CODE()),n=q.getModuleCount();let d='';for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(q.isDark(i,j))d+=`M${j} ${i}h1v1h-1z`;$('qr').innerHTML=`<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" aria-hidden="true"><path d="${d}"/></svg>`;const ex=G&&!called(),two=ex||conf.barber.trim()&&conf.shop.trim();$('qn').textContent=ex?'اسمك هنا':called()||'محل الحلاقة';$('qs').textContent=ex?'اسم محلك':two?conf.shop.trim():'';$('qs').hidden=!two}
+  {const q=makeQR(CODE(WEB)),n=q.getModuleCount();let d='';for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(q.isDark(i,j))d+=`M${j} ${i}h1v1h-1z`;$('qr').innerHTML=`<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" aria-hidden="true"><path d="${d}"/></svg>`;const ex=G&&!called(),two=ex||conf.barber.trim()&&conf.shop.trim();$('qn').textContent=ex?'اسمك هنا':called()||'محل الحلاقة';$('qs').textContent=ex?'اسم محلك':two?conf.shop.trim():'';$('qs').hidden=!two}
   const W=1240,H=1748,c=document.createElement('canvas'),x=c.getContext('2d');c.width=W;c.height=H;const F='"IBM Plex Sans Arabic",Tahoma,sans-serif';
   await Promise.all([700,500].map(w=>document.fonts.load(w+' 60px "IBM Plex Sans Arabic"','احجز').catch(()=>{})));
   let logo=null;if(conf.pg.logo)try{logo=new Image();logo.crossOrigin='anonymous';logo.src=URL_+'/storage/v1/object/public/shop/'+encodeURI(conf.pg.logo);await logo.decode()}catch{logo=null}
