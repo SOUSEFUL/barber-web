@@ -512,7 +512,7 @@ dialog h2{margin-bottom:14px}
 </form></dialog>
 <dialog id="cdlg" aria-labelledby="ct">
 <h2 id="ct">إلغاء الموعد</h2>
-<p id="cinfo" style="margin:0 0 6px"></p>
+<p id="cinfo" style="margin:0 0 6px;white-space:pre-line"></p>
 <label class="check"><input id="ckeep" type="checkbox" checked>خل الوقت مقفل، ما أحد يحجزه</label>
 <div class="row"><button class="main" id="cno">ألغِ الموعد</button><a class="go" id="ccal">اتصل عليه</a><button id="cdback">رجوع</button></div>
 </dialog>
@@ -867,7 +867,7 @@ const openShut=id=>{shut=shut.filter(b=>b.id!==id);draw();return write(()=>api('
 $('msv').onchange=()=>{const s=conf.svc.find(s=>s.n===$('msv').value);if(s)$('mins').value=s.m};
 $('mins').innerHTML=Object.keys(DUR).map(k=>`<option value="${k}">${DUR[k]}</option>`).join('');
 
-function askOff(x){cur=x;$('ckeep').checked=true;const p=intl(x.phone),c=hasCard(x);$('cinfo').textContent=`${x.name}، ${when(x.date)} ${clock(x.time)} ${half(x.time)}. `+(c?'الاعتذار يوصل بطاقته لحاله.':p?'ما عنده بطاقتك، فاتصل عليه وعلمه قبل ما تلغي.':'');$('ccal').hidden=c||!p;if(p)$('ccal').href='tel:+'+p;$('cdlg').showModal()}
+function askOff(x){cur=x;$('ckeep').checked=true;const p=intl(x.phone),c=hasCard(x);$('cinfo').textContent=`${x.name}، ${when(x.date)} ${clock(x.time)} ${half(x.time)}. `+(c?`بيوصل بطاقته:\n«نعتذر منك، انلغى موعدك. احجز وقت ثاني من بطاقتك متى ما ناسبك.»`:p?'ما عنده بطاقتك، فاتصل عليه وعلمه قبل ما تلغي.':'');$('ccal').hidden=c||!p;if(p)$('ccal').href='tel:+'+p;$('cdlg').showModal()}
 async function off(){const x=cur,was=x.st,keep=$('ckeep').checked,f=toMin(x.time);$('cdlg').close();
   if(!await setSt(x,'no',true))return;
   const b=keep&&await addShut({day:x.date,from_min:f,to_min:Math.min(1440,f+x.mins)});
