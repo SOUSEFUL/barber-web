@@ -271,6 +271,13 @@ textarea{padding:14px 18px;min-height:130px;resize:vertical}
 #toast{z-index:4}
 #sh{position:sticky;z-index:2;top:0;display:flex;align-items:center;margin:0 -16px;padding:18px 16px 12px;border-bottom:1px solid transparent}
 #sh.on{border-color:var(--line);background:color-mix(in srgb,var(--card) 74%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+/* His account: who he is on a card, his details, and the way out alone at the bottom */
+#sh.acc #stt{opacity:1;transform:none}#acp{display:flex;flex-direction:column;min-height:calc(100% - 77px)}#acp h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+#aid{display:flex;align-items:center;gap:16px;margin-bottom:18px;padding:20px 18px;border-radius:28px;background:var(--ac);color:var(--on)}#aid>div{flex:1;min-width:0}#aid b{display:block;font-size:25px;line-height:1.35;overflow-wrap:anywhere}#aid p{margin:2px 0 0;opacity:.8;overflow-wrap:anywhere}
+#set #apic{flex:none;width:76px;height:76px;min-height:0;margin:0;padding:0;border:0;border-radius:50%}#aav{display:grid;place-content:center;width:76px;height:76px;border-radius:50%;background:var(--on) center/cover;color:var(--ac);font-size:33px;font-weight:700;line-height:1}#apic i{position:absolute;bottom:-3px;left:-3px;display:grid;place-content:center;width:29px;height:29px;border-radius:50%;background:var(--card);color:var(--ink);box-shadow:0 0 0 3px var(--ac)}#apic svg,#acopy svg{flex:none;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}
+#set .af{padding:0 18px;overflow:clip}.af>*{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:60px;margin:0;font-size:16.500px;font-weight:400}.af>*+*{border-top:1px solid var(--line)}.af b{flex:none}.af input{flex:1;min-height:58px;margin:0;padding:0;border:0;border-radius:0;background:none;text-align:left;font-size:16.500px}.af input:focus{outline:0}.af label:focus-within b{color:var(--ac)}
+#set .af button{width:auto;min-height:44px;margin:0}#set #acopy{gap:9px;padding:0;border:0;color:var(--soft);font-size:15px;font-weight:400}#aml{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#set #apw{min-height:36px;padding:4px 16px;border:0;background:color-mix(in srgb,var(--ink) 9%,var(--card));font-size:14px;font-weight:700}#apw .hx{inset:-6px 0}
+#aend{margin-top:auto;padding-top:34px}#set #out{min-height:56px;margin:0;border:1.500px solid var(--ink);border-radius:18px;font-size:16.500px;font-weight:700}#set #out.main{border-color:var(--ac)}#set #del{border:0;margin-top:6px;font-size:15px}
 #stt{position:absolute;inset-inline:72px;text-align:center;font-size:17px;opacity:0;transform:translateY(6px);transition:opacity .18s,transform .18s;pointer-events:none}#sh.on #stt{opacity:1;transform:none}
 .gh{margin:28px 4px 12px;font-size:15px;color:var(--soft)}.grp+.grp{margin-top:14px}
 #set .rw.big{min-height:66px}.rw .lg{width:36px;height:36px;background:linear-gradient(#2c2925,#11100e);box-shadow:0 0 0 1px color-mix(in srgb,var(--ac) 55%,transparent),0 0 14px color-mix(in srgb,var(--ac) 40%,transparent)}.rw .lg svg{fill:#d8b978}
@@ -416,11 +423,14 @@ textarea{padding:14px 18px;min-height:130px;resize:vertical}
 <button id="rld" data-soon>تحديث كل البيانات</button>
 <div id="sft"><div dir="ltr"><svg class="lo" viewBox="21 16 58 66" aria-hidden="true"><path fill="currentColor" d="M21.500 17H38.500V53a11.500 11.500 0 0 0 23 0V46.360L78.500 34.220V53a28.500 28.500 0 0 1-57 0zM61.500 39.640V21.430L67.700 17H78.500V27.500z"/></svg><svg viewBox="4.1 -69.3 291.6 71.9" role="img" aria-label="Ustavu"><path fill="currentColor" d="M64.1 -65.7V-68.3C61.8 -68.1 57.6 -68.1 55.1 -68.1C52.6 -68.1 48.3 -68.1 46 -68.3V-65.7C54 -65.7 54 -61 54 -58.5V-22.9C54 -9.5 45.3 -1 35.8 -1C30.7 -1 26.1 -3.7 23.3 -7.9C20.1 -12.7 19.7 -18.9 19.7 -22.4V-61.2C19.7 -65.7 20.8 -65.7 27.7 -65.7V-68.3C24.8 -68.1 19.5 -68.1 16.4 -68.1C13.3 -68.1 8 -68.1 5.1 -68.3V-65.7C12 -65.7 13.1 -65.7 13.1 -61.2V-22.9C13.1 -8.5 24 1.6 35.6 1.6C48.6 1.6 56.1 -11.7 56.1 -21.5V-59.5C56.1 -65.1 61.2 -65.7 64.1 -65.7ZM106 -12.4C106 -17.5 103.3 -20.2 102 -21.4C99 -24.5 95.5 -25.2 91.3 -26C85.8 -27.2 78.8 -28.6 78.8 -34.7C78.8 -37.3 80.2 -42.8 90.3 -42.8C101 -42.8 101.6 -32.8 101.8 -29.6C101.9 -29.1 102.4 -29 102.7 -29C103.6 -29 103.6 -29.3 103.6 -31V-42.2C103.6 -44 103.5 -44.1 102.9 -44.1C102.5 -44.1 102.4 -44 101.2 -42.5C100.9 -42.1 100 -41.1 99.7 -40.7C96.5 -44.1 92 -44.2 90.3 -44.2C79.2 -44.2 75.2 -38.4 75.2 -32.6C75.2 -23.6 85.4 -21.5 88.3 -20.9C94.6 -19.6 96.8 -19.2 98.9 -17.4C100.2 -16.2 102.4 -14 102.4 -10.4C102.4 -6.2 100 -0.8 90.8 -0.8C82.1 -0.8 79 -7.4 77.2 -16.2C76.9 -17.6 76.9 -17.7 76.1 -17.7C75.3 -17.7 75.2 -17.6 75.2 -15.6V-1.2C75.2 0.6 75.3 0.7 75.9 0.7C76.4 0.7 76.5 0.6 77 -0.2L79.7 -4.5C81.7 -1.8 85.2 0.8 90.8 0.8C100.7 0.8 106 -4.6 106 -12.4ZM142.7 -12.4V-18.1H140.9V-12.5C140.9 -5.6 138.2 -1 134 -1C131.1 -1 127.1 -3 127.1 -12.1V-40.4H141.1V-43H127.1V-61.5H125.3C125.1 -51.2 121.6 -42.2 113.1 -42V-40.4H121.8V-12.3C121.8 -10.4 121.8 0.8 133.4 0.8C139.3 0.8 142.7 -5 142.7 -12.4ZM194.9 -8.9V-14.5H193.1V-8.8C193.1 -2.7 190.4 -1.9 189.1 -1.9C185 -1.9 185 -7.1 185 -11.5V-25.9C185 -32.5 185 -36 180.8 -39.9C177.1 -43.2 172.8 -44.2 169.4 -44.2C161.5 -44.2 155.8 -38 155.8 -31.4C155.8 -27.7 158.8 -27.5 159.4 -27.5C160.7 -27.5 163 -28.3 163 -31.1C163 -33.6 161.1 -34.7 159.4 -34.7C159 -34.7 158.5 -34.6 158.2 -34.5C160.3 -40.8 165.7 -42.6 169.2 -42.6C174.2 -42.6 179.7 -38.2 179.7 -29.8V-25.4C173.8 -25.2 166.7 -24.4 161.1 -21.4C154.8 -17.9 153 -12.9 153 -9.1C153 -1.4 162 0.8 167.3 0.8C172.8 0.8 177.9 -2.3 180.1 -8C180.3 -3.6 183.1 0.4 187.5 0.4C189.6 0.4 194.9 -1 194.9 -8.9ZM179.7 -13.9C179.7 -5.2 173.5 -0.8 168 -0.8C163 -0.8 159.1 -4.5 159.1 -9.1C159.1 -12.1 160.4 -17.4 166.2 -20.6C171 -23.3 176.5 -23.7 179.7 -23.9ZM243.3 -40.4V-43L237 -42.8C234.9 -42.8 231.6 -42.8 229.6 -43V-40.4C232.1 -40.2 233.5 -39 233.5 -36.4C233.5 -35.5 233.5 -35.3 232.9 -33.9L221.9 -6.1L210 -36.1C209.4 -37.4 209.4 -37.6 209.4 -38C209.4 -40.4 212.7 -40.4 214.2 -40.4V-43C211.8 -42.8 207.4 -42.8 204.9 -42.8C202.2 -42.8 199.1 -42.8 196.9 -43V-40.4C200.7 -40.4 202.8 -40.4 204 -37.3L218.5 -0.9C219.1 0.6 219.2 0.8 220.1 0.8C221 0.8 221.1 0.6 221.7 -0.9L235 -34C235.9 -36.2 237.5 -40.2 243.3 -40.4ZM294.7 0V-2.6C288.8 -2.6 287.9 -3.2 287.9 -8V-43.8L275.8 -42.7V-40.1C281.7 -40.1 282.6 -39.5 282.6 -34.7V-16.5C282.6 -8.1 278.1 -0.8 270.7 -0.8C262.5 -0.8 261.8 -5.7 261.8 -10.9V-43.8L249.7 -42.7V-40.1C253.7 -40.1 256.4 -40.1 256.5 -36.1V-16.9C256.5 -10.2 256.5 -5.9 259.1 -3.1C260.4 -1.8 262.9 0.8 270.1 0.8C278.6 0.8 281.9 -6.4 282.7 -8.5H282.8V0.8Z"/></svg></div><small>الإصدار 1.0</small></div>
 </div>
-<div data-sub="acc" hidden><h1>الحساب</h1>
-<label>اسمك<input id="bname" maxlength="40" placeholder="مثال: خالد" autocomplete="off"></label>
-<label>اسم المحل<input id="sname" maxlength="40" placeholder="مثال: صالون الأناقة" autocomplete="off"></label>
-<button id="out">تسجيل خروج</button>
-<button id="del" class="danger" style="border:0">حذف الحساب</button></div>
+<div data-sub="acc" id="acp" hidden><h1>الحساب</h1>
+<div id="aid"><button id="apic" aria-label="غيّر الصورة"><span id="aav"></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.500h3.500L9 6h6l1.500 2.500H20V19H4z"/><circle cx="12" cy="13.300" r="3.300"/></svg></i></button><div><b id="anm"></b><p id="ash"></p></div></div>
+<div class="grp af"><label><b>اسمك</b><input id="bname" maxlength="40" placeholder="مثال: خالد" autocomplete="off"></label>
+<label><b>المحل</b><input id="sname" maxlength="40" placeholder="اختياري" autocomplete="off"></label>
+<div id="aem"><b>الإيميل</b><button id="acopy" aria-label="انسخ الإيميل"><span dir="ltr" id="aml"></span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.500"/><path d="M15 9V6.500A2.500 2.500 0 0 0 12.500 4h-6A2.500 2.500 0 0 0 4 6.500v6A2.500 2.500 0 0 0 6.500 15H9"/></svg></button></div>
+<div id="apwr"><b>كلمة السر</b><button id="apw" aria-label="تغيير كلمة السر">تغيير</button></div></div>
+<div id="aend"><button id="out">تسجيل خروج</button>
+<button id="del" class="danger">حذف الحساب</button></div></div>
 <div data-sub="time" hidden><h1>المواعيد</h1>
 <div class="two"><label>يفتح<select id="from"></select></label><label>يقفل<select id="to"></select></label></div>
 <p class="err" id="lerr" role="alert" hidden></p>
@@ -550,6 +560,13 @@ dialog h2{margin-bottom:14px}
 <p class="err" id="derr" role="alert" hidden></p>
 <div class="row"><button type="button" class="main" id="dback">رجوع</button><button class="danger" id="dgo" disabled>احذف حسابي نهائيًا</button></div>
 </form></dialog>
+<dialog id="pwdlg" aria-labelledby="pwt"><form id="pwf" novalidate>
+<h2 id="pwt">تغيير كلمة السر</h2><input id="pwmail" type="email" autocomplete="username" hidden>
+<label>كلمة السر الحالية<input id="pwold" type="password" dir="ltr" autocomplete="current-password"></label>
+<label>كلمة السر الجديدة<input id="pwnew" type="password" dir="ltr" autocomplete="new-password"></label><p class="note" style="margin-top:-6px">8 أحرف أو أكثر.</p>
+<p class="err" id="pwerr" role="alert" hidden></p>
+<div class="row"><button class="main">حفظ</button><button type="button" id="pwback">إلغاء</button></div>
+</form></dialog>
 <dialog id="gdlg" aria-labelledby="gt">
 <h2 id="gt">سجل حسابك أول</h2>
 <p style="margin:0 0 16px">التسجيل يفتح لك باركودك الخاص وصفحتك وورقة الطباعة. وإعداداتك هنا تنتقل معك.</p>
@@ -608,6 +625,7 @@ function local(path,method,body){const t=path.split('?')[0],id=/[?&]id=eq\.([^&]
   else if(method==='PATCH'){out=G[key].filter(a=>a.id===id);out.forEach(a=>{Object.assign(a,body);if(a.start?.length===5)a.start+=':00'})}
   else{out=G[key].filter(a=>a.id===id);G[key]=G[key].filter(a=>a.id!==id)}
   if(method!=='GET')gsave();return JSON.parse(JSON.stringify(out))}
+const mail=()=>{try{return JSON.parse(atob(ses.a.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).email||''}catch{return ''}};
 const setSes=s=>{ses=s;try{s?localStorage.setItem('barber-ses',JSON.stringify(s)):localStorage.removeItem('barber-ses')}catch{}};
 const post=async(p,b)=>{const q=await fetch(URL_+'/auth/v1/'+p,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(b)}),j=await q.json().catch(()=>({}));if(!q.ok)throw Object.assign(Error(j.error_code||j.msg||q.status),{status:q.status});return j};
 const take=j=>(G=null)||setSes({a:j.access_token,r:j.refresh_token,x:Date.now()+(j.expires_in-60)*1000});
@@ -664,6 +682,7 @@ function draw(){if(screen==='link')requestAnimationFrame(guide);
   $('lay').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===conf.pg.layout));
   $('thm').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===conf.pg.theme));
   if(base==='book')drawBook(live);
+  $('sh').classList.toggle('acc',sub==='acc');$('anm').textContent=conf.barber.trim()||'اكتب اسمك';$('ash').textContent=conf.shop.trim();$('ash').hidden=!conf.shop.trim();$('aav').style.backgroundImage=pic(conf.pg.logo);$('aav').textContent=conf.pg.logo?'':[...called()][0]||'U';$('aem').hidden=$('apwr').hidden=!!G||!mail();$('aml').textContent=mail();
   $('me').style.backgroundImage=pic(conf.pg.logo);$('me').textContent=conf.pg.logo?'':[...called()][0]||'U';
   for(const d of all('#set [data-sub]'))d.hidden=d.dataset.sub!==sub;$('sx').hidden=!!sub&&sub!=='time';$('sb').hidden=!sub||sub==='time';$('stt').textContent=document.querySelector(`#set [data-sub="${sub}"] h1`).textContent;
   if(base==='stats')drawStats();if(base==='card')drawClients();if(base==='svc')drawSvc();if(base==='page')paintPage();if(base==='mine'||pan&&low==='mine'){drawMine();drawFind()}if(base==='wcard'||base==='wal')drawCard(base==='wal');if(base==='wcard')drawNum();if((base==='link'||base==='wcard')&&!G&&conf.id)packArt();
@@ -996,7 +1015,7 @@ const perr=m=>{$('pgerr').textContent=m;$('pgerr').hidden=!m;return false};
 const ETT={name:'الاسم',bio:'نبذة عنك',insta:'حساب الانستقرام',map:'موقع المحل',cover:'صورة الغلاف',logo:'الشعار',gal:'صور شغلك',wname:'النص على البطاقة',wbtn:'الزر الثاني'};let ek='';
 window.ustavuEdit=(k,i)=>{if(k==='del'){const old=conf.pg.gallery;savePg({gallery:old.filter((_,n)=>n!==i)});return toast('انحذفت الصورة',()=>savePg({gallery:old}))}
   if(k==='svc')return toast('خدماتك تعدلها من محلي، في "خدماتي".');
-  ek=k;perr('');$('eh').textContent=ETT[k];all('#edlg [data-e]').forEach(d=>d.hidden=d.dataset.e!==k);$('eok').hidden=['cover','logo','gal'].includes(k);if(k[0]==='w')fillW();
+  ek=k;perr('');$('eh').textContent=ETT[k];$('xlogo').textContent='شيل الشعار';all('#edlg [data-e]').forEach(d=>d.hidden=d.dataset.e!==k);$('eok').hidden=['cover','logo','gal'].includes(k);if(k[0]==='w')fillW();
   $('ebar').value=conf.barber;$('eshp').value=conf.shop;$('bio').value=conf.pg.bio;$('insta').value=conf.pg.insta;$('map').value=conf.pg.map_url;$('xcover').hidden=!conf.pg.cover;$('xlogo').hidden=!conf.pg.logo;$('edlg').showModal()};
 $('eno').onclick=()=>$('edlg').close();
 const TAKE={name(){const b=$('ebar').value.trim(),n=$('eshp').value.trim();if(!b&&!n)return perr('اكتب اسمك أو اسم المحل');conf={...conf,barber:b,shop:n};draw();return true},
@@ -1087,8 +1106,8 @@ async function upload(file,max,square){toast('نرفع الصورة...');let b;t
   const p=conf.id+'/'+[...crypto.getRandomValues(new Uint8Array(10))].map(x=>x.toString(16).padStart(2,'0')).join('')+'.jpg';
   try{await store('POST',p,b);ups.push(p);return p}catch{toast('ما انرفعت الصورة. شيك على النت وجرب مرة ثانية.');return ''}}
 for(const[k,m,s]of[['cover',1600,false],['logo',500,true]]){
-  $('f'+k).onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('edlg').close();const p=await upload(f,m,s);if(!p)return;if(savePg({[k]:p})){toast('انضافت الصورة')}};
-  $('x'+k).onclick=()=>{$('edlg').close();savePg({[k]:''})}}
+  $('f'+k).onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('edlg').close();const old=conf.pg[k],p=await upload(f,m,s);if(!p)return;savePg({[k]:p});toast('انضافت الصورة');if(k==='logo')keepLogo(old)};
+  $('x'+k).onclick=()=>{const old=conf.pg[k];$('edlg').close();savePg({[k]:''});if(k==='logo')keepLogo(old)}}
 $('fgal').onchange=async e=>{const fs=[...e.target.files].slice(0,8-conf.pg.gallery.length);e.target.value='';if(fs.length)$('edlg').close();for(const f of fs){const p=await upload(f,1200,false);if(!p)return;savePg({gallery:conf.pg.gallery.concat(p)})}if(fs.length)toast('انضافت الصور')};
 $('acc').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)savePg({accent:b.dataset.c})});
 $('acc').addEventListener('change',e=>{if(e.target.id==='cc')savePg({accent:e.target.value.toLowerCase()})});
@@ -1161,6 +1180,14 @@ $('nf').onsubmit=async e=>{e.preventDefault();const b=$('nf').querySelector('but
   try{await fresh();const q=await fetch(URL_+'/auth/v1/user',{method:'PUT',headers:{apikey:KEY,Authorization:'Bearer '+ses.a,'Content-Type':'application/json'},body:JSON.stringify({password:$('pass2').value})}),j=await q.json().catch(()=>({}));if(!q.ok)throw Error(j.error_code||q.status);$('pass2').value='';await enter();toast('تغيرت كلمة السر')}
   catch(x){say({same_password:'هذي نفس كلمة السر القديمة. اختر وحدة ثانية.',weak_password:'كلمة السر ضعيفة. خلها أطول.'}[x.message]||'ما ضبط. ممكن الرابط قديم، اطلب رابط جديد من صفحة الدخول.')}finally{b.disabled=false}};
 function fillStart(){$('ofrom').innerHTML=$('from').innerHTML;$('oto').innerHTML=$('to').innerHTML;$('omins').innerHTML=$('mins').innerHTML;$('obar').value=conf.barber;$('oname').value=conf.shop;$('ofrom').value=conf.from;$('oto').value=conf.to;$('omins').value=conf.svc[0]?.m||conf.durs[0]}
+// His picture is the same one customers see. Outside the design page it is saved at once, and the old file goes away.
+async function keepLogo(old){if(pgSaved)return;const now=conf.pg.logo;if(await saveShop({logo:now})){ups=[];if(old)store('DELETE',old).catch(()=>{})}else savePg({logo:old})}
+$('apic').onclick=()=>{if(G)return $('gdlg').showModal();ustavuEdit('logo');$('eh').textContent='صورتك';$('xlogo').textContent='شيل الصورة'};
+$('acopy').onclick=async()=>{try{await navigator.clipboard.writeText(mail());toast('انتسخ الإيميل')}catch{toast('ما قدرنا ننسخه')}};
+$('apw').onclick=()=>{$('pwold').value=$('pwnew').value='';$('pwmail').value=mail();$('pwerr').hidden=true;$('pwf').inert=true;$('pwdlg').showModal();$('pwf').inert=false};$('pwback').onclick=()=>$('pwdlg').close();
+$('pwf').onsubmit=async e=>{e.preventDefault();const say=t=>{$('pwerr').textContent=t;$('pwerr').hidden=!t},a=$('pwold').value,n=$('pwnew').value,b=$('pwf').querySelector('.main');if(!a)return say('اكتب كلمة السر الحالية');if(n.length<8)return say('كلمة السر الجديدة لازم تكون 8 أحرف أو أكثر');if(n===a)return say('هذي نفس كلمة السر القديمة. اختر وحدة ثانية.');say('');b.disabled=true;
+  try{take(await post('token?grant_type=password',{email:mail(),password:a}));const q=await fetch(URL_+'/auth/v1/user',{method:'PUT',headers:{apikey:KEY,Authorization:'Bearer '+ses.a,'Content-Type':'application/json'},body:JSON.stringify({password:n})}),j=await q.json().catch(()=>({}));if(!q.ok)throw Error(j.error_code||q.status);$('pwdlg').close();$('pwold').value=$('pwnew').value='';toast('تغيرت كلمة السر')}
+  catch(x){say({invalid_credentials:'كلمة السر الحالية غلط.',same_password:'هذي نفس كلمة السر القديمة. اختر وحدة ثانية.',weak_password:'كلمة السر ضعيفة. خلها أطول.',over_request_rate_limit:'جربت كثير. اصبر شوي وجرب مرة ثانية.'}[x.message]||'ما تغيرت. شيك على النت وجرب مرة ثانية.')}finally{b.disabled=false}};
 $('oskip').onclick=()=>{try{localStorage.setItem('ustavu-later',conf.id)}catch{}go('home')};
 $('onext').onclick=async()=>{const say=t=>{$('oerr').textContent=t;$('oerr').hidden=!t},no='ما انحفظ. شيك على النت وجرب مرة ثانية.';say('');$('onext').disabled=true;
   try{if(step===1){const b=$('obar').value.trim(),v=$('oname').value.trim();if(!b)return say('اكتب اسمك');await api('shops?id=eq.'+conf.id,'PATCH',{barber:b,name:v});conf={...conf,barber:b,shop:v};$('bname').value=b;$('sname').value=v;step=2}
