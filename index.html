@@ -5,19 +5,23 @@
 <title>Ustavu</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#161513">
-<script>const setColor=k=>{const o={char:"#161513",night:"#211c14",brown:"#23170b"};if(!o[k])k="char";document.documentElement.dataset.c=k;document.querySelector("meta[name=theme-color]").content=o[k]};{let k;try{k=localStorage.getItem("ustavu-color")}catch{}setColor(k)}</script>
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script>const setColor=k=>{const o={char:"#161513",marble:"#f4f3f0"};if(!o[k])k="char";document.documentElement.dataset.c=k;document.querySelector("meta[name=theme-color]").content=o[k];document.querySelector("meta[name=apple-mobile-web-app-status-bar-style]").content=k==="marble"?"default":"black"};{let k;try{k=localStorage.getItem("ustavu-color")}catch{}setColor(k)}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ustavu">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icon-180.png?v=3">
 <link rel="icon" href="/icon-192.png?v=3">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300&family=Amiri&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
 <style>
 :root{--bg:#161513;--card:#24221f;--line:#3d3a35;--ink:#eee7dd;--soft:#aaa49a;--ac:#d8b978;--on:#1a1611;--red:#ff7d78;--bar:#24221fc4}
-[data-c=night]{--bg:#211c14;--card:#30291e;--line:#4a4132;--ink:#eee7dd;--soft:#b3a996;--ac:#d8b978;--on:#1a1611;--red:#ff7d78;--bar:#30291ec4}
-[data-c=brown]{--bg:#23170b;--card:#352414;--line:#533a22;--ink:#eee7dd;--soft:#bba890;--ac:#d8b978;--on:#1a1611;--red:#ff7d78;--bar:#352414c4}
+/* White and black. Shadows are soft here, and what is drawn on a dark picture keeps its gold. */
+[data-c=marble]{--bg:#f4f3f0;--card:#fff;--line:#d8d5ce;--ink:#1a1917;--soft:#66635d;--ac:#1f1e1b;--on:#fff;--red:#b3261e;--bar:#ffffffd9}
+[data-c=marble] body{color-scheme:light}[data-c=marble] .pill::before{border-color:#0000000f;box-shadow:0 6px 22px #00000024}[data-c=marble] .bk{box-shadow:0 -5px 14px #0000001a,inset 0 1px #fff}[data-c=marble] .bk.up{box-shadow:0 -5px 14px #0000001a}
+[data-c=marble] :is(#set,#pan){box-shadow:0 -12px 40px #0003}[data-c=marble] :is(#veil,#pveil){background:#0007}[data-c=marble] dialog::backdrop{background:#0008}[data-c=marble] :is(.mk,.fl,.dy,#qc){box-shadow:0 16px 40px #0002}[data-c=marble] .lkd span{color:#fff;box-shadow:0 10px 26px #0004}
+[data-c=marble] #inv{--bg:#161513;--card:#24221f;--line:#3d3a35;--ink:#eee7dd;--soft:#aaa49a;--ac:#d8b978;--on:#1a1611}[data-c=marble] #tour::before{opacity:.35}[data-c=marble] #qc{border-color:var(--line);background:#fff}[data-c=marble] .rw .lg{box-shadow:none}
+[data-c=marble] :is(.main,.bk.up button,.bk.up .go):active:not(:disabled){filter:none;opacity:.75}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{color-scheme:dark;margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;display:flex;flex-direction:column;overflow:hidden}
@@ -283,9 +287,9 @@ textarea{padding:14px 18px;min-height:130px;resize:vertical}
 .sw{display:flex;align-items:center;gap:14px;margin:0;padding:12px 0;min-height:66px;cursor:pointer}.sw+.sw{border-top:1px solid var(--line)}.sw span{flex:1;line-height:1.5}.sw b{display:block;font-size:17px}.sw small{color:var(--soft);font-size:14px}
 :is(#set,#wal) .sw input{-webkit-appearance:none;appearance:none;flex:none;position:relative;width:54px;height:32px;min-height:0;margin:0;padding:0;border:0;border-radius:99px;background:var(--line);cursor:pointer;transition:background .2s}:is(#set,#wal) .sw input::after{content:"";position:absolute;top:3px;right:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0006;transition:transform .2s}:is(#set,#wal) .sw input:checked{background:var(--ac)}:is(#set,#wal) .sw input:checked::after{transform:translateX(-22px)}
 #nbox{padding:18px;background:var(--card);border:1px solid var(--line);border-radius:28px}#nbox p{margin:0}#nbox ol{margin:12px 0 0;padding:0 22px 0 0}#nbox ol li{display:list-item;margin:0;padding:4px 0;border:0;border-radius:0;background:none}#nbox .err{margin-top:12px}#nlist.dim .grp{opacity:.5}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:26px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:26px}
 #set .cols button{flex-direction:column;gap:12px;margin:0;padding:6px 6px 16px;border:2px solid var(--line);border-radius:24px;background:var(--card);color:var(--ink);font-size:15px;font-weight:500;line-height:1.3}
-.cols i{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:62px;border-radius:17px;background:var(--b)}.cols i::before{content:"";width:13px;height:13px;border-radius:50%;background:#d8b978}.cols i::after{content:"";width:30px;height:7px;border-radius:9px;background:#eee7dd}
+.cols i{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:62px;border-radius:17px;background:var(--b)}.cols i::before{content:"";width:13px;height:13px;border-radius:50%;background:var(--d,#d8b978)}.cols i::after{content:"";width:30px;height:7px;border-radius:9px;background:var(--d,#eee7dd)}
 #set .cols [aria-pressed=true]{border-color:var(--ac);background:var(--card);color:var(--ink);font-weight:700}
 </style>
 <section id="link" hidden>
@@ -1067,7 +1071,7 @@ for(const[k,m,s]of[['cover',1600,false],['logo',500,true]]){
 $('fgal').onchange=async e=>{const fs=[...e.target.files].slice(0,8-conf.pg.gallery.length);e.target.value='';if(fs.length)$('edlg').close();for(const f of fs){const p=await upload(f,1200,false);if(!p)return;savePg({gallery:conf.pg.gallery.concat(p)})}if(fs.length)toast('انضافت الصور')};
 $('acc').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)savePg({accent:b.dataset.c})});
 $('acc').addEventListener('change',e=>{if(e.target.id==='cc')savePg({accent:e.target.value.toLowerCase()})});
-const COLS=[['night','#211c14','ليل دافئ'],['char','#161513','فحمي'],['brown','#23170b','بني غامق']];
+const COLS=[['char','#161513','فحمي'],['marble','#f4f3f0;--d:#1f1e1b','رخام']];
 const showCols=()=>{const c=document.documentElement.dataset.c;$('cols').innerHTML=COLS.map(([k,b,n])=>`<button data-k="${k}" aria-pressed="${k===c}"><i style="--b:${b}"></i>${n}</button>`).join('')};showCols();
 $('cols').onclick=e=>{const b=e.target.closest('button');if(!b)return;setColor(b.dataset.k);try{localStorage.setItem('ustavu-color',b.dataset.k)}catch{}showCols()};
 $('lay').onclick=e=>{const b=e.target.closest('button');if(b)savePg({layout:b.dataset.k})};
