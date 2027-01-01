@@ -33,7 +33,8 @@ const color = (c: unknown, d: string) => /^#[0-9a-f]{6}$/i.test(String(c)) ? Str
 // deno-lint-ignore no-explicit-any
 type Row = any;
 // The words our own notices are made of. Longer ones come first. A barber's own words stay as he wrote them.
-const EN: [string, string][] = [['ما فيه تنبيهات', 'No notices yet'], ['وحشتنا! صار وقت حلاقتك، احجز من بطاقتك.', 'We miss you! Time for your next haircut. Book from your card.'], ['المحل اعتذر عن موعدك:', 'The barber cancelled your booking:'], ['نعتذر منك، انلغى موعدك:', 'Sorry, we had to cancel your booking:'], ['احجز وقت ثاني من بطاقتك متى ما ناسبك.', 'Book another time from your card whenever suits you.'], ['تم حجز موعدك:', 'Your booking is confirmed:'], ['تغير موعدك إلى:', 'Your booking moved to:'], ['انلغى موعدك:', 'Your booking was cancelled:'], ['رجع موعدك:', 'Your booking is back on:'], ['نذكرك بموعدك:', 'Reminder, your booking is:'],
+const EN: [string, string][] = [['لا توجد تنبيهات', 'No notices yet'], ['اشتقنا إليك! حان وقت حلاقتك، احجز من بطاقتك.', 'We miss you! Time for your next haircut. Book from your card.'], ['نعتذر منك، تم إلغاء موعدك:', 'Sorry, we had to cancel your booking:'], ['احجز وقتًا آخر من بطاقتك متى ناسبك.', 'Book another time from your card whenever suits you.'], ['تم تغيير موعدك إلى:', 'Your booking moved to:'], ['تم إلغاء موعدك:', 'Your booking was cancelled:'], ['أُعيد موعدك:', 'Your booking is back on:'], ['نذكّرك بموعدك:', 'Reminder, your booking is:'],
+  ['ما فيه تنبيهات', 'No notices yet'], ['وحشتنا! صار وقت حلاقتك، احجز من بطاقتك.', 'We miss you! Time for your next haircut. Book from your card.'], ['المحل اعتذر عن موعدك:', 'The barber cancelled your booking:'], ['نعتذر منك، انلغى موعدك:', 'Sorry, we had to cancel your booking:'], ['احجز وقت ثاني من بطاقتك متى ما ناسبك.', 'Book another time from your card whenever suits you.'], ['تم حجز موعدك:', 'Your booking is confirmed:'], ['تغير موعدك إلى:', 'Your booking moved to:'], ['انلغى موعدك:', 'Your booking was cancelled:'], ['رجع موعدك:', 'Your booking is back on:'], ['نذكرك بموعدك:', 'Reminder, your booking is:'],
   ...DAYS.map((d, i): [string, string] => [d, ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][i]]), ...MONTHS.map((m, i): [string, string] => [m, ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][i]]), ['صباحًا', 'AM'], ['مساءً', 'PM'], ['،', ',']];
 const toEn = (t: string) => { const e = EN.reduce((a, [x, y]) => a.replaceAll(x, y), t); return /[\u0621-\u064a]/.test(e) ? t : e; };
 
@@ -51,15 +52,15 @@ async function build(p: Row) {
   const link = `${p.base}/${s.slug}?c=${p.key}`, share = `${p.base}/${s.slug}`;
   const tel = String(w.tel || '').replace(/^0(?=5)/, '+966');
   const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-  const z = '\u200b'.repeat(p.n % 4), when = on ? `${DAYS[new Date(a.day + 'T00:00:00Z').getUTCDay()]} ${+a.day.slice(8)} ${MONTHS[+a.day.slice(5, 7) - 1]}، ${+a.start.slice(0, 2) % 12 || 12}:${a.start.slice(3, 5)} ${a.start < '12' ? 'صباحًا' : 'مساءً'}` : 'ما عندك موعد';
-  const note = p.note || 'ما فيه تنبيهات', href = (u: string, t: string) => `<a href="${esc(u)}">${t}</a>`;
+  const z = '\u200b'.repeat(p.n % 4), when = on ? `${DAYS[new Date(a.day + 'T00:00:00Z').getUTCDay()]} ${+a.day.slice(8)} ${MONTHS[+a.day.slice(5, 7) - 1]}، ${+a.start.slice(0, 2) % 12 || 12}:${a.start.slice(3, 5)} ${a.start < '12' ? 'صباحًا' : 'مساءً'}` : 'لا يوجد موعد';
+  const note = p.note || 'لا توجد تنبيهات', href = (u: string, t: string) => `<a href="${esc(u)}">${t}</a>`;
   const back: Row[] = [
     { key: 'when', label: L('موعدك', 'Your booking'), value: L(when, on ? toEn(when) : 'No booking') },
     { key: 'note', label: L('آخر تنبيه', 'Last notice'), value: L(note + z, toEn(note) + z), changeMessage: '%@' },
-    { key: 'book', label: on ? L('غيّر أو ألغِ موعدك', 'Change or cancel') : L('احجز موعدك', 'Book'), value: link, attributedValue: on ? L(href(link, 'افتح موعدك'), href(link, 'Open your booking')) : L(href(link, 'احجز من هنا'), href(link, 'Book here')) },
-    ...(s.map_url ? [{ key: 'map', label: L('الموقع', 'Location'), value: s.map_url, attributedValue: L(href(s.map_url, 'الطريق للمحل'), href(s.map_url, 'Get directions')) }] : []),
+    { key: 'book', label: on ? L('تغيير الموعد أو إلغاؤه', 'Change or cancel') : L('احجز موعدك', 'Book'), value: link, attributedValue: on ? L(href(link, 'افتح موعدك'), href(link, 'Open your booking')) : L(href(link, 'احجز من هنا'), href(link, 'Book here')) },
+    ...(s.map_url ? [{ key: 'map', label: L('الموقع', 'Location'), value: s.map_url, attributedValue: L(href(s.map_url, 'الطريق إلى المحل'), href(s.map_url, 'Get directions')) }] : []),
     ...(tel && w.btn === 'call' ? [{ key: 'tel', label: L('اتصال', 'Call'), value: tel }] : []),
-    { key: 'share', label: L('أرسله لصاحبك', 'Send to a friend'), value: share },
+    { key: 'share', label: L('أرسله إلى صديقك', 'Send to a friend'), value: share },
   ];
   const actions: Row[] = [{ identifier: 'book', type: 'bookAppointment', url: link }];
   if (w.btn === 'call' && tel) actions.push({ identifier: 'call', type: 'call', url: 'tel:' + tel });
@@ -108,13 +109,13 @@ Deno.serve(async (req) => {
   try {
     if (req.method === 'GET' && path[0] === 'new') {
       const s = u.searchParams.get('s') || '', key = (u.searchParams.get('c') || '').toLowerCase(), k = (u.searchParams.get('k') || '').toLowerCase(), o = u.searchParams.get('o') || '';
-      if (!/^[a-z0-9-]{3,30}$/.test(s) || !UUID.test(key)) return plain('الرابط مو صحيح', 400);
-      const { data: shop } = await db.from('shops').select('id').eq('slug', s).maybeSingle(); if (!shop) return plain('ما لقينا المحل', 404);
+      if (!/^[a-z0-9-]{3,30}$/.test(s) || !UUID.test(key)) return plain('الرابط غير صحيح', 400);
+      const { data: shop } = await db.from('shops').select('id').eq('slug', s).maybeSingle(); if (!shop) return plain('لم نجد المحل', 404);
       let { data: p } = await db.from('passes').select('*').eq('key', key).maybeSingle();
-      if (p && p.shop_id !== shop.id) return plain('الرابط مو صحيح', 400);
+      if (p && p.shop_id !== shop.id) return plain('الرابط غير صحيح', 400);
       if (!p) {
         const { count } = await db.from('passes').select('id', { count: 'exact', head: true }).eq('shop_id', shop.id).gt('created_at', new Date(Date.now() - 36e5).toISOString());
-        if ((count || 0) >= 60) return plain('فيه ضغط الآن. جرب بعد شوي.', 429);
+        if ((count || 0) >= 60) return plain('يوجد ضغط الآن. حاول بعد قليل.', 429);
         const base = /^https:\/\/deploy-preview-\d+--ustavu\.netlify\.app$/.test(o) ? o : SITE;
         const { data, error } = await db.from('passes').insert({ shop_id: shop.id, key, base }).select('*').single(); if (error) throw error; p = data;
       }
@@ -167,5 +168,5 @@ Deno.serve(async (req) => {
     }
     if (path[1] === 'devices' && req.method === 'DELETE') { await db.from('pass_devices').delete().eq('pass_id', serial).eq('device', path[2]); return new Response(null, { status: 200 }); }
     return plain('not found', 404);
-  } catch (e) { console.error(String((e as Error)?.message || e)); return plain('ما قدرنا نجهز البطاقة. جرب مرة ثانية.', 500); }
+  } catch (e) { console.error(String((e as Error)?.message || e)); return plain('تعذّر تجهيز البطاقة. حاول مرة أخرى.', 500); }
 });
