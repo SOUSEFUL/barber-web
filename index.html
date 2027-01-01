@@ -133,7 +133,7 @@ if(location.hash)i.remove();else{const t0=performance.now(),min=seen?0:1800;if(!
 #week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:12px;border-bottom:1px solid var(--line)}
 #week button{position:relative;flex-direction:column;gap:1px;padding:4px 0 12px;border:0;border-radius:0;font-size:12px;font-weight:400;line-height:1.5;color:var(--soft)}
 #week i{font-style:normal;font-size:18px;font-weight:500;line-height:1.4;color:var(--ink)}#week u{display:flex;gap:3px;height:4px}#week u s{width:4px;height:4px;border-radius:50%;background:var(--soft);opacity:.7}
-#week [aria-pressed=true],#week [aria-pressed=true] i{color:var(--ac);font-weight:700}#week [aria-pressed=true] s{background:var(--ac);opacity:1}#week [aria-pressed=true]::after{content:"";position:absolute;bottom:-1px;width:30px;height:2px;border-radius:2px;background:var(--ac)}
+#week .rest i{opacity:.45;text-decoration:line-through;text-decoration-thickness:1px}#week [aria-pressed=true],#week [aria-pressed=true] i{color:var(--ac);font-weight:700}#week [aria-pressed=true] s{background:var(--ac);opacity:1}#week [aria-pressed=true]::after{content:"";position:absolute;bottom:-1px;width:30px;height:2px;border-radius:2px;background:var(--ac)}
 /* The next customer, in one quiet line */
 #next{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}#next[hidden]{display:none}#next>button{flex:1;display:block;min-width:0;padding:16px 0 15px;border:0;border-radius:0;text-align:start}#next small{display:block;color:var(--soft);font-size:14px}#next em{color:var(--ac);font-style:normal;font-weight:700}#next b{display:block;font-size:23px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #cnt{margin:18px 0 0;font-size:16px;font-weight:500}#cnt small{display:block;color:var(--soft);font-size:14px;font-weight:400}#past{width:100%;min-height:44px;margin-top:4px;border:0;justify-content:flex-start;padding:0;color:var(--soft);font-size:14px;font-weight:400}#past[hidden]{display:none}
@@ -178,10 +178,11 @@ li b{font-size:18px;overflow-wrap:anywhere}
 .bb p{margin:0;font-size:15px}.bb .oc{stroke:currentColor}.bb .bs{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-top:6px;font-weight:700}.bb .bs button{min-height:44px;padding:0;border:0;font-size:15px;text-decoration:underline;text-underline-offset:4px}
 .ba{display:flex;gap:8px;padding:6px 0 12px}.ba>*{flex:1;min-height:46px;padding:6px 8px;border-color:color-mix(in srgb,var(--on) 45%,transparent);font-weight:700}.ba .dk{background:var(--on);border-color:var(--on);color:var(--ac)}
 .bn{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;color:var(--soft);font-size:15px}.bn b{color:var(--ink)}.bn button{min-height:44px;padding:0 6px;border:0;color:var(--ac)}.bl{margin-top:26px;border-top:1px solid var(--line);padding-top:6px}
+.shutd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;padding:14px 20px;border-radius:24px;background:color-mix(in srgb,var(--red) 11%,var(--card))}.shutd b{display:block;font-size:18px;line-height:1.4}.shutd span{color:var(--soft);font-size:14.500px}.shutd b{color:var(--red)}.shutd button{flex:none;border-color:color-mix(in srgb,var(--red) 40%,transparent)}
 .empty{display:block;text-align:center;color:var(--soft);padding:36px 16px}
 </style>
 <section id="book" hidden>
-<div class="top"><h1 style="flex:1">الحجوزات</h1><button id="lock" aria-label="اقفل وقت أو يوم"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V7.500a4 4 0 0 1 8 0V11M12 15v2"/></svg></button><button class="main" id="add">+ موعد جديد</button></div>
+<div class="top"><h1 style="flex:1">الحجوزات</h1><button id="lock" aria-label="اقفل اليوم"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V7.500a4 4 0 0 1 8 0V11M12 15v2"/></svg></button><button class="main" id="add">+ موعد جديد</button></div>
 <div class="tabs"><button data-v="next">الجاية</button><button data-v="past">اللي راحت</button></div>
 <div id="list"></div>
 </section>
@@ -296,6 +297,7 @@ textarea{padding:14px 18px;min-height:130px;resize:vertical}
 .rw span{flex:1;text-align:start;line-height:1.4}#set .rw+.rw{border-top:1px solid var(--line)}
 .rw i{flex:none;display:grid;place-content:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(160deg,color-mix(in srgb,var(--i) 80%,#fff),var(--i));box-shadow:inset 0 0 0 1px #ffffff2e}.rw i svg{width:22px;height:22px;fill:#fff}
 .rw .ch{flex:none;width:18px;height:18px;opacity:.7;fill:none;stroke:var(--soft);stroke-width:2.600;stroke-linecap:round;stroke-linejoin:round}
+#wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-bottom:8px}#set #wk button{min-height:54px;margin:0;padding:0;border-radius:16px;font-size:13px;color:var(--soft)}#set #wk [aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:700}
 .chips.three{grid-template-columns:repeat(3,minmax(0,1fr))}#set .three button{padding:6px 4px}
 .pl{margin-bottom:14px;padding:22px 20px;background:var(--card);border:1px solid var(--line);border-radius:32px}.pl.pm{border-color:var(--gold);background:linear-gradient(165deg,color-mix(in srgb,var(--ac) 20%,var(--card)),var(--card) 55%)}
 .pl h2{margin:0;text-align:right;font-size:24px;line-height:1.3}.pl.pm h2{color:var(--ac)}.pl p{margin:2px 0 12px;color:var(--soft)}.pr b{font-size:40px;line-height:1.1}
@@ -432,6 +434,9 @@ textarea{padding:14px 18px;min-height:130px;resize:vertical}
 <div id="aend"><button id="out">تسجيل خروج</button>
 <button id="del" class="danger">حذف الحساب</button></div></div>
 <div data-sub="time" hidden><h1>المواعيد</h1>
+<p style="font-weight:500;margin:0 0 6px" id="wkt">أيام شغلك</p>
+<div id="wk" role="group" aria-labelledby="wkt"></div>
+<p class="note" id="wkn" style="margin:0 0 22px"></p>
 <div class="two"><label>يفتح<select id="from"></select></label><label>يقفل<select id="to"></select></label></div>
 <p class="err" id="lerr" role="alert" hidden></p>
 <p style="font-weight:500;margin:0 0 6px">كيف تاخذ دخلك؟</p>
@@ -603,7 +608,7 @@ let items=[],shut=[];
 const ACC=[['#cfae45','ملكي'],['#ffffff','أبيض'],['#d4a64a','ذهبي'],['#e23b48','أحمر'],['#2f6df6','أزرق'],['#1f9d63','أخضر'],['#8a5a3c','بني']];
 const DUR={15:'ربع ساعة',30:'نص ساعة',45:'45 دقيقة',60:'ساعة',120:'ساعتين',180:'3 ساعات'},toMin=t=>t.slice(0,2)*60+ +t.slice(3),toTime=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 const at=m=>m===1440?'12:00 بالليل':clock(toTime(m))+' '+half(toTime(m));
-let conf={barber:'',share:null,shop:'',from:10,to:23,durs:[30],prices:{},pg:{bio:'',logo:'',cover:'',gallery:[],accent:'#ffffff',theme:'dark',insta:'',map_url:'',layout:'menu'},svc:[],id:'',slug:''},screen='auth',view='next',edit=null,cur=null,warned='',undo=null,timer;
+let conf={barber:'',share:null,rest:[],shop:'',from:10,to:23,durs:[30],prices:{},pg:{bio:'',logo:'',cover:'',gallery:[],accent:'#ffffff',theme:'dark',insta:'',map_url:'',layout:'menu'},svc:[],id:'',slug:''},screen='auth',view='next',edit=null,cur=null,warned='',undo=null,timer;
 const URL_='https://vobppjsfwcrtxrqjiqir.supabase.co',KEY='sb_publishable_mtZmhQ2n1NIz2NdVMZh_QA_SHsmJ15I';
 let step=1,more='',ses=null,known=null,busy=0,refreshing=null;
 try{ses=JSON.parse(localStorage.getItem('barber-ses'))}catch{}
@@ -612,12 +617,12 @@ let G=null;const GK='ustavu-guest',gsave=()=>{try{localStorage.setItem(GK,JSON.s
 function gnew(){const ago=h=>new Date(Date.now()-h*36e5).toISOString(),n=new Date().getHours(),h=Math.max(12,Math.min(n+1,19)),A=(k,name,d,t,mins,status)=>({id:'ex'+k,name,phone:'',day:day(d),start:toTime(t*60)+':00',mins,status,source:'web',by_shop:false,missed:false,price:null,guest:'',created_at:{4:ago(.3),5:ago(26),2:ago(50)}[k]||null,...(k===6?{guest:'moved',guest_at:ago(3)}:{})});
   return{on:true,shop:{id:'guest',slug:'',code:'',barber:'',name:'',share:null,cancel_h:2,notify:{},wallet:{},open_h:10,close_h:23,durations:[30],prices:{},services:[],layout:'menu',bio:'',logo:'',cover:'',gallery:[],accent:'#cfae45',theme:'dark',insta:'',map_url:''},bl:[],
     ap:[A(1,'خالد',0,h-1.5,30,'ok'),A(2,'سعد',0,h,30,'ok'),A(3,'فهد',0,h+1,60,'sent'),A(4,'ماجد',0,h+2.5,30,'new'),A(5,'عبدالرحمن',1,17,30,'new'),A(6,'تركي',1,18.5,30,'ok'),A(7,'ناصر',3,20,30,'ok'),...[['سلطان',-65,-51,-37,-23],['أبو سعود',-98,-68,-38],['خالد',-42,-28,-14],['ماجد',-20],['فهد',-50,-29,-8]].flatMap(([n,...d],i)=>d.map((k,j)=>A(`h${i}${j}`,n,k,17+i%3,30,'ok')))]}}
-function local(path,method,body){const t=path.split('?')[0],id=/[?&]id=eq\.([^&]+)/.exec(path)?.[1],key=t==='appointments'?'ap':'bl';let out;
+function local(path,method,body){const t=path.split('?')[0],id=/[?&]id=eq\.([^&]+)/.exec(path)?.[1],ids=/[?&]id=in\.\(([^)]+)\)/.exec(path)?.[1].split(',')||[id],key=t==='appointments'?'ap':'bl';let out;
   if(t==='shops'){if(method==='PATCH')Object.assign(G.shop,body);out=[G.shop]}
   else if(method==='GET')out=G[key];
   else if(method==='POST'){const a={id:'g'+Date.now()+Math.random().toString(36).slice(2,6),...(key==='ap'?{status:'new',source:'app',by_shop:false,missed:false,price:null,guest:''}:{}),...body};if(key==='ap'&&a.start.length===5)a.start+=':00';if(a.service)a.price=G.shop.services?.find(s=>s.n===a.service)?.p??null;G[key].push(a);out=[a]}
   else if(method==='PATCH'){out=G[key].filter(a=>a.id===id);out.forEach(a=>{Object.assign(a,body);if(a.start?.length===5)a.start+=':00'})}
-  else{out=G[key].filter(a=>a.id===id);G[key]=G[key].filter(a=>a.id!==id)}
+  else{out=G[key].filter(a=>ids.includes(a.id));G[key]=G[key].filter(a=>!ids.includes(a.id))}
   if(method!=='GET')gsave();return JSON.parse(JSON.stringify(out))}
 const mail=()=>{try{return JSON.parse(atob(ses.a.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).email||''}catch{return ''}};
 const setSes=s=>{ses=s;try{s?localStorage.setItem('barber-ses',JSON.stringify(s)):localStorage.removeItem('barber-ses')}catch{}};
@@ -640,11 +645,11 @@ async function sync(){if(!ses||busy)return;if(!G)api('rpc/my_cards','POST',{}).t
 function showUrl(){$('prev').href='/'+conf.slug+'?app'}
 async function enter(){let s=(await api('shops?select=*'))[0];let moved=false;if(!s){s=(await api('shops','POST',{name:''}))[0];const g=gread();
     // what he set up as a guest comes with him. The examples stay behind.
-    if(g){const{barber,name,share,cancel_h,open_h,close_h,durations,prices,services=[],layout='menu'}=g.shop;try{s=(await api('shops?id=eq.'+s.id,'PATCH',{barber,name,share,cancel_h,open_h,close_h,durations,prices,services,layout}))[0]||s;moved=!!(barber||name);
+    if(g){const{barber,name,share,cancel_h,open_h,close_h,durations,prices,services=[],layout='menu',days_off=[]}=g.shop;try{s=(await api('shops?id=eq.'+s.id,'PATCH',{barber,name,share,cancel_h,open_h,close_h,durations,prices,services,layout,days_off}))[0]||s;moved=!!(barber||name);
       for(const a of g.ap.filter(a=>a.id[0]==='g'&&a.status!=='no'&&a.day>=day(0)))await api('appointments','POST',{shop_id:s.id,name:a.name,phone:a.phone,day:a.day,start:a.start,mins:a.mins,status:a.status,service:a.service||''})}catch{}}}
   if(!G){try{localStorage.removeItem(GK)}catch{}
     if(canPush&&Notification.permission==='granted')getSub().then(u=>u&&keepSub(u)).catch(()=>{})}
-  conf={barber:s.barber||'',share:s.share??null,cancel:s.cancel_h||2,shop:s.name,from:s.open_h,to:s.close_h,durs:s.durations,prices:s.prices||{},notify:{new:true,off:true,move:true,...s.notify},w:{name:'',line:'',name2:'',line2:'',col:'',btn:'',tel:'',design:'',qr:false,...s.wallet},pg:Object.fromEntries(['bio','logo','cover','gallery','accent','theme','insta','map_url'].map(k=>[k,s[k]]).concat([['layout',s.layout||'menu']])),svc:Array.isArray(s.services)?s.services:[],id:s.id,slug:s.slug,code:s.code};
+  conf={barber:s.barber||'',share:s.share??null,cancel:s.cancel_h||2,rest:s.days_off||[],shop:s.name,from:s.open_h,to:s.close_h,durs:s.durations,prices:s.prices||{},notify:{new:true,off:true,move:true,...s.notify},w:{name:'',line:'',name2:'',line2:'',col:'',btn:'',tel:'',design:'',qr:false,...s.wallet},pg:Object.fromEntries(['bio','logo','cover','gallery','accent','theme','insta','map_url'].map(k=>[k,s[k]]).concat([['layout',s.layout||'menu']])),svc:Array.isArray(s.services)?s.services:[],id:s.id,slug:s.slug,code:s.code};
   $('bname').value=conf.barber;$('sname').value=conf.shop;$('from').value=conf.from;$('to').value=conf.to;
   fillShare();fillCan();showUrl();
   if(screen==='auth'||screen==='newpw'){screen=location.hash==='#link'?'link':'home';let want='';try{want=sessionStorage.getItem('ustavu-want')||'';if(!G)sessionStorage.removeItem('ustavu-want')}catch{}if((want==='link'||want==='wcard')&&!G)screen=want;if(!G&&!called()&&!skipped()){screen='start';step=1;fillStart()}};if(location.hash)history.replaceState(null,'',location.pathname);draw();const p=fee()||Math.max(0,...Object.values(conf.prices).map(Number));if(p&&Object.keys(DUR).some(k=>+conf.prices[k]!==p)){conf={...conf,prices:same(p)};saveShop({prices:conf.prices})}
@@ -696,18 +701,18 @@ ${x.svc?`<p style="font-weight:700">${esc(x.svc)}${x.price>0?'، '+sar(x.price):
 <div class="bs"><span>${st(x)}</span>${!g&&x.st!=='new'&&hasCard(x)?'<button data-a="remind">أعد التذكير</button>':''}</div>
 ${g?'':x.st==='new'&&hasCard(x)?'<div class="ba"><button class="dk" data-a="remind">ذكّره</button></div>':x.st!=='ok'?`<div class="ba">${x.st==='new'&&p?`<a class="go dk" href="tel:+${p}">اتصال</a>`:''}<button${x.st==='sent'||!p?' class="dk"':''} data-a="ok">أكد الحضور</button></div>`:''}
 <div class="ba">${g?`<button data-a="${x.missed?'came':'miss'}">${x.missed?'لا، جا':'ما جا'}</button>`:''}${p&&!ended(x)&&(g||x.st!=='new'||hasCard(x))?`<a class="go${!g&&x.st==='ok'?' dk':''}" href="tel:+${p}">اتصال</a>`:''}<button data-a="edit">تعديل</button><button data-a="cancel">إلغاء</button></div></div></div></article>`};
-  const outs=past?[]:items.filter(x=>x.st==='no'&&x.guest==='no'&&!gone(x)).sort(by),locks=past?[]:shut.filter(b=>b.day>day(0)||b.day===day(0)&&b.to_min>n);
-  $('list').innerHTML=outs.map(x=>`<div class="bn"><span><b>${esc(x.name)}</b> ألغى موعده، ${esc(when(x.date))} ${clock(x.time)}</span></div>`).join('')
+  const outs=past?[]:items.filter(x=>x.st==='no'&&x.guest==='no'&&!gone(x)).sort(by),lk=past?[]:locks().filter(b=>b.day>day(0)||b.day===day(0)&&b.to_min>n&&!isFull(b)),now=fullOn(day(0)),off=!now&&restOn(day(0));$('lock').setAttribute('aria-pressed',!!now||off);$('lock').setAttribute('aria-label',now?'اليوم مقفل، افتحه':off?'اليوم إجازتك':'اقفل اليوم');
+  $('list').innerHTML=(!past&&(now||off)?`<div class="shutd"><span><b>${now?'اليوم مقفل':'اليوم إجازتك'}</b>${now?'ما أحد يقدر يحجز فيه':'ما أحد يقدر يحجز فيه كل أسبوع'}</span>${now?`<button data-open="${esc(now.id)}">افتحه</button>`:'<button data-rest>غيّرها</button>'}</div>`:'')+outs.map(x=>`<div class="bn"><span><b>${esc(x.name)}</b> ألغى موعده، ${esc(when(x.date))} ${clock(x.time)}</span></div>`).join('')
     +(l.length?`<div>${l.slice(0,past?oldN:1e4).map(card).join('')}</div>`:`<p class="empty">${past?'ما فيه مواعيد راحت للحين.':'ما عندك مواعيد جاية. اضغط "موعد جديد" وأضف أول واحد.'}</p>`)
     +(past&&l.length>oldN?'<button data-old style="width:100%;margin-top:16px">شوف الأقدم</button>':'')
-    +(locks.length?`<div class="bl">${locks.map(b=>`<div class="bn"><span>${esc(when(b.day))}، ${isFull(b)?'مقفل كامل':`مقفل من ${at(b.from_min)} إلى ${at(b.to_min)}`}</span><button data-open="${esc(b.id)}">افتحه</button></div>`).join('')}</div>`:'')}
+    +(lk.length?`<div class="bl">${lk.map(b=>`<div class="bn"><span>${esc(when(b.day))}، ${isFull(b)?'مقفل كامل':`مقفل من ${at(b.from_min)} إلى ${at(b.to_min)}`}</span><button data-open="${esc(b.id)}">افتحه</button></div>`).join('')}</div>`:'')}
 let HR=64;let hday=day(0),slot=null,early=false;
 const isFull=b=>b.from_min===0&&b.to_min===1440;
 function drawDay(live){
   if(hday<day(0)||hday>day(6))hday=day(0);
-  $('week').innerHTML=[0,1,2,3,4,5,6].map(n=>{const d=day(n),c=live.filter(x=>x.date===d).length;return `<button data-d="${d}" aria-pressed="${d===hday}" aria-label="${nice(d)}، ${c?count(c,'موعد واحد','موعدين','مواعيد','موعد'):'بدون مواعيد'}">${n?fmt(d,{weekday:'long'}).replace(/^ال/,''):'اليوم'}<i>${+d.slice(8)}</i><u>${'<s></s>'.repeat(Math.min(3,c))}</u></button>`}).join('');
+  $('week').innerHTML=[0,1,2,3,4,5,6].map(n=>{const d=day(n),c=live.filter(x=>x.date===d).length;return `<button data-d="${d}" class="${restOn(d)||fullOn(d)?'rest':''}" aria-pressed="${d===hday}" aria-label="${nice(d)}، ${restOn(d)?'إجازتك، ':fullOn(d)?'مقفل، ':''}${c?count(c,'موعد واحد','موعدين','مواعيد','موعد'):'بدون مواعيد'}">${n?fmt(d,{weekday:'long'}).replace(/^ال/,''):'اليوم'}<i>${+d.slice(8)}</i><u>${'<s></s>'.repeat(Math.min(3,c))}</u></button>`}).join('');
   const l=live.filter(x=>x.date===hday).map(x=>({...x,a:toMin(x.time),z:Math.min(1440,toMin(x.time)+x.mins)})),nm=hday===day(0)?'اليوم':hday===day(1)?'بكرة':fmt(hday,{weekday:'long'});
-  $('cnt').hidden=!!l.length;$('cnt').innerHTML=`ما عندك مواعيد ${nm}<small>اضغط أي وقت عشان تضيف موعد أو تقفله.</small>`;
+  $('cnt').hidden=!!l.length;$('cnt').innerHTML=fullOn(hday)||restOn(hday)?`${nm} ${fullOn(hday)?'مقفل':'إجازتك'}<small>ما أحد يقدر يحجز فيه.</small>`:`ما عندك مواعيد ${nm}<small>اضغط أي وقت عشان تضيف موعد أو تقفله.</small>`;
   const t=new Date(),n=t.getHours()*60+t.getMinutes(),nowOn=hday===day(0);drawNext(nowOn?live.find(x=>!gone(x)):null,n);
   // Today opens at the hour before now. What is over waits behind one line, so the day stays calm.
   const o0=Math.min(conf.from,...l.map(x=>Math.floor(x.a/60))),h1=Math.max(conf.to,...l.map(x=>Math.ceil(x.z/60))),cut=nowOn?Math.min(h1-1,Math.floor(n/60)-(n%60<30?1:0)):0,over=l.filter(x=>x.z<=cut*60).length,h0=early||cut<=o0?o0:Math.min(cut,...l.filter(x=>x.z>cut*60).map(x=>Math.floor(x.a/60)));
@@ -719,7 +724,7 @@ function drawDay(live){
   const vis=l.filter(x=>x.z>h0*60);for(const x of vis){if(x.a>=end)close();const used=grp.filter(g=>g.z>x.a).map(g=>g.c);x.c=0;while(used.includes(x.c))x.c++;grp.push(x);end=Math.max(end,x.z)}close();
   const W='(100% - 52px)',box=(a,z)=>`top:${y(a)+2}px;height:${y(z)-y(a)-3}px;`,line=nowOn&&n>=h0*60&&n<=h1*60,near=h=>line&&Math.abs(h*60-n)<18;
   $('cal').innerHTML=[...Array(h1-h0).keys()].map(k=>`<button class="hr" data-h="${h0+k}" aria-label="${hour(h0+k)}، أضف موعد أو اقفل الوقت"><span>${near(h0+k)?'':sh(h0+k)}</span></button>`).join('')+`<div class="hr end"><span>${near(h1)?'':sh(h1)}</span></div>`
-    +shut.filter(b=>b.day===hday&&b.to_min>h0*60&&b.from_min<h1*60).map(b=>`<div class="off" style="${box(Math.max(b.from_min,h0*60),Math.min(b.to_min,h1*60))}inset-inline:52px 0"><span>مقفل</span><button data-open="${esc(b.id)}">افتحه</button></div>`).join('')
+    +(restOn(hday)&&!fullOn(hday)?`<div class="off" style="${box(h0*60,h1*60)}inset-inline:52px 0"><span>إجازتك</span></div>`:locks().filter(b=>b.day===hday&&b.to_min>h0*60&&b.from_min<h1*60).map(b=>`<div class="off" style="${box(Math.max(b.from_min,h0*60),Math.min(b.to_min,h1*60))}inset-inline:52px 0"><span>مقفل</span><button data-open="${esc(b.id)}">افتحه</button></div>`).join(''))
     +vis.map(x=>`<button class="ev ${gone(x)?'old':x.st}${x.missed?' miss':''}${x.n>1?' slim':''}${x.mins>45?' tall':''}" data-ev="${esc(x.id)}" style="${box(Math.max(x.a,h0*60),x.z)}inset-inline-start:calc(52px + ${W}*${x.c}/${x.n});width:calc(${W}/${x.n} - ${x.n>1?4:0}px)" aria-label="${esc(x.name)}، ${clock(x.time)} ${half(x.time)}"><span><b>${esc(x.name)}</b>${x.mins>30?`<time>${clock(x.time)} - ${clock(toTime(x.z%1440))}${x.svc?'، '+esc(x.svc):''}</time>`:''}</span><small>${x.missed?'ما جا':gone(x)?(nowOn&&x.z>n?'عندك الحين':'خلص'):x.st==='ok'?'أكد':rem(x)}</small></button>`).join('')
     +(line?`<div class="now" style="top:${y(n)}px"><span>${clock(toTime(n))}</span></div>`:'');
 }
@@ -777,7 +782,7 @@ function drawMine(){const pay=conf.share===0,cur=days(7).reduce((a,x)=>a+x[1],0)
   const L=[['svc','خدماتي',conf.svc.length?`<small>${count(conf.svc.length,'خدمة وحدة','خدمتين','خدمات','خدمة')}${ps.length?`، ${lo===hi?sar(lo):`من ${lo.toLocaleString('en-US')} إلى ${sar(hi)}`}`:''}</small>`:`<small class="hot">أضف خدماتك عشان زبائنك يختارون منها</small>`,'<circle cx="6.500" cy="6.500" r="2.700"/><circle cx="6.500" cy="17.500" r="2.700"/><path d="M8.700 8.200 20 18M8.700 15.800 20 6"/>'],
     ['clients','زبائني',late?`<small class="hot">${late===1?'زبون واحد تأخر عن عادته':late===2?'زبونين تأخروا عن عادتهم':count(late,'','','زبائن','زبون')+' تأخروا عن عادتهم'}</small>`:`<small>${c.length?count(c.length,'زبون واحد','زبونين','زبائن','زبون'):'يطلعون هنا أول ما يحجزون'}</small>`,'<circle cx="9" cy="8.300" r="3.600"/><path d="M2.700 19.500c.4-3.700 3-5.700 6.300-5.700s5.900 2 6.300 5.700M15.500 5a3.500 3.500 0 0 1 0 6.600M17.800 14.300c2 .7 3.300 2.500 3.500 5.200"/>'],
     ['stats','الإحصائيات',`<small>${rec.length>=10?`أزحم يوم عندك ${top[0]}`:'متى تزحم، ومين أكثر زبائنك زيارة'}</small>`,'<path d="M5 20v-6M12 20V4M19 20V9.500"/>'],
-    ['time','المواعيد',`<small>من ${hour(conf.from)} إلى ${hour(conf.to)}</small>`,'<circle cx="12" cy="12" r="8.300"/><path d="M12 7.300V12l3.200 2"/>']];
+    ['time','المواعيد',`<small>من ${hour(conf.from)} إلى ${hour(conf.to)}${restTx()?`، إجازتك ${restTx()}`:''}</small>`,'<circle cx="12" cy="12" r="8.300"/><path d="M12 7.300V12l3.200 2"/>']];
   $('mls').innerHTML=L.map(([k,t,x,i])=>`<button data-to="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${i}</svg><span><b>${t}</b>${x}</span>${ARR}</button>`).join('')}
 // Search in My shop: customers by name or number, then their bookings, the coming ones first. Each letter stays one letter, so the found part can be colored.
 const plain=t=>t.toLowerCase().replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
@@ -860,7 +865,7 @@ const setMiss=(x,missed)=>{items=items.map(i=>i.id===x.id?{...i,missed}:i);draw(
 const fillCan=()=>$('can').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.h===conf.cancel));
 $('can').onclick=e=>{const b=e.target.closest('button');if(!b)return;conf={...conf,cancel:+b.dataset.h};fillCan();saveShop({cancel_h:conf.cancel})};
 let sub='',under='home';
-function openSet(to=''){if(screen!=='set'){under=screen;$('set').style.cssText=$('veil').style.cssText=''}sub=to;screen='set';$('toast').hidden=true;$('set').classList.remove('bye');$('veil').classList.remove('bye');draw();$('set').scrollTop=0;if(to==='noti')showNoti()}
+function openSet(to=''){if(screen!=='set'){under=screen;$('set').style.cssText=$('veil').style.cssText=''}sub=to;screen='set';$('toast').hidden=true;$('set').classList.remove('bye');$('veil').classList.remove('bye');draw();$('set').scrollTop=0;if(to==='noti')showNoti();if(to==='time')showWk()}
 function closeSet(){if(screen!=='set'||$('set').classList.contains('bye'))return;$('set').classList.add('bye');$('veil').classList.add('bye');setTimeout(()=>{$('set').classList.remove('bye');$('veil').classList.remove('bye');$('set').style.cssText=$('veil').style.cssText='';if(screen==='set'){screen=under;draw();if(under==='home')$('me').focus({preventScroll:true})}},300)}
 function go(s){if(s==='mine')$('mq').value='';if(s==='book'){view='next';more='';oldN=30}still();pinned=false;fold(false);if(screen==='wal'&&s!=='wal'&&wSaved){if(wDirty()){leaveTo=s;$('pdlg').showModal();return}wSaved=null}if(screen==='page'&&s!=='page'&&pgSaved){if(dirty()){leaveTo=s;$('pdlg').showModal();return}sweep(refs(conf.pg));pgSaved=null}screen=s;$('toast').hidden=true;document.querySelector('main').scrollTop=0;if(s==='home'){hday=day(0);early=false}draw();document.querySelector('main').scrollTop=0}
 function toast(m,old){$('toast').lastElementChild.hidden=!old;$('toast').firstElementChild.textContent=m;undo=old;$('toast').hidden=false;$('toast').classList.remove('run');void $('toast').offsetWidth;$('toast').classList.add('run');clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,7000)}
@@ -872,25 +877,35 @@ function fail(m,el){$('err').textContent=m;$('err').hidden=false;el.focus()}
 async function cardRemind(x,b){if(G){toast('هذا مثال. في حسابك يوصل التذكير بطاقة الزبون.');return setSt(x,'sent')}b.disabled=true;try{const q=await api('rpc/remind_card','POST',{p_appt:x.id,p_text:''});if(q==='ok'){toast('وصل التذكير بطاقة '+x.name);if(x.st==='new')setSt(x,'sent')}else if(q==='wait')toast('توك مرسل له. اصبر دقيقة.');else{onCard.delete(x.id);draw();toast('شال البطاقة من جواله. اتصل عليه.')}}catch{toast('ما انرسل التذكير. شيك على النت وجرب مرة ثانية.')}b.disabled=false}
 const setSt=(x,st,mine=false)=>{items=items.map(i=>i.id===x.id?{...i,st,mine}:i);draw();return write(()=>api('appointments?id=eq.'+x.id,'PATCH',{status:st,by_shop:mine}))};
 const addShut=b=>write(async()=>{const q=await api('blocks','POST',{...b,shop_id:conf.id});shut=shut.concat(q);draw();return q[0]});
-const openShut=id=>{shut=shut.filter(b=>b.id!==id);draw();return write(()=>api('blocks?id=eq.'+id,'DELETE'))};
+const openShut=id=>{const t=shut.find(b=>b.id===id),l=shut.filter(b=>b.id===id||t&&b.day===t.day&&b.from_min===t.from_min&&b.to_min===t.to_min).map(b=>b.id);if(!l.length)return;shut=shut.filter(b=>!l.includes(b.id));draw();return write(()=>api(`blocks?id=in.(${l.join()})`,'DELETE'))};
+const fullOn=d=>shut.find(b=>b.day===d&&isFull(b)),restOn=d=>conf.rest.includes(new Date(d+'T00:00:00Z').getUTCDay());
+// What is left open of a stretch of time, or nothing when it is all locked
+const leftOf=(d,a,b)=>{for(let k=0;k<50;k++){const x=shut.find(q=>q.day===d&&q.from_min<=a&&q.to_min>a),y=shut.find(q=>q.day===d&&q.to_min>=b&&q.from_min<b);if(x)a=x.to_min;if(y&&b>a)b=y.from_min;if(b<=a)return null;if(!x&&!y)break}return{day:d,from_min:a,to_min:b}};
+// The list shows a locked day once, and every other locked time once
+const locks=()=>shut.filter((b,i)=>isFull(b)?shut.findIndex(q=>q.day===b.day&&isFull(q))===i:!fullOn(b.day)&&!shut.some(q=>q.day===b.day&&q.from_min<=b.from_min&&q.to_min>=b.to_min&&q.to_min-q.from_min>b.to_min-b.from_min)&&shut.findIndex(q=>q.day===b.day&&q.from_min===b.from_min&&q.to_min===b.to_min)===i);
+const busyOn=(d,a=0,b=1440)=>items.filter(x=>x.st!=='no'&&!gone(x)&&x.date===d&&toMin(x.time)<b&&toMin(x.time)+x.mins>a).length,kept=n=>n===1?' باقي عندك موعد واحد، ألغه بيدك إذا ما تقدر.':n?` باقي عندك ${count(n,'','موعدين','مواعيد','موعد')}، ألغها بيدك إذا ما تقدر.`:'';
 $('msv').onchange=()=>{const s=conf.svc.find(s=>s.n===$('msv').value);if(s)$('mins').value=s.m};
 $('mins').innerHTML=Object.keys(DUR).map(k=>`<option value="${k}">${DUR[k]}</option>`).join('');
 
 function askOff(x){cur=x;$('ckeep').checked=true;const p=intl(x.phone),c=hasCard(x);$('cinfo').textContent=`${x.name}، ${when(x.date)} ${clock(x.time)} ${half(x.time)}. `+(c?`بيوصل بطاقته:\n«نعتذر منك، انلغى موعدك. احجز وقت ثاني من بطاقتك متى ما ناسبك.»`:p?'ما عنده بطاقتك، فاتصل عليه وعلمه قبل ما تلغي.':'');$('ccal').hidden=c||!p;if(p)$('ccal').href='tel:+'+p;$('cdlg').showModal()}
 async function off(){const x=cur,was=x.st,keep=$('ckeep').checked,f=toMin(x.time);$('cdlg').close();
   if(!await setSt(x,'no',true))return;
-  const b=keep&&await addShut({day:x.date,from_min:f,to_min:Math.min(1440,f+x.mins)});
+  const t=keep&&leftOf(x.date,f,Math.min(1440,f+x.mins)),b=t&&await addShut(t);
   toast('انلغى موعد '+x.name,()=>{setSt(x,was);if(b)openShut(b.id)})}
 $('cno').onclick=()=>off();$('cdback').onclick=()=>$('cdlg').close();
 const lerr=m=>{$('lkerr').textContent=m;$('lkerr').hidden=!m};
 const askLock=(d,a,b)=>{lerr('');$('lday').value=d;$('lday').min=day(0);$('lall').checked=false;$('ltimes').hidden=false;$('lfrom').value=toTime(a);$('lto').value=toTime(b);$('lform').inert=true;$('ldlg').showModal();$('lform').inert=false}; // inert for a moment, or iPhone jumps straight into the date
-$('lock').onclick=()=>{const n=new Date(),a=Math.min(1380,Math.ceil((n.getHours()*60+n.getMinutes())/30)*30);askLock(day(0),a,Math.min(1439,a+60))};
+let locking=false;
+$('lock').onclick=async()=>{const d=day(0),b=fullOn(d);if(locking)return;
+  if(b){openShut(b.id);return toast('انفتح اليوم، وزبائنك يقدرون يحجزون')}
+  if(restOn(d))return toast('اليوم إجازتك. تغير أيام شغلك من محلي، في "المواعيد".');
+  locking=true;const q=await addShut({day:d,from_min:0,to_min:1440});locking=false;if(q)toast('انقفل اليوم، وما أحد يقدر يحجز فيه.'+kept(busyOn(d)),()=>openShut(q.id))};
 $('lall').onchange=()=>$('ltimes').hidden=$('lall').checked;$('lback').onclick=()=>$('ldlg').close();
 $('lform').onsubmit=async e=>{e.preventDefault();const d=$('lday').value,al=$('lall').checked,a=al?0:$('lfrom').value&&toMin($('lfrom').value),b=al?1440:$('lto').value&&(toMin($('lto').value)||1440);
   if(!d||d<day(0))return lerr('اختر يوم من اليوم وطالع');if(a===''||b==='')return lerr('حدد من متى إلى متى');if(b<=a)return lerr('وقت النهاية لازم يكون بعد البداية');
-  const go=$('lform').querySelector('.main');go.disabled=true;const q=await addShut({day:d,from_min:a,to_min:b});go.disabled=false;if(!q)return lerr('ما انحفظ. شيك على النت وجرب مرة ثانية.');
+  const go=$('lform').querySelector('.main');const f=al?!fullOn(d)&&{day:d,from_min:0,to_min:1440}:leftOf(d,a,b);if(!f)return lerr('هذا الوقت مقفل من قبل');go.disabled=true;const q=await addShut(f);go.disabled=false;if(!q)return lerr('ما انحفظ. شيك على النت وجرب مرة ثانية.');
   view='next';$('ldlg').close();draw();
-  const n=items.filter(x=>x.st!=='no'&&x.date===d&&toMin(x.time)<b&&toMin(x.time)+x.mins>a).length;toast(n?`انقفل الوقت. عندك ${n} من المواعيد فيه، ألغها بيدك إذا ما تقدر.`:'انقفل الوقت',()=>openShut(q.id))};
+  toast((al?'انقفل اليوم كامل.':'انقفل الوقت.')+kept(busyOn(d,a,b)),()=>openShut(q.id))};
 // iPhone has no navigator.vibrate. A real tap on the label of a native switch plays the system tick, so a hidden one covers each bar button.
 if(!navigator.vibrate&&'switch' in HTMLInputElement.prototype)all('nav button').forEach(b=>{let w=b.parentNode;if(!w.classList.contains('hub')){w=document.createElement('span');w.className='tap';b.replaceWith(w);w.append(b)}
   const l=document.createElement('label'),i=document.createElement('input');l.className='hx';l.setAttribute('aria-hidden','true');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;l.append(i);w.append(l);
@@ -986,6 +1001,11 @@ $('ntest').onclick=async()=>{const b=$('ntest');b.disabled=true;$('nterr').hidde
 $('nlist').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;conf={...conf,notify:{...conf.notify,[k]:e.target.checked}};saveShop({notify:conf.notify})});
 if(canPush)navigator.serviceWorker.addEventListener('message',e=>{if(!ses||G||!conf.id)return;sync().catch(()=>{});if(e.data==='open'){if(screen==='set')closeSet();go('book')}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&screen==='set'&&sub==='noti')showNoti()});
+const WD=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],restTx=()=>conf.rest.length>2?count(conf.rest.length,'','','أيام','يوم'):[...conf.rest].sort().map(d=>WD[d]).join(' و');
+const showWk=()=>{$('wk').innerHTML=WD.map((n,d)=>`<button data-d="${d}" aria-pressed="${!conf.rest.includes(d)}" aria-label="${n}">${n.replace(/^ال/,'')}</button>`).join('');$('wkn').textContent=conf.rest.length?`إجازتك: ${[...conf.rest].sort().map(d=>WD[d]).join('، ')}. ما أحد يقدر يحجز فيها، وتتكرر كل أسبوع.`:'تشتغل كل يوم. اضغط يوم إجازتك عشان يتقفل كل أسبوع.'};
+$('wk').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=+b.dataset.d,was=conf.rest,off=!was.includes(d);if(off&&was.length===6)return toast('لازم يبقى يوم واحد تشتغل فيه على الأقل');
+  conf={...conf,rest:off?was.concat(d):was.filter(x=>x!==d)};showWk();saveShop({days_off:conf.rest}).then(ok=>{if(!ok){conf={...conf,rest:was};showWk()}});
+  const n=off?items.filter(x=>x.st!=='no'&&!gone(x)&&new Date(x.date+'T00:00:00Z').getUTCDay()===d).length:0;if(n)toast(`${WD[d]} صار إجازتك.${kept(n)}`)};
 const saveShop=b=>write(()=>api('shops?id=eq.'+conf.id,'PATCH',b));
 $('from').onchange=$('to').onchange=()=>{const f=+$('from').value,t=+$('to').value,m=t<=f;$('lerr').textContent='وقت الإقفال لازم يكون بعد وقت الفتح، فما انحفظ التغيير.';$('lerr').hidden=!m;if(!m){conf={...conf,from:f,to:t};saveShop({open_h:f,close_h:t})}};
 // The design page is the customer page itself, in a frame. Changes stay here until he presses done.
@@ -1206,7 +1226,7 @@ function flip(c){const L=$('list'),cards=[...L.querySelectorAll('.bk')],mv=[...c
   if(!was){const i=cards.indexOf(c),d=Math.max(0,b[i].height-a[i].height);c.animate([{clipPath:`inset(-30px 0 ${d}px round 0 0 24px 24px)`},{clipPath:'inset(-30px 0 0 round 0 0 24px 24px)'}],o);c.querySelector('.bb>div').animate([{opacity:0},{opacity:1}],o);name(c,19/27,15/17)}
   if(old){old.querySelector('.bb').animate([{clipPath:'inset(0 0 0 round 0 0 24px 24px)'},{clipPath:'inset(0 0 calc(100% - 26px) round 0 0 24px 24px)'}],{...o,fill:'forwards'});old.querySelector('.bb>div').animate([{opacity:1},{opacity:0}],{...o,duration:ms*.6,fill:'forwards'});name(old,27/19,17/15)}
   setTimeout(()=>{if(id!==flips||!old)return;old.classList.remove('dn');old.getAnimations({subtree:true}).forEach(x=>x.cancel())},ms+20)}
-$('list').onclick=e=>{const o=e.target.closest('[data-open]');if(o){openShut(o.dataset.open);return}if(e.target.closest('[data-old]')){oldN+=50;return draw()}
+$('list').onclick=e=>{if(e.target.closest('[data-rest]'))return openSet('time');const o=e.target.closest('[data-open]');if(o){openShut(o.dataset.open);return}if(e.target.closest('[data-old]')){oldN+=50;return draw()}
   const c=e.target.closest('.bk');if(!c)return;
   if(e.target.closest('.bh'))return flip(c);
   const b=e.target.closest('[data-a]'),x=b&&items.find(i=>i.id===c.dataset.id);if(!x)return;more=x.id;
@@ -1219,8 +1239,8 @@ $('form').onsubmit=e=>{e.preventDefault();
   if(!n)return fail('اكتب اسم الزبون',$('name'));
   if(!intl(p))return fail('الرقم مو صحيح. اكتبه كذا: 05 وبعدها 8 أرقام',$('phone'));
   if(!d||!t)return fail('حدد اليوم والوقت',d?$('time'):$('date'));
-  const c=items.find(x=>x.id!==edit&&x.st!=='no'&&x.date===d&&toMin(x.time)<toMin(t)+mm&&toMin(x.time)+x.mins>toMin(t)),k=shut.some(b=>b.day===d&&b.from_min<toMin(t)+mm&&b.to_min>toMin(t));
-  if((c||k)&&warned!==d+t+mm){warned=d+t+mm;return fail(`${c?c.name+' عنده موعد بنفس الوقت':'هذا الوقت مقفل'}. اضغط حفظ مرة ثانية إذا تبغاه.`,$('time'))}
+  const c=items.find(x=>x.id!==edit&&x.st!=='no'&&x.date===d&&toMin(x.time)<toMin(t)+mm&&toMin(x.time)+x.mins>toMin(t)),k=restOn(d)||shut.some(b=>b.day===d&&b.from_min<toMin(t)+mm&&b.to_min>toMin(t));
+  if((c||k)&&warned!==d+t+mm){warned=d+t+mm;return fail(`${c?c.name+' عنده موعد بنفس الوقت':restOn(d)?'هذا اليوم إجازتك':'هذا الوقت مقفل'}. اضغط حفظ مرة ثانية إذا تبغاه.`,$('time'))}
   const old=items.find(x=>x.id===edit),moved=!old||old.date!==d||old.time!==t;
   const b={name:n,phone:digits(p),day:d,start:t,mins:mm,service:$('msb').hidden?'':$('msv').value,status:moved?'new':old.st,...(moved?{missed:false,...(edit?{guest:''}:{})}:{})},id=edit;
   $('form').querySelector('.main').disabled=true;
