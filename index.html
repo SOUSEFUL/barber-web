@@ -1311,6 +1311,14 @@ else if(ses&&!G)enter().finally(()=>window.introDone?.()).catch(()=>{if(ses){$('
 if(!ses||fromMail)window.introDone?.();
 const tick=()=>{if(!document.hidden&&ses&&conf.id)sync().catch(()=>{})};
 setInterval(tick,15000);document.addEventListener('visibilitychange',tick);
+// The app can stay open for days. When he comes back to it and a newer version is out, it loads that one, but never in the middle of something.
+let looked=Date.now();
+async function renew(){if(document.hidden||!navigator.onLine||Date.now()-looked<60000)return;looked=Date.now();
+  try{const r=await fetch('/',{cache:'no-store'});if(!r.ok)return;const t=await r.text(),n=new DOMParser().parseFromString(t,'text/html'),parts=d=>[...d.querySelectorAll('script:not([src]),style')].map(x=>x.textContent),mine=new Set(parts(document)),next=parts(n);
+    if(!next.some(x=>x.length>50000)||next.every(x=>mine.has(x)))return;
+    if(busy||pgSaved||wSaved||document.hidden||document.querySelector('dialog[open]')||document.activeElement?.matches('input,textarea,select')||['page','wal','auth','newpw','start','svc'].includes(screen)){looked=0;return}
+    const k='ustavu-renew',was=+sessionStorage.getItem(k)||0;if(Date.now()-was<600000)return;sessionStorage.setItem(k,Date.now());location.reload()}catch{}}
+document.addEventListener('visibilitychange',renew);setInterval(renew,60000);
 // The U in the bar breaks into squares, turns into a small QR and comes back, to show what the button opens.
 // It is a drawing, not a code to scan. It plays 2s after opening, then every 20s until the barber has used the button three times.
 {const c=$('morph'),g=c.getContext('2d'),U=new Path2D('M31.28 16H38.26a4.12 4.12 0 0 1 4.12 4.12V21.71a4.12 4.12 0 0 1 -4.12 4.12H31.28a4.12 4.12 0 0 1 -4.12 -4.12V20.13a4.12 4.12 0 0 1 4.12 -4.12ZM26.2 32.82a3.81 3.81 0 0 1 3.81 -3.81H39.53a3.81 3.81 0 0 1 3.81 3.81V48.68a4.76 4.76 0 0 0 4.76 4.76H55.39a2.86 2.86 0 0 0 2.86 -2.86V45.51a3.49 3.49 0 0 1 3.49 -3.49H70.31a3.49 3.49 0 0 1 3.49 3.49V54.39C73.8 63.91 67.77 68.67 58.25 68.67H41.12C31.91 68.67 26.2 63.28 26.2 54.39ZM44.61 71.53H55.39V76.61H64.91a3.49 3.49 0 0 1 3.49 3.49V82H31.6V80.1a3.49 3.49 0 0 1 3.49 -3.49H44.61Z');
