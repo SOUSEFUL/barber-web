@@ -46,7 +46,7 @@ nav #open:active:not(:disabled),nav .hub:active>#open{transform:scale(.78);filte
 .hx{position:absolute;z-index:2;inset:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .hub>.hx{inset:auto;top:1px;left:4px;width:50px;height:50px;border-radius:50%}
 .hx input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;pointer-events:none}
-:where(button,a){position:relative}button:disabled>.hx{pointer-events:none}.check input[switch]{width:51px;height:31px;min-height:0}
+:where(button,a){position:relative;isolation:isolate}button:disabled>.hx{pointer-events:none}.check input[switch]{width:51px;height:31px;min-height:0}
 /* The name and headings are heavier, like the logo */
 h1{letter-spacing:-.01em}#set .rw>i:not(.lg){background:#1d6650;box-shadow:none}[data-c=cream] #set .rw>i:not(.lg){background:#0e4a39}nav #open svg{width:43px;height:43px}[data-c=cream] .bk:not(.up){background:color-mix(in srgb,#e9dfca calc(var(--k)*22%),#fff)}[data-c=cream] :is(.pl:not(.pm),#nbox,.grp,#linkin>.card){border-color:transparent}
 [data-c=cream] .rnd,[data-c=cream] #lock:not([aria-pressed=true]){background:#fff}
