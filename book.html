@@ -330,7 +330,9 @@ $('f').onsubmit=async e=>{e.preventDefault();
     else err({too_many:'لديك حجزان بهذا الرقم. اتصل بالمحل إذا أردت المزيد.',busy:'يوجد ضغط على الحجوزات الآن. حاول بعد قليل.'}[r]||'لم يتم الحجز. تأكد من بياناتك وحاول مرة أخرى.');
   }catch{err('تعذّر التأكد من الحجز. تحقق من الإنترنت وحاول مرة أخرى.')}finally{$('go').disabled=false}};
 // Inside the app this page is only a preview: paint() draws it, and nothing here loads, saves or books.
-if(EDIT){document.addEventListener('click',e=>{const t=e.target.closest('#tl button,#cats button,#mor,#reel button,#gal button,#shopp button,#vx');if(t)return;e.preventDefault();e.stopPropagation()},true);
+// An iPhone can bring an old copy of the app back from its memory. That copy cannot drive this page, so it is swapped for the new one.
+if(EDIT&&parent!==self&&!parent.document.getElementById('ctl'))parent.fetch('/',{cache:'reload'}).catch(()=>{}).finally(()=>parent.location.replace('/?new='+Date.now()+'#link'));
+else if(EDIT){document.addEventListener('click',e=>{const t=e.target.closest('#tl button,#cats button,#mor,#reel button,#gal button,#shopp button,#vx');if(t)return;e.preventDefault();e.stopPropagation()},true);
   window.paint=s=>{S=s;seen='';look();draw();$('wait').hidden=true};parent.ustavuReady?.()}
 else load().catch(e=>{$('wait').hidden=false;$('wait').textContent=e.message==='none'?'هذا الباركود أو الرابط غير صحيح. اسأل المحل.':'تعذّر فتح المواعيد. تحقق من الإنترنت وحدّث الصفحة.'});
 document.addEventListener('visibilitychange',()=>{const c=cards[slug];if(!document.hidden&&!EDIT&&IPH&&isId(c)&&!onPhone)rpc('card_on',{p_card:c}).then(on=>{onPhone=on===true;wallet()}).catch(()=>{})});
