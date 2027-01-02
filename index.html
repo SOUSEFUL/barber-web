@@ -15,6 +15,8 @@
 <link rel="icon" href="/icon-192.png?v=4">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;700&family=Amiri&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
 <style>
+/* Netlify adds its own bar to test links, right over the bottom of the page */
+body>iframe{display:none!important}
 :root{--bg:#0a2a21;--card:#123b2f;--line:#2a5646;--ink:#f3ebdc;--soft:#a9bfb3;--ac:#f3ebdc;--on:#0e4a39;--red:#ff918a;--bar:#123b2fd0;--gold:#d8b978}
 /* Cream and green. Shadows are soft here, and the gift card stays green in both looks. */
 [data-c=cream]{--bg:#f6f1e6;--card:#fff;--line:#e0d8c7;--ink:#14211c;--soft:#5c6861;--ac:#0e4a39;--on:#f6eedf;--red:#b3261e;--bar:#ffffffe0;--gold:#a27a32}
@@ -443,7 +445,7 @@ textarea{padding:14px 18px;min-height:130px;resize:vertical}
 <button class="rw" data-soon><i style="--i:#77797e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.500A1.500 1.500 0 0 1 7.500 3H13v5h5v11.500a1.500 1.500 0 0 1-1.500 1.500h-9A1.500 1.500 0 0 1 6 19.500zM14.500 3l3.500 3.500h-3.500z"/><path d="M9 12.500h6M9 16h6" style="stroke:var(--i);stroke-width:1.600;stroke-linecap:round"/></svg></i><span>شروط الاستخدام</span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
 <button class="rw" data-soon><i style="--i:#77797e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.800l7.500 2.700v6c0 4.700-3.200 8-7.500 9.700-4.300-1.700-7.500-5-7.500-9.700v-6z"/></svg></i><span>سياسة الخصوصية</span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
 </div>
-<button id="rld" data-soon>تحديث كل البيانات</button>
+<button id="rld">تحديث كل البيانات</button>
 <div id="sft"><div dir="ltr"><svg class="lo" viewBox="21 16 58 66" aria-hidden="true"><path fill="currentColor" d="M31.28 16H38.26a4.12 4.12 0 0 1 4.12 4.12V21.71a4.12 4.12 0 0 1 -4.12 4.12H31.28a4.12 4.12 0 0 1 -4.12 -4.12V20.13a4.12 4.12 0 0 1 4.12 -4.12ZM26.2 32.82a3.81 3.81 0 0 1 3.81 -3.81H39.53a3.81 3.81 0 0 1 3.81 3.81V48.68a4.76 4.76 0 0 0 4.76 4.76H55.39a2.86 2.86 0 0 0 2.86 -2.86V45.51a3.49 3.49 0 0 1 3.49 -3.49H70.31a3.49 3.49 0 0 1 3.49 3.49V54.39C73.8 63.91 67.77 68.67 58.25 68.67H41.12C31.91 68.67 26.2 63.28 26.2 54.39ZM44.61 71.53H55.39V76.61H64.91a3.49 3.49 0 0 1 3.49 3.49V82H31.6V80.1a3.49 3.49 0 0 1 3.49 -3.49H44.61Z"/></svg><svg viewBox="0 -76 370.4 80"><path transform="translate(0.00 0) scale(0.10000 -0.10000)" d="M278 -10Q213 -10 160.5 16.5Q108 43 78.0 99.5Q48 156 48 245V547H274V284Q274 226 293.0 203.0Q312 180 345 180Q365 180 382.5 190.5Q400 201 411.0 225.5Q422 250 422 290V547H648V0H433V158L476 115Q447 51 393.5 20.5Q340 -10 278 -10Z" fill="currentColor"/><path transform="translate(69.80 0) scale(0.10000 -0.10000)" d="M264 -10Q194 -10 126.0 5.0Q58 20 16 44L78 193Q117 170 168.5 157.0Q220 144 269 144Q310 144 324.5 151.0Q339 158 339 170Q339 182 322.0 187.5Q305 193 277.0 196.0Q249 199 215.5 203.5Q182 208 148.0 217.0Q114 226 86.0 244.0Q58 262 41.0 292.5Q24 323 24 370Q24 422 55.5 464.0Q87 506 149.5 531.5Q212 557 304 557Q364 557 424.0 546.0Q484 535 527 512L465 363Q423 386 382.5 394.5Q342 403 307 403Q264 403 248.5 395.0Q233 387 233 377Q233 365 250.0 359.0Q267 353 295.0 350.0Q323 347 356.5 342.5Q390 338 423.5 328.5Q457 319 485.0 301.0Q513 283 530.0 252.5Q547 222 547 175Q547 126 516.0 83.5Q485 41 422.0 15.5Q359 -10 264 -10Z" fill="currentColor"/><path transform="translate(126.30 0) scale(0.10000 -0.10000)" d="M314 -10Q201 -10 138.0 44.5Q75 99 75 212V670H301V214Q301 189 314.5 175.0Q328 161 348 161Q377 161 399 176L453 19Q427 4 390.5 -3.0Q354 -10 314 -10ZM0 382V547H413V382Z" fill="currentColor"/><path transform="translate(172.30 0) scale(0.10000 -0.10000)" d="M381 0V97L365 123V307Q365 347 340.5 368.0Q316 389 261 389Q224 389 186.0 377.5Q148 366 121 346L49 495Q97 525 164.0 541.0Q231 557 295 557Q436 557 513.5 494.0Q591 431 591 294V0ZM226 -10Q159 -10 114.0 13.0Q69 36 46.0 74.5Q23 113 23 160Q23 213 50.0 250.0Q77 287 132.5 306.0Q188 325 273 325H387V216H309Q273 216 256.5 204.5Q240 193 240 170Q240 151 254.5 138.5Q269 126 294 126Q317 126 336.5 138.5Q356 151 365 178L394 111Q381 50 339.0 20.0Q297 -10 226 -10Z" fill="currentColor"/><path transform="translate(236.20 0) scale(0.10000 -0.10000)" d="M205 0 -15 547H217L384 103H267L445 547H659L439 0Z" fill="currentColor"/><path transform="translate(300.60 0) scale(0.10000 -0.10000)" d="M278 -10Q213 -10 160.5 16.5Q108 43 78.0 99.5Q48 156 48 245V547H274V284Q274 226 293.0 203.0Q312 180 345 180Q365 180 382.5 190.5Q400 201 411.0 225.5Q422 250 422 290V547H648V0H433V158L476 115Q447 51 393.5 20.5Q340 -10 278 -10Z" fill="currentColor"/></svg></div><small>الإصدار 1.0</small></div>
 </div>
 <div data-sub="acc" id="acp" hidden><h1>الحساب</h1>
@@ -635,7 +637,7 @@ const fmt=(s,o)=>{const[y,m,d]=s.split('-');return new Date(y,m-1,d).toLocaleDat
 const nice=s=>fmt(s,{weekday:'long',day:'numeric',month:'long'});
 const when=s=>s===day(0)?'اليوم':s===day(1)?'غدًا':nice(s);
 const clock=t=>{const[h,m]=t.split(':');return (h%12||12)+':'+m};
-const half=t=>+t.slice(0,2)<12?'صباحًا':'مساءً';
+const half=t=>+t.slice(0,2)<12?'صباحًا':+t.slice(0,2)===12?'ظهرًا':'مساءً';
 const digits=s=>s.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[^\d+]/g,'');
 const saudi=s=>{const p=intl(s);return /^9665\d{8}$/.test(p)?p:''},badTel='اكتب رقم جوالك هكذا: 05 ثم 8 أرقام';
 const intl=s=>{let p=digits(s).replace(/^\+|^00/,'');if(/^05\d{8}$/.test(p))p='966'+p.slice(1);else if(/^5\d{8}$/.test(p))p='966'+p;return /^[1-9]\d{9,14}$/.test(p)&&(!p.startsWith('966')||/^9665\d{8}$/.test(p))?p:''};
@@ -674,20 +676,26 @@ const skipped=()=>{try{return localStorage.getItem('ustavu-later')===conf.id}cat
 function leave(){$('mq').value='';more='';cInfo={};cCards=new Set();cCount=0;cLog=[];cSel='';setSes(null);items=[];shut=[];known=null;conf={...conf,id:'',slug:''};screen='auth';draw()}
 let onCard=new Set();
 let openDay='';
-async function sync(){if(!ses||busy)return;if(!G&&openDay!==conf.id+day(0)){const k=openDay=conf.id+day(0);api('rpc/app_open','POST',{}).catch(()=>{if(openDay===k)openDay=''})}if(!G)api('rpc/my_cards','POST',{}).then(l=>{const k=[...onCard].join();onCard=new Set(l);if([...onCard].join()!==k)draw()}).catch(()=>{});
-  const [la,sh]=await Promise.all([api(`appointments?select=*&shop_id=eq.${conf.id}&order=day.desc,start.desc&limit=1000`),api(`blocks?select=*&shop_id=eq.${conf.id}&day=gte.${day(0)}&order=day,from_min&limit=500`)]),l=la.map(row);if(busy||!ses)return;shut=sh;const was=known?new Map(items.map(x=>[x.id,x])):new Map(),did=l.filter(x=>was.has(x.id)&&x.guest&&!gone(x)&&(x.guest!==was.get(x.id).guest||x.guest==='moved'&&x.date+x.time!==was.get(x.id).date+was.get(x.id).time));
-  const nw=known?l.filter(x=>x.web&&!known.has(x.id)):[];items=l;known=new Set(l.map(x=>x.id));draw();
+// All his bookings come once, when the app opens. After that only yesterday's and the coming ones are checked, so an open app stays light.
+const COLS_='id,name,phone,day,start,status,source,mins,by_shop,missed,price,token,guest,service,created_at,guest_at';let fullAt=0,fullFor='';
+async function pull(all_){const base=`appointments?select=${COLS_}&shop_id=eq.${conf.id}&order=day.desc,start.desc,id`;if(G)return api(base);if(!all_)return api(base+`&day=gte.${day(-1)}&limit=1000`);
+  const l=[];for(let n=0;n<10;n++){const q=await api(base+`&limit=1000&offset=${n*1000}`);l.push(...q);if(q.length<1000)break}return[...new Map(l.map(x=>[x.id,x])).values()]}
+async function sync(all_){if(!ses||busy)return;if(!G&&openDay!==conf.id+day(0)){const k=openDay=conf.id+day(0);api('rpc/app_open','POST',{}).catch(()=>{if(openDay===k)openDay=''})}if(!G)api('rpc/my_cards','POST',{}).then(l=>{const k=[...onCard].join();onCard=new Set(l);if([...onCard].join()!==k)draw()}).catch(()=>{});
+  all_=all_===true||!!G||!known||fullFor!==conf.id||Date.now()-fullAt>36e5;const me_=conf.id,[la,sh]=await Promise.all([pull(all_),api(`blocks?select=*&shop_id=eq.${conf.id}&day=gte.${day(0)}&order=day,from_min&limit=500`)]),l=la.map(row);if(busy||!ses||conf.id!==me_)return;if(all_){fullAt=Date.now();fullFor=me_}shut=sh;const was=known?new Map(items.map(x=>[x.id,x])):new Map(),did=l.filter(x=>was.has(x.id)&&x.guest&&!gone(x)&&(x.guest!==was.get(x.id).guest||x.guest==='moved'&&x.date+x.time!==was.get(x.id).date+was.get(x.id).time));
+  const nw=known?l.filter(x=>x.web&&!known.has(x.id)):[];{const ids=new Set(l.map(x=>x.id));items=all_?l:l.concat(items.filter(x=>x.date<day(-1)&&!ids.has(x.id)))}known=new Set(items.map(x=>x.id));draw();
   if(nw.length)toast(nw.length===1?`حجز جديد: ${nw[0].name}، ${when(nw[0].date)} ${clock(nw[0].time)}`:`وصلتك ${nw.length} حجوزات جديدة`);else if(did.length){const x=did[0],o=was.get(x.id);toast(did.length>1?`${did.length} زبائن غيّروا مواعيدهم أو ألغوها`:x.guest==='no'?`${x.name} ألغى موعده، ${when(o.date)} ${clock(o.time)}`:`${x.name} غيّر موعده إلى ${when(x.date)} ${clock(x.time)}`)}}
 function showUrl(){$('prev').href='/'+conf.slug+'?app'}
+function applyShop(s){
+  conf={barber:s.barber||'',share:s.share??null,cancel:s.cancel_h||2,rest:s.days_off||[],phone:s.phone||'',shop:s.name,from:s.open_h,to:s.close_h,durs:s.durations,prices:s.prices||{},notify:{new:true,off:true,move:true,...s.notify},w:{name:'',line:'',name2:'',line2:'',col:'',btn:'',tel:'',design:'',qr:false,...s.wallet},pg:Object.fromEntries(['bio','logo','cover','gallery','accent','theme','insta','map_url'].map(k=>[k,s[k]]).concat([['site',site0(s)]])),svc:Array.isArray(s.services)?s.services:[],id:s.id,slug:s.slug,code:s.code};
+  $('bname').value=conf.barber;$('sname').value=conf.shop;$('from').value=conf.from;$('to').value=conf.to;
+  fillShare();fillCan();showUrl();}
 async function enter(){let s=(await api('shops?select=*'))[0];let moved=false;if(!s){s=(await api('shops','POST',{name:''}))[0];const g=gread();
     // what he set up as a guest comes with him. The examples stay behind.
     if(g){const{barber,name,share,cancel_h,open_h,close_h,durations,prices,services=[],layout='menu',days_off=[]}=g.shop;try{s=(await api('shops?id=eq.'+s.id,'PATCH',{barber,name,share,cancel_h,open_h,close_h,durations,prices,services,layout,days_off}))[0]||s;moved=!!(barber||name);
       for(const a of g.ap.filter(a=>a.id[0]==='g'&&a.status!=='no'&&a.day>=day(0)))await api('appointments','POST',{shop_id:s.id,name:a.name,phone:a.phone,day:a.day,start:a.start,mins:a.mins,status:a.status,service:a.service||''})}catch{}}}
   if(!G){try{localStorage.removeItem(GK)}catch{}
     if(canPush&&Notification.permission==='granted')getSub().then(u=>u&&keepSub(u)).catch(()=>{})}
-  conf={barber:s.barber||'',share:s.share??null,cancel:s.cancel_h||2,rest:s.days_off||[],phone:s.phone||'',shop:s.name,from:s.open_h,to:s.close_h,durs:s.durations,prices:s.prices||{},notify:{new:true,off:true,move:true,...s.notify},w:{name:'',line:'',name2:'',line2:'',col:'',btn:'',tel:'',design:'',qr:false,...s.wallet},pg:Object.fromEntries(['bio','logo','cover','gallery','accent','theme','insta','map_url'].map(k=>[k,s[k]]).concat([['site',site0(s)]])),svc:Array.isArray(s.services)?s.services:[],id:s.id,slug:s.slug,code:s.code};
-  $('bname').value=conf.barber;$('sname').value=conf.shop;$('from').value=conf.from;$('to').value=conf.to;
-  fillShare();fillCan();showUrl();
+  applyShop(s);
   if(screen==='auth'||screen==='newpw'){screen=location.hash==='#link'?'link':'home';let want='';try{want=sessionStorage.getItem('ustavu-want')||'';if(!G)sessionStorage.removeItem('ustavu-want')}catch{}if((want==='link'||want==='wcard')&&!G)screen=want;if(!G&&!called()&&!skipped()){screen='start';step=1;fillStart()}};if(location.hash)history.replaceState(null,'',location.pathname);draw();const p=fee()||Math.max(0,...Object.values(conf.prices).map(Number));if(p&&Object.keys(DUR).some(k=>+conf.prices[k]!==p)){conf={...conf,prices:same(p)};saveShop({prices:conf.prices})}
   if(!G&&!conf.phone&&screen!=='start'){const go=()=>document.getElementById('intro')?setTimeout(go,150):ses&&!G&&!conf.phone&&askPhone(true);setTimeout(go,300)}
   await sync();if(moved)toast('نُقلت إعداداتك إلى حسابك')}
@@ -1359,6 +1367,7 @@ if(!ses&&!fromMail){if(gread()?.on)beGuest().finally(()=>window.introDone?.());e
 if(ses&&fromMail==='recovery'){screen='newpw';draw()}
 else if(ses&&!G)enter().finally(()=>window.introDone?.()).catch(()=>{if(ses){$('aerr').textContent='تعذّر فتح حسابك. تحقق من الإنترنت وحدّث الصفحة.';$('aerr').hidden=false}});
 if(!ses||fromMail)window.introDone?.();
+$('rld').onclick=async()=>{const b=$('rld');if(b.disabled)return;if(G)return toast('تم تحديث البيانات');b.disabled=true;try{const s=(await api('shops?select=*&id=eq.'+conf.id))[0];if(s&&!busy){applyShop(s)}await sync(true);toast('تم تحديث البيانات')}catch{toast('تعذّر التحديث. تحقق من الإنترنت وحاول مرة أخرى.')}finally{b.disabled=false}};
 const tick=()=>{if(!document.hidden&&ses&&conf.id)sync().catch(()=>{})};
 setInterval(tick,15000);document.addEventListener('visibilitychange',tick);
 // The app can stay open for days. When he comes back to it and a newer version is out, it loads that one, but never in the middle of something.

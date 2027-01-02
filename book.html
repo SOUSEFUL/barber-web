@@ -13,6 +13,8 @@
 :root{--bg:#fff;--alt:#f3f4f3;--ink:#121413;--card:#fff;--line:#e1e4e1;--soft:#646b68;--ac:#121413;--on:#fff;--tx:#121413;--lk:#0e4a39;--ok:#1b7a3d;--err:#b81d2a;--name:"IBM Plex Sans Arabic",Tahoma,sans-serif}
 [data-look=dark]{--bg:#161513;--alt:#1e1c19;--ink:#f3eee4;--card:#282521;--line:#3c3832;--soft:#aba59a;--ac:#d8b978;--on:#161513;--tx:#d8b978;--lk:#d8b978;--ok:#74cf93;--err:#ff7f86;color-scheme:dark}
 [data-look=cream]{--bg:#f6f1e6;--alt:#eee6d5;--ink:#14211c;--card:#fffdf8;--line:#ddd3bf;--soft:#5c6861;--ac:#0e4a39;--on:#f6eedf;--tx:#0e4a39}
+/* Netlify adds its own bar to test links, right over the booking button */
+body>iframe{display:none!important}
 html{background:var(--bg)}
 body{margin:0;min-height:100svh;color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;-webkit-text-size-adjust:100%}
 button,input{font:inherit;color:inherit;border:1px solid var(--line);border-radius:99px;background:var(--card);min-height:50px}
@@ -208,7 +210,7 @@ function draw(){
   $('near').hidden=!near;if(near){$('near').innerHTML=`<small>أقرب موعد</small><b>${word(near.d)} ${clock(near.t)}</b>`;$('near').onclick=()=>{D=near.d;T=near.t;err('');draw();show(1)}}
   $('book').disabled=!near;$('book').textContent=near?'احجز موعدك':'لا توجد مواعيد هذا الأسبوع';
   $('days').innerHTML=days.map(d=>{const n=open(d).length;return `<button type="button" data-d="${d}" class="${n?'':'none'}" aria-pressed="${d===D}" aria-label="${dn(d,{weekday:'long',day:'numeric',month:'long'})}${n?'':'، لا يوجد وقت متاح'}">${d===S.today?'اليوم':dn(d,{weekday:'long'}).replace(/^ال/,'')}<i>${+d.slice(8)}</i></button>`}).join('');
-  $('times').innerHTML=l.length?[['الصباح',0,12],['العصر',12,17],['المساء',17,24]].map(([n,a,z])=>{const p=l.filter(x=>+x.t.slice(0,2)>=a&&+x.t.slice(0,2)<z);return p.length?`<h3>${n}</h3><div class="grid">${p.map(x=>`<button type="button" data-t="${x.t}" aria-pressed="${x.t===T}">${clock(x.t).slice(0,-2)}</button>`).join('')}</div>`:''}).join(''):'<p id="full">لا يوجد وقت متاح هذا اليوم. جرّب يومًا آخر.</p>';
+  $('times').innerHTML=l.length?[['بعد منتصف الليل',0,5],['الصباح',5,12],['بعد الظهر',12,17],['المساء',17,24]].map(([n,a,z])=>{const p=l.filter(x=>+x.t.slice(0,2)>=a&&+x.t.slice(0,2)<z);return p.length?`<h3>${n}</h3><div class="grid">${p.map(x=>`<button type="button" data-t="${x.t}" aria-pressed="${x.t===T}">${clock(x.t).slice(0,-2)}</button>`).join('')}</div>`:''}).join(''):'<p id="full">لا يوجد وقت متاح هذا اليوم. جرّب يومًا آخر.</p>';
   $('next').disabled=!T;$('next').textContent=T?`${MV?'تغيير إلى':'التالي'}: ${word(D)} ${clock(T)}${!MV&&riyal(v.p)?'، '+riyal(v.p):''}`:'اختر الوقت';
   $('sb').textContent=T?`${word(D)}، ${clock(T)}`:'';$('ss').textContent=[D&&dn(D,{day:'numeric',month:'long'}),v.old?L.length>1&&DUR[M]:v.n,!v.old&&riyal(v.p),who()&&'عند '+who()].filter(Boolean).join('، ');
   if(step===2&&!T)again();
@@ -247,11 +249,11 @@ const ROOM=()=>{let o='<svg viewBox="0 0 393 330" preserveAspectRatio="xMidYMid 
 const shots=(l,k)=>{$('strip').replaceChildren(...l.map(g=>{const f=new Image();f.src=img(g);f.alt='';return f}));$('view').showModal();$('strip').children[k].scrollIntoView({inline:'center',behavior:'instant'})};
 const pics=(l,w)=>l.map((p,k)=>{const x=document.createElement('button'),i=new Image();x.type='button';x.setAttribute('aria-label',`كبّر ${w} ${k+1}`);if(k)i.loading='lazy';i.src=img(p);i.alt='';x.append(i);x.onclick=()=>shots(l,k);return x});
 function status(){const m=mins(S.now),shut=d=>S.blocks.some(b=>b.d===d&&b.a<=S.open*60&&b.b>=S.close*60),now=m>=S.open*60&&m<S.close*60&&!shut(S.today),hold=now&&S.blocks.some(b=>b.d===S.today&&b.a<=m&&b.b>m);
-  if(now&&!hold)return[1,'مفتوح',`حتى ${hr(S.close)}`];if(hold)return[0,'مغلق الآن',''];
+  if(now&&!hold)return[1,'مفتوح',S.close-S.open>=24?'على مدار الساعة':`حتى ${hr(S.close)}`];if(hold)return[0,'مغلق الآن',''];
   const d=[0,1,2,3,4,5,6].map(n=>add(S.today,n)).find((d,i)=>!shut(d)&&(i||m<S.open*60));return[0,'مغلق الآن',d?`يفتح ${d===S.today?'':word(d)+' '}${hr(S.open)}`:'']}
 // Days in a row with the same hours share one line. The week starts on Saturday.
 function hours(){const N=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],off=Array.isArray(S.off)?S.off:[],g=[];for(const d of[6,0,1,2,3,4,5]){const o=off.includes(d),l=g[g.length-1];if(l&&l.o===o)l.d.push(d);else g.push({o,d:[d]})}
-  return g.map(x=>`<div class="hh"><span>${x.d.length===7?'كل أيام الأسبوع':x.d.length>2?N[x.d[0]]+' إلى '+N[x.d.at(-1)]:x.d.map(d=>N[d]).join(' و')}</span><b>${x.o?'إجازة':hr(S.open)+' إلى '+hr(S.close)}</b></div>`).join('')}
+  return g.map(x=>`<div class="hh"><span>${x.d.length===7?'كل أيام الأسبوع':x.d.length>2?N[x.d[0]]+' إلى '+N[x.d.at(-1)]:x.d.map(d=>N[d]).join(' و')}</span><b>${x.o?'إجازة':S.close-S.open>=24?'على مدار الساعة':hr(S.open)+' إلى '+hr(S.close)}</b></div>`).join('')}
 function look(){const st=status();$('open').className=st[0]?'':'shut';$('open').innerHTML=`<b>${st[1]}</b> ${st[2]}`;
   const k=JSON.stringify([S.barber,S.name,S.bio,S.cover,S.gallery,S.insta,S.map,S.site,S.off,S.open,S.close]);if(k===seen)return;seen=k;
   const X=site(),n=who(),me=X.top==='me',hp=me?[X.face]:X.off('shop')?X.shop.slice(0,1):X.shop;
