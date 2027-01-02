@@ -26,6 +26,7 @@ label{display:block;font-weight:500;margin-bottom:16px}input{display:block;width
 <div class="three"><div><b id="al"></b><small>كل الحلاقين</small></div><div><b id="nw"></b><small>جدد هذا الأسبوع</small></div><div><b id="wk"></b><small>حجز هذا الأسبوع</small></div></div>
 <h2>حلاقون جدد كل أسبوع</h2><div class="bars" id="bars"></div><div class="ax"><span>قبل 8 أسابيع</span><span>هذا الأسبوع</span></div>
 <h2>الحلاقون</h2><div class="tabs" id="tabs"></div><div id="ls"></div><button id="more" style="width:100%;margin-top:14px" hidden>عرض المزيد</button>
+<div id="fbx" hidden><h2>رسائل الحلاقين</h2><div id="fbl"></div></div>
 <div class="end"><button id="re">تحديث الأرقام</button><button id="out">تسجيل خروج</button></div></section>
 </main><script>
 {const $=i=>document.getElementById(i),URL_='https://vobppjsfwcrtxrqjiqir.supabase.co',KEY='sb_publishable_mtZmhQ2n1NIz2NdVMZh_QA_SHsmJ15I',SK='ustavu-owner';
@@ -44,6 +45,7 @@ const T={all:['الكل',()=>true],none:['لم يبدؤوا',x=>!x.n],gone:['ت�
 function draw(){$('dt').textContent=new Date(D.today+'T00:00:00Z').toLocaleDateString('ar-SA-u-nu-latn-ca-gregory',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
   $('ac').textContent=D.active;$('acs').textContent=`من ${D.all} مسجلين. الأسبوع الماضي: ${D.before}`;$('al').textContent=D.all;$('nw').textContent=D.new;$('wk').textContent=D.week;
   const m=Math.max(1,...D.weeks);$('bars').innerHTML=D.weeks.map(w=>`<i data-n="${+w}" style="height:${w/m*82}%"></i>`).join('');
+  const F=D.feed||[];$('fbx').hidden=!F.length;$('fbl').innerHTML=F.map(f=>{const p=/^9665\d{8}$/.test(f.p||'')?f.p:'';return `<div class="r"><div><b>${f.k==='bug'?'مشكلة':'اقتراح'} من ${esc((f.b||'').trim()||'بدون اسم')}</b><small style="white-space:pre-line;overflow-wrap:anywhere;color:inherit">${esc(f.t)}</small><small>${ago(String(f.at).slice(0,10))}${p?`، <a href="tel:+${p}" style="all:unset;cursor:pointer;text-decoration:underline"><bdi dir="ltr">0${p.slice(3)}</bdi></a>`:''}</small></div></div>`}).join('');
   $('tabs').innerHTML=Object.entries(T).map(([k,[t,f]])=>`<button data-k="${k}" aria-pressed="${k===tab}">${t} ${D.list.filter(f).length}</button>`).join('');
   const l=D.list.filter(T[tab][1]);$('more').hidden=l.length<=n;
   $('ls').innerHTML=l.slice(0,n).map(x=>{const g=gap(last(x)),p=/^9665\d{8}$/.test(x.p)?x.p:'',open=x.o?`فتح التطبيق ${ago(x.o)}`:'';

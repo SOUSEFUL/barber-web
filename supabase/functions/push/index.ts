@@ -23,7 +23,7 @@ const day = (d: string) => {
   if (d === iso(1)) return 'غدًا';
   return new Date(d + 'T12:00:00Z').toLocaleDateString('ar-SA-u-ca-gregory-nu-latn', { weekday: 'long', timeZone: 'UTC' });
 };
-const time = (t: string) => { const [h, m] = t.split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'صباحًا' : 'مساءً'}`; };
+const time = (t: string) => { const [h, m] = t.split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'صباحًا' : h === 12 ? 'ظهرًا' : 'مساءً'}`; };
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
@@ -36,6 +36,9 @@ Deno.serve(async (req) => {
     const msg = b.kind === 'new' ? { title: 'حجز جديد', body: `${name}، ${day(b.d)} الساعة ${time(b.t)}` }
       : b.kind === 'off' ? { title: 'تم إلغاء موعد', body: `${name}، ${day(b.d)} الساعة ${time(b.t)}. أصبح الوقت متاحًا للحجز.` }
       : b.kind === 'move' ? { title: 'تغيّر وقت موعد', body: `${name}، من ${b.od === b.d ? '' : day(b.od) + ' '}${time(b.ot)} إلى ${day(b.d)} ${time(b.t)}` }
+      : b.kind === 'late' ? { title: `${name} سيتأخر`, body: `سيتأخر ${Number(b.min)} ${Number(b.min) < 11 ? 'دقائق' : 'دقيقة'} عن موعد ${time(b.t)}` }
+      : b.kind === 'wait' ? { title: 'قائمة الانتظار', body: `${name} ينتظر وقتًا ${day(b.d)}` }
+      : b.kind === 'gap' ? { title: 'فرغ وقت ينتظره أحد', body: `${day(b.d)} الساعة ${time(b.t)}. افتح قائمة الانتظار في الحجوزات.` }
       : { title: 'الإشعارات مفعّلة', body: 'يصلك هنا كل حجز جديد أو إلغاء أو تغيير.' };
     const { data: subs, error } = await db.from('push_subs').select('id,endpoint,p256dh,auth').eq('shop_id', b.shop);
     if (error) throw error;
