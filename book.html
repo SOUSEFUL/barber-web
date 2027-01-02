@@ -14,7 +14,7 @@
 [data-look=dark]{--bg:#161513;--alt:#1e1c19;--ink:#f3eee4;--card:#282521;--line:#3c3832;--soft:#aba59a;--ac:#d8b978;--on:#161513;--tx:#d8b978;--lk:#d8b978;--ok:#74cf93;--err:#ff7f86;color-scheme:dark}
 [data-look=cream]{--bg:#f6f1e6;--alt:#eee6d5;--ink:#14211c;--card:#fffdf8;--line:#ddd3bf;--soft:#5c6861;--ac:#0e4a39;--on:#f6eedf;--tx:#0e4a39}
 /* Netlify adds its own bar to test links, right over the booking button */
-body>iframe{display:none!important}
+[data-netlify-deploy-id],iframe[src^="https://app.netlify.com"],body>iframe{display:none!important}
 html{background:var(--bg)}
 body{margin:0;min-height:100svh;color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;-webkit-text-size-adjust:100%}
 button,input{font:inherit;color:inherit;border:1px solid var(--line);border-radius:99px;background:var(--card);min-height:50px}
