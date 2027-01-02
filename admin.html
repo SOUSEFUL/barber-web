@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f6f1e6">
+<title>لوحة أوستافو</title><link rel="icon" href="/logo.svg"><link rel="apple-touch-icon" href="/icon-180.png?v=4">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f6f1e6;--card:#fff;--line:#e0d8c7;--ink:#14211c;--soft:#5c6861;--ac:#0e4a39;--on:#f6eedf;--red:#b3261e}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+main{max-width:560px;margin:auto;padding:calc(26px + env(safe-area-inset-top,0px)) 16px calc(40px + env(safe-area-inset-bottom,0px))}
+h1{margin:0;font-size:29px;line-height:1.3;color:var(--ac)}h2{font-size:20px;margin:0 0 12px}.d{color:var(--soft);font-size:14px;margin:2px 0 20px}
+button,input{font:inherit;color:inherit}button{min-height:46px;border-radius:99px;border:1px solid var(--line);background:#fff;padding:6px 18px;font-weight:500;cursor:pointer}button:disabled{opacity:.5}:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+label{display:block;font-weight:500;margin-bottom:16px}input{display:block;width:100%;height:50px;margin-top:6px;border:1px solid var(--line);border-radius:99px;background:#fff;padding:0 18px;font-size:16px}.go{width:100%;background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:700}.err{color:var(--red);font-weight:500}
+.big{background:var(--ac);color:var(--on);border-radius:28px;padding:20px 22px 22px}.big b{font-size:60px;line-height:1.15;display:block}.big span{font-weight:700}.big small{display:block;font-size:14px;color:#f6eedfd0}
+.three{display:grid;grid-template-columns:repeat(3,1fr);margin:8px 0 28px}.three div{padding:14px 4px;text-align:center}.three b{display:block;font-size:26px;line-height:1.25}.three small{color:var(--soft);font-size:13px}.three div+div{border-inline-start:1px solid var(--line)}
+.bars{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;height:124px;align-items:end;margin-bottom:6px}.bars i{display:block;min-height:4px;border-radius:8px 8px 3px 3px;background:#c9d6cc;position:relative}.bars i:last-child{background:var(--ac)}.bars i::before{content:attr(data-n);position:absolute;bottom:100%;inset-inline:0;text-align:center;font-weight:700;font-style:normal;font-size:13px}
+.ax{display:flex;justify-content:space-between;color:var(--soft);font-size:13px;margin-bottom:28px}
+.tabs{display:flex;gap:8px;margin:0 -16px 6px;padding:0 16px;overflow-x:auto;scrollbar-width:none}.tabs button{flex:none;min-height:44px;padding:4px 15px;font-size:14px}.tabs [aria-pressed=true]{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:700}
+.r{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.r>div{flex:1;overflow-wrap:anywhere}.r b{font-size:17px}.r small{display:block;color:var(--soft);font-size:14px}.r .h{color:var(--red);font-weight:700}.r a{width:48px;height:48px;border-radius:50%;background:#dfe8df;display:grid;place-items:center;flex:none}.r a svg{width:21px;fill:var(--ac)}
+.no{color:var(--soft);text-align:center;padding:28px 0}.end{display:flex;gap:8px;margin-top:28px}.end button{flex:1}
+</style></head><body><main>
+<section id="in" hidden><h1>لوحة أوستافو</h1><p class="d">ادخل بحسابك في أوستافو.</p>
+<form id="f" novalidate><label>البريد الإلكتروني<input id="em" type="email" dir="ltr" autocomplete="username"></label><label>كلمة المرور<input id="pw" type="password" dir="ltr" autocomplete="current-password"></label><p class="err" id="er" role="alert" hidden></p><button class="go" id="gb">دخول</button></form></section>
+<section id="st" hidden><p id="stx"></p><button id="again">حاول مرة أخرى</button></section>
+<section id="pg" hidden><h1>لوحة أوستافو</h1><p class="d" id="dt"></p>
+<div class="big"><span>حلاقون نشطون هذا الأسبوع</span><b id="ac"></b><small id="acs"></small></div>
+<div class="three"><div><b id="al"></b><small>كل الحلاقين</small></div><div><b id="nw"></b><small>جدد هذا الأسبوع</small></div><div><b id="wk"></b><small>حجز هذا الأسبوع</small></div></div>
+<h2>حلاقون جدد كل أسبوع</h2><div class="bars" id="bars"></div><div class="ax"><span>قبل 8 أسابيع</span><span>هذا الأسبوع</span></div>
+<h2>الحلاقون</h2><div class="tabs" id="tabs"></div><div id="ls"></div><button id="more" style="width:100%;margin-top:14px" hidden>عرض المزيد</button>
+<div id="fbx" hidden><h2>رسائل الحلاقين</h2><div id="fbl"></div></div>
+<div class="end"><button id="re">تحديث الأرقام</button><button id="out">تسجيل خروج</button></div></section>
+</main><script>
+{const $=i=>document.getElementById(i),URL_='https://vobppjsfwcrtxrqjiqir.supabase.co',KEY='sb_publishable_mtZmhQ2n1NIz2NdVMZh_QA_SHsmJ15I',SK='ustavu-owner';
+// This page has its own sign-in, apart from the app. The database decides who may see the numbers.
+let ses=null,D=null,tab='all',n=40;try{ses=JSON.parse(localStorage.getItem(SK))}catch{}
+const keep=s=>{ses=s;try{s?localStorage.setItem(SK,JSON.stringify(s)):localStorage.removeItem(SK)}catch{}};
+const show=k=>{for(const i of['in','st','pg'])$(i).hidden=i!==k},say=t=>{$('er').textContent=t;$('er').hidden=!t};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const post=async(p,b,t)=>{const q=await fetch(URL_+p,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json',...(t?{Authorization:'Bearer '+t}:{})},body:JSON.stringify(b)}),j=await q.json().catch(()=>({}));if(!q.ok)throw Object.assign(Error(j.error_code||q.status),{status:q.status});return j};
+const take=j=>keep({a:j.access_token,r:j.refresh_token,x:Date.now()+(j.expires_in-60)*1000});
+const num=(k,one,two,few,many)=>k===1?one:k===2?two:k>2&&k<11?`${k} ${few}`:`${k} ${k<100?many+'ًا':many}`;
+const gap=d=>Math.round((new Date(D.today)-new Date(d))/864e5),ago=d=>{const g=gap(d);return g<=0?'اليوم':g===1?'أمس':'قبل '+num(g,'','يومين','أيام','يوم')};
+const last=x=>[x.o,x.l,x.j].filter(Boolean).sort().pop();
+// never started: no booking yet. stopped: had bookings, then nothing for more than a week.
+const T={all:['الكل',()=>true],none:['لم يبدؤوا',x=>!x.n],gone:['توقفوا',x=>x.n>0&&gap(last(x))>7],fresh:['جدد',x=>gap(x.j)<7]};
+function draw(){$('dt').textContent=new Date(D.today+'T00:00:00Z').toLocaleDateString('ar-SA-u-nu-latn-ca-gregory',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
+  $('ac').textContent=D.active;$('acs').textContent=`من ${D.all} مسجلين. الأسبوع الماضي: ${D.before}`;$('al').textContent=D.all;$('nw').textContent=D.new;$('wk').textContent=D.week;
+  const m=Math.max(1,...D.weeks);$('bars').innerHTML=D.weeks.map(w=>`<i data-n="${+w}" style="height:${w/m*82}%"></i>`).join('');
+  const F=D.feed||[];$('fbx').hidden=!F.length;$('fbl').innerHTML=F.map(f=>{const p=/^9665\d{8}$/.test(f.p||'')?f.p:'';return `<div class="r"><div><b>${f.k==='bug'?'مشكلة':'اقتراح'} من ${esc((f.b||'').trim()||'بدون اسم')}</b><small style="white-space:pre-line;overflow-wrap:anywhere;color:inherit">${esc(f.t)}</small><small>${ago(String(f.at).slice(0,10))}${p?`، <a href="tel:+${p}" style="all:unset;cursor:pointer;text-decoration:underline"><bdi dir="ltr">0${p.slice(3)}</bdi></a>`:''}</small></div></div>`}).join('');
+  $('tabs').innerHTML=Object.entries(T).map(([k,[t,f]])=>`<button data-k="${k}" aria-pressed="${k===tab}">${t} ${D.list.filter(f).length}</button>`).join('');
+  const l=D.list.filter(T[tab][1]);$('more').hidden=l.length<=n;
+  $('ls').innerHTML=l.slice(0,n).map(x=>{const g=gap(last(x)),p=/^9665\d{8}$/.test(x.p)?x.p:'',open=x.o?`فتح التطبيق ${ago(x.o)}`:'';
+    const t=!x.n?`سجّل ${ago(x.j)}، <span class="h">لم يصله أي حجز</span>`:g>7?`<span class="h">توقف منذ ${num(g,'','يومين','أيام','يوم')}</span>`:`${num(x.m,'حجز واحد','حجزان','حجوزات','حجز')} آخر 30 يومًا${open?'، '+open:''}`;
+    return `<div class="r"><div><b>${esc(x.b.trim()||'بدون اسم')}</b><small>${esc(x.s.trim()||'بدون اسم محل')}</small><small>${t}</small><small>${p?`<bdi dir="ltr">0${p.slice(3)}</bdi>`:'لم يضف رقمه بعد'}</small></div>${p?`<a href="tel:+${p}" aria-label="اتصل بـ ${esc(x.b)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.600 10.800a15 15 0 0 0 6.600 6.600l2.200-2.200a1 1 0 0 1 1-.25 11.400 11.400 0 0 0 3.600.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1 11.400 11.400 0 0 0 .57 3.600 1 1 0 0 1-.25 1z"/></svg></a>`:''}</div>`}).join('')||'<p class="no">لا يوجد أحد هنا.</p>'}
+async function load(){if(!ses)return show('in');$('re').disabled=true;
+  try{if(ses.x<Date.now())try{take(await post('/auth/v1/token?grant_type=refresh_token',{refresh_token:ses.r}))}catch(e){if(e.status>=400&&e.status<500){keep(null);return show('in')}throw e}
+    const q=await post('/rest/v1/rpc/owner_stats',{},ses.a);if(q.r!=='ok'){keep(null);show('in');return say('لا يمكن لهذا الحساب فتح هذه الصفحة.')}D=q;draw();show('pg')}
+  catch{$('stx').textContent='تعذّر تحميل الأرقام. تحقق من الإنترنت وحاول مرة أخرى.';show('st')}finally{$('re').disabled=false}}
+$('f').onsubmit=async e=>{e.preventDefault();const m=$('em').value.trim(),p=$('pw').value;if(!m||!p)return say('اكتب البريد وكلمة المرور');say('');$('gb').disabled=true;
+  try{take(await post('/auth/v1/token?grant_type=password',{email:m,password:p}));$('pw').value='';await load()}catch(x){say({invalid_credentials:'البريد أو كلمة المرور غير صحيحة.',over_request_rate_limit:'محاولات كثيرة. انتظر قليلًا ثم حاول مرة أخرى.'}[x.message]||'تعذّر الدخول. تحقق من الإنترنت وحاول مرة أخرى.')}$('gb').disabled=false};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.k;n=40;draw()}};$('more').onclick=()=>{n+=40;draw()};
+$('re').onclick=$('again').onclick=load;$('out').onclick=()=>{const t=ses?.a;keep(null);D=null;$('ls').textContent='';show('in');if(t)post('/auth/v1/logout?scope=local',{},t).catch(()=>{})};
+load()}
+</script></body></html>

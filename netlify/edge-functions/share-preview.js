@@ -28,7 +28,7 @@ export default async (request, context) => {
       const pic = s.cover || s.logo || (s.gallery || [])[0];
       const image = pic ? API + '/storage/v1/object/public/shop/' + pic : url.origin + '/icon-512.png';
       const tags = [
-        ['og:type', 'website'], ['og:title', title], ['og:description', s.bio || 'اختر الوقت اللي يناسبك واحجز موعدك'],
+        ['og:type', 'website'], ['og:title', title], ['og:description', s.bio || 'اختر الوقت المناسب لك واحجز موعدك'],
         ['og:url', url.origin + '/' + slug], ['og:image', image],
       ].map(([k, v]) => `<meta property="${k}" content="${esc(v)}">`).join('');
       out = html.replace(/<title>.*?<\/title>/, () => `<title>${esc(title)}</title>${tags}`);

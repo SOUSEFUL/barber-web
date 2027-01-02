@@ -8,7 +8,7 @@ const stamp = d => d.toISOString().replace(/[-:]|\.\d{3}/g, '');
 
 export default async request => {
   const p = new URL(request.url).searchParams, s = p.get('s') || '', d = p.get('d') || '', t = p.get('t') || '', m = +p.get('m');
-  if (!/^[a-z0-9-]{3,30}$/.test(s) || !/^\d{4}-\d\d-\d\d$/.test(d) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(t) || ![30, 60, 120, 180].includes(m)) return new Response('Bad request', { status: 400 });
+  if (!/^[a-z0-9-]{3,30}$/.test(s) || !/^\d{4}-\d\d-\d\d$/.test(d) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(t) || ![15, 30, 45, 60, 120, 180].includes(m)) return new Response('Bad request', { status: 400 });
   const start = new Date(`${d}T${t}:00+03:00`);
   if (isNaN(start)) return new Response('Bad request', { status: 400 });
   let shop = null;

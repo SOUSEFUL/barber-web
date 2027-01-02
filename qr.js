@@ -1259,5 +1259,5 @@ QRCode.createBytes = function(buffer, rsBlocks) {
 module.exports = QRCode;
 
 };
-return function (text) { var Q = require('index'), q = new Q(-1, require('QRErrorCorrectLevel').Q); q.addData(text); q.make(); return q; };
+return function (text, level) { var Q = require('index'), q = new Q(-1, require('QRErrorCorrectLevel')[level || 'Q']); q.addData(text); q.make(); return q; };
 })();

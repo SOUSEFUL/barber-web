@@ -4,84 +4,87 @@
 <meta charset="utf-8">
 <title>احجز موعدك | Ustavu</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0c0f13">
-<link rel="icon" href="/icon-192.png?v=2">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/icon-192.png?v=4">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=El+Messiri:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
 <style>
 *{box-sizing:border-box;min-width:0}
-:root{--bg:#0c0f13;--ink:#f7f5f0;--card:#181d24;--line:#323a45;--soft:#a7afb9;--ac:#cfae45;--on:#000;--tx:#cfae45;--err:#ff7078;--name:"El Messiri","IBM Plex Sans Arabic",Tahoma,sans-serif;--pen:"Aref Ruqaa","El Messiri",serif}
-body.light{--bg:#f6f4f0;--ink:#15181c;--card:#fff;--line:#d9d5cc;--soft:#646a72;--err:#b81d2a;color-scheme:light}
+:root{--bg:#fff;--alt:#f3f4f3;--ink:#121413;--card:#fff;--line:#e1e4e1;--soft:#646b68;--ac:#121413;--on:#fff;--tx:#121413;--lk:#0e4a39;--ok:#1b7a3d;--err:#b81d2a;--name:"IBM Plex Sans Arabic",Tahoma,sans-serif}
+[data-look=dark]{--bg:#161513;--alt:#1e1c19;--ink:#f3eee4;--card:#282521;--line:#3c3832;--soft:#aba59a;--ac:#d8b978;--on:#161513;--tx:#d8b978;--lk:#d8b978;--ok:#74cf93;--err:#ff7f86;color-scheme:dark}
+[data-look=cream]{--bg:#f6f1e6;--alt:#eee6d5;--ink:#14211c;--card:#fffdf8;--line:#ddd3bf;--soft:#5c6861;--ac:#0e4a39;--on:#f6eedf;--tx:#0e4a39}
+/* Netlify adds its own bar to test links, right over the booking button */
+[data-netlify-deploy-id],iframe[src^="https://app.netlify.com"],body>iframe{display:none!important}
 html{background:var(--bg)}
-body{color-scheme:dark;margin:0;min-height:100svh;color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;-webkit-text-size-adjust:100%}
-/* light that falls across the page in the barber's own color, in the slant of a barber pole */
-#glow{position:fixed;z-index:-1;inset:0;overflow:hidden;background:var(--bg)}
-#glow::before{content:"";position:absolute;inset:-20%;background:linear-gradient(122deg,transparent 30%,color-mix(in srgb,var(--ac) 34%,transparent) 41%,transparent 50%,transparent 60%,color-mix(in srgb,var(--ac) 20%,transparent) 68%,transparent 76%);filter:blur(34px)}
-#glow::after{content:"";position:absolute;inset:0;background:linear-gradient(color-mix(in srgb,var(--bg) 75%,transparent),transparent 35%,color-mix(in srgb,var(--bg) 55%,transparent))}
-body.light #glow::before{opacity:.55}
+body{margin:0;min-height:100svh;color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;-webkit-text-size-adjust:100%}
 button,input{font:inherit;color:inherit;border:1px solid var(--line);border-radius:99px;background:var(--card);min-height:50px}
 button{cursor:pointer;font-weight:500}
 h1,h2,h3{margin:0;overflow-wrap:anywhere}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 ::placeholder{color:var(--soft);opacity:.85}
-main{display:flex;flex-direction:column;max-width:480px;min-height:100svh;margin:auto;padding:calc(14px + env(safe-area-inset-top,0px)) 14px 0}
+main{display:flex;flex-direction:column;max-width:480px;min-height:100svh;margin:auto;padding:0 20px}
 #wait{margin:auto;text-align:center}
-.main{width:100%;min-height:58px;border:1px solid color-mix(in srgb,var(--ac) 60%,#fff);background:linear-gradient(100deg,color-mix(in srgb,var(--ac) 78%,#000),var(--ac) 45%,color-mix(in srgb,var(--ac) 88%,#fff));color:var(--on);font-size:18px;font-weight:700;box-shadow:0 10px 34px color-mix(in srgb,var(--ac) 32%,transparent)}
-.main:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
-.rnd{display:grid;place-content:center;flex:none;width:46px;height:46px;min-height:0;padding:0;border:1px solid #ffffff38;border-radius:50%;background:#0e1217b0;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff}
+.main{width:100%;min-height:56px;border:0;background:var(--ac);color:var(--on);font-size:17px;font-weight:700}
+.main:disabled{opacity:.45;cursor:not-allowed}
+.rnd{display:grid;place-content:center;flex:none;width:44px;height:44px;min-height:0;padding:0;border:1px solid var(--line);border-radius:50%;background:none;color:var(--ink)}#vx{border-color:#ffffff38;background:#0e1217b0;color:#fff}
 .rnd svg,.ln svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-/* first screen */
-#head{flex:1;display:flex;flex-direction:column}
-#card{position:relative;flex:1;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:38px;overflow:hidden;background:linear-gradient(170deg,color-mix(in srgb,var(--card) 82%,transparent),color-mix(in srgb,var(--ac) 9%,var(--card)))}
-#hero{position:relative;flex:1 0 auto;height:min(54svh,500px);min-height:270px;overflow:hidden}
-#card.many #hero{height:min(42svh,400px)}
-#cover{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
-#hero.pic{-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
-#mono{position:absolute;inset:0;display:grid;place-items:center;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
-#mono::before{content:"";position:absolute;inset:-10%;background:repeating-linear-gradient(122deg,color-mix(in srgb,var(--ac) 20%,transparent) 0 34px,transparent 34px 92px,color-mix(in srgb,var(--ink) 5%,transparent) 92px 126px,transparent 126px 184px);-webkit-mask-image:radial-gradient(closest-side,transparent 34%,#000 95%);mask-image:radial-gradient(closest-side,transparent 34%,#000 95%)}
-#mono::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--ac) 42%,transparent),transparent)}
-#seal{position:relative;z-index:1;display:grid;place-items:center;width:min(218px,29svh);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 24%,color-mix(in srgb,var(--ac) 22%,var(--card)),var(--bg) 78%);box-shadow:0 0 0 2px var(--ac),0 0 0 11px color-mix(in srgb,var(--bg) 60%,transparent),0 0 0 12px color-mix(in srgb,var(--ac) 55%,transparent),0 24px 60px #0009;overflow:hidden}
-#seal b{font:700 min(118px,16svh)/1.5 var(--name);background:linear-gradient(160deg,color-mix(in srgb,var(--tx) 55%,#fff),var(--tx) 55%,color-mix(in srgb,var(--tx) 70%,#000));-webkit-background-clip:text;background-clip:text;color:transparent}
-body.light #seal b{background:var(--tx);-webkit-background-clip:text;background-clip:text}
-#logo{position:relative;display:block;width:100%;height:100%;object-fit:cover}
-#badge{position:absolute;z-index:1;bottom:26px;inset-inline-start:20px;width:62px;height:62px;border-radius:50%;object-fit:cover;border:2px solid var(--ac)}
-#bar{position:absolute;z-index:2;top:14px;inset-inline:14px;display:flex;gap:8px;justify-content:flex-end}
-#back{margin-inline-end:auto;display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border:1px solid #ffffff38;border-radius:99px;background:#0e1217d0;color:#fff;text-decoration:none;font-weight:500}
-#links{display:flex;gap:8px}
-#txt{position:relative;padding:4px 22px 24px}
-#shop{font:700 38px/1.3 var(--name)}
-#at{margin:0;font:400 24px/1.5 var(--pen);color:var(--tx);overflow-wrap:anywhere}
-#bio{white-space:pre-line;overflow-wrap:anywhere;margin:8px 0 0;color:color-mix(in srgb,var(--ink) 82%,transparent)}
-#gal{display:flex;gap:10px;margin:18px -22px 0;padding:0 22px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:22px;scrollbar-width:none}#gal::-webkit-scrollbar{display:none}
-#gal button{flex:none;width:104px;height:132px;padding:0;border-radius:22px;overflow:hidden;scroll-snap-align:start}#gal img{display:block;width:100%;height:100%;object-fit:cover}
-#cta{position:sticky;bottom:0;z-index:2;padding:12px 0 calc(14px + env(safe-area-inset-bottom,0px))}
-#cta::before{content:"";position:absolute;z-index:-1;inset:-26px -14px 0;background:linear-gradient(transparent,var(--bg) 34%);pointer-events:none}
-#near{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin-bottom:6px;border:0;background:none;color:var(--ink)}#near::before{content:"";width:9px;height:9px;border-radius:50%;background:#46c27a;box-shadow:0 0 0 4px #46c27a33}
-#near b{color:var(--tx)}
+/* The barber's website: big photo, name, then his sections in the order he chose. */
+#head{flex:1;display:flex;flex-direction:column;position:relative}
+#back2{align-self:flex-start;margin:14px 0 0}body:has(#head:not([hidden])) #back2{display:none!important}#more{width:100%;margin-top:14px;border:0;background:none;color:var(--soft)}
+#back,#back2:not([hidden]){display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);text-decoration:none;font-weight:500}
+#hero{position:relative;margin:0 -20px;height:min(44svh,380px);background:var(--alt);overflow:hidden}.me #hero{height:min(58svh,500px)}
+#reel{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}#reel::-webkit-scrollbar{display:none}
+#reel button{flex:none;width:100%;height:100%;padding:0;border:0;border-radius:0;background:none;scroll-snap-align:start}#reel img,#reel svg{display:block;width:100%;height:100%;object-fit:cover}.me #reel img{object-position:50% 22%}
+#reel button:active{transform:none;filter:none}
+#bar{position:absolute;z-index:2;top:calc(14px + env(safe-area-inset-top,0px));inset-inline:20px;display:flex;justify-content:space-between}#share{margin-inline-start:auto;width:46px;height:46px;border:0;background:var(--bg)}
+#cnt{position:absolute;z-index:1;inset-inline-end:20px;bottom:44px;padding:3px 14px;border-radius:99px;background:#000a;color:#fff;font-size:14px;font-weight:700}
+#hd{position:relative;margin:-28px -20px 0;padding:22px 20px 0;border-radius:30px 30px 0 0;background:var(--bg)}
+.nm{display:flex;align-items:center;justify-content:space-between;gap:14px}.nm>div{flex:1}#av{flex:none;display:grid;place-content:center;width:78px;height:78px;border-radius:50%;overflow:hidden;background:var(--alt);color:var(--tx)}#av img{width:78px;height:78px;object-fit:cover}#av b{font-size:30px;line-height:1.5}
+#shop{font:700 32px/1.25 var(--name)}#shop.long{font-size:26px}#at{margin:2px 0 0;color:var(--soft);font-size:18px;overflow-wrap:anywhere}
+#open{margin:12px 0 0;color:var(--soft);font-size:17px}#open b{color:var(--ok)}#open.shut b{color:var(--ink)}
+#area{display:flex;align-items:center;gap:10px;margin-top:14px;padding:13px 16px;border-radius:16px;background:var(--alt);color:var(--ink);text-decoration:none;font-size:17px}#area span{flex:1;overflow-wrap:anywhere}#area svg{flex:none;width:20px;height:20px}
+.pin{fill:currentColor}.ar{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#secs{margin-top:8px}#secs>section{padding:20px 0 8px;scroll-margin-top:104px}#secs>section.band{margin:16px -20px 8px;padding:22px 20px 14px;background:var(--alt)}#secs h2{margin:0 0 12px;font:700 22px/1.4 var(--name)}
+#bio{margin:0;white-space:pre-line;overflow-wrap:anywhere;font-size:17px;line-height:1.75}#bio.cl{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}#mor{min-height:44px;margin:0;padding:0;border:0;background:none;color:var(--lk);font-weight:700}
+#cats{display:flex;gap:8px;margin:0 -20px 14px;padding:0 20px;overflow-x:auto;scrollbar-width:none}#cats::-webkit-scrollbar{display:none}#cats button{flex:none;min-height:44px;padding:0 18px}#cats [aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:700}
+#svcs{display:grid;gap:12px}#svcs button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:15px 18px;border-radius:20px;text-align:start;font-weight:400}#svcs b{display:block;font-size:19px;line-height:1.35;overflow-wrap:anywhere}#svcs small{display:block;color:var(--soft);font-size:15px}#svcs strong{display:block;margin-top:5px;font-size:17px}#svcs em{flex:none;padding:8px 24px;border:1.500px solid var(--line);border-radius:99px;font-style:normal;font-weight:700}
+.wk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.wk button{position:relative;aspect-ratio:1;min-height:0;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--alt)}.wk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wk.n1{grid-template-columns:minmax(0,1fr)}.wk.n1 button{aspect-ratio:4/3}.wk.n2,.wk.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.wk:not(.n1,.n2,.n4,.n5) button:first-child{grid-area:span 2/span 2}.wk.n5{grid-template-columns:repeat(6,minmax(0,1fr))}.wk.n5 button{grid-column:span 2}.wk.n5 button:nth-child(-n+2){grid-column:span 3}
+.row{display:flex;gap:10px;margin:0 -20px;padding:0 20px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:20px;scrollbar-width:none}.row::-webkit-scrollbar{display:none}.row button{flex:none;width:78%;height:210px;padding:0;border:0;border-radius:18px;overflow:hidden;scroll-snap-align:start;background:var(--alt)}.row button:only-child{width:100%}.row img{display:block;width:100%;height:100%;object-fit:cover}
+#mapb{position:relative;display:block;height:128px;margin-bottom:10px;border-radius:18px;overflow:hidden;color:#121413}#mapb>svg:first-child{width:100%;height:100%}#mapb .pin{position:absolute;top:calc(50% - 34px);left:calc(50% - 17px);width:34px;height:34px}#mapb span{position:absolute;inset:auto 0 12px;width:max-content;margin:auto;padding:3px 16px;border-radius:99px;background:#121413;color:#fff;font-size:14px;font-weight:700}
+.hh{display:flex;justify-content:space-between;gap:12px;padding:5px 0;color:var(--soft)}.hh b{color:var(--ink)}
+#ig{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 16px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:700}#ig svg{flex:none;width:24px;height:24px}#ig bdi{flex:1}
+/* the small header that stays while he reads */
+#tabs{position:fixed;z-index:3;top:0;left:0;right:0;max-width:480px;margin:auto;padding-top:calc(8px + env(safe-area-inset-top,0px));background:var(--bg);border-bottom:1px solid var(--line);transition:transform .2s,visibility .2s}#tabs.off{transform:translateY(-100%);visibility:hidden}
+#tabs>div:first-child{display:flex;align-items:center;gap:11px;padding:0 20px}#tabs b{flex:1;font-size:19px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#tav{width:36px;height:36px;border-radius:50%;object-fit:cover}#tshare{border:0;margin-inline-end:-10px}
+#tl{display:flex;gap:24px;padding:0 20px;overflow-x:auto;scrollbar-width:none}#tl::-webkit-scrollbar{display:none}#tl button{flex:none;min-height:44px;padding:0;border:0;border-radius:0;background:none;color:var(--soft);font-weight:400}#tl [aria-current]{color:var(--ink);font-weight:700;box-shadow:inset 0 -4px var(--ink)}
+#cta{position:sticky;bottom:0;z-index:2;margin:auto -20px 0;padding:12px 20px calc(14px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}#gap{height:28px;flex:none}
+.cr{display:flex;align-items:center;gap:12px}.cr .main{flex:1 1 55%;width:auto;min-height:54px}#near{flex:1 1 45%;min-height:50px;padding:0;border:0;border-radius:12px;background:none;text-align:start;line-height:1.4}#near small{display:block;color:var(--soft);font-size:14px;font-weight:400}#near b{font-size:17px}
 /* his own booking */
-.mine{margin-bottom:10px;padding:14px 18px;border:1px solid color-mix(in srgb,var(--ac) 55%,var(--line));border-radius:28px;background:color-mix(in srgb,var(--ac) 12%,var(--card))}
+.mine{margin-top:18px;padding:14px 18px;border:1px solid color-mix(in srgb,var(--ac) 55%,var(--line));border-radius:28px;background:color-mix(in srgb,var(--ac) 12%,var(--card))}
 .mine small{display:block;color:var(--soft);font-size:14px}.mine b{display:block;font-size:20px;line-height:1.4}.mine p{margin:4px 0 0;color:var(--soft);font-size:15px}
 .two{display:flex;gap:8px;margin-top:10px}.two button{flex:1;min-height:46px}.no{color:var(--err)}
 #say{position:fixed;z-index:9;bottom:calc(142px + env(safe-area-inset-bottom,0px));inset-inline:20px;max-width:440px;margin:auto;padding:14px 20px;border-radius:26px;background:var(--ink);color:var(--bg);font-weight:500;text-align:center;box-shadow:0 10px 30px #0007}
-#ask{width:min(360px,calc(100% - 32px));padding:24px 20px 18px;border:1px solid var(--line);border-radius:34px;background:var(--bg);color:var(--ink);text-align:center}#ask::backdrop{background:#000a}#ask h2{font:700 24px/1.4 var(--name)}#ask p{margin:6px 0 18px;color:var(--soft)}#ask button{width:100%;margin-top:8px}#ask .no{border-color:currentColor}
+:is(#ask,#late){width:min(360px,calc(100% - 32px));padding:24px 20px 18px;border:1px solid var(--line);border-radius:34px;background:var(--bg);color:var(--ink);text-align:center}:is(#ask,#late)::backdrop{background:#000a}:is(#ask,#late) h2{font:700 24px/1.4 var(--name)}:is(#ask,#late) p{margin:6px 0 18px;color:var(--soft)}:is(#ask,#late) button{width:100%;margin-top:8px}:is(#ask,#late) .no{border-color:currentColor}
 /* booking sheet */
 #veil{position:fixed;z-index:5;inset:0;background:#000a;animation:dim .3s}@keyframes dim{from{opacity:0}}
-#sheet{position:fixed;z-index:6;inset:auto 0 0;display:flex;flex-direction:column;max-width:520px;max-height:92%;margin:auto;border:1px solid var(--line);border-bottom:0;border-radius:36px 36px 0 0;background:linear-gradient(190deg,color-mix(in srgb,var(--ac) 11%,var(--bg)),var(--bg) 40%);box-shadow:0 -14px 50px #000a;animation:rise .38s cubic-bezier(.2,.9,.25,1)}@keyframes rise{from{transform:translateY(100%)}}
-.bye{pointer-events:none}#sheet.bye{transform:translateY(100%);transition:transform .24s cubic-bezier(.5,0,.8,.4)}#veil.bye{opacity:0;transition:opacity .24s}
+#sheet{position:fixed;z-index:6;inset:auto 0 0;display:flex;flex-direction:column;max-width:520px;max-height:92%;margin:auto;border:1px solid var(--line);border-bottom:0;border-radius:36px 36px 0 0;background:var(--bg);box-shadow:0 -14px 50px #000a;animation:rise .38s cubic-bezier(.2,.9,.25,1)}@keyframes rise{from{transform:translateY(100%)}}
+.bye{pointer-events:none}#sheet.bye{transform:translateY(100%);transition:transform .24s cubic-bezier(.3,.7,.4,1)}#veil.bye{opacity:0;transition:opacity .24s}
 .top{display:flex;align-items:center;gap:12px;padding:16px 18px 6px}.top h2{flex:1;font:700 24px/1.4 var(--name)}
-.top .rnd,.ln .rnd{border-color:var(--line);background:var(--card);color:var(--ink)}
+.top .rnd{background:var(--card)}
 #f{display:contents}
 .body{flex:1;overflow:hidden auto;overscroll-behavior:contain;padding:8px 18px 18px}
 .foot{padding:12px 18px calc(16px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
 h3{margin:22px 0 10px;font-size:16px;font-weight:500;color:var(--soft)}h3:first-child{margin-top:4px}#times h3:first-child{margin-top:20px}
-#durs{display:flex;gap:8px;flex-wrap:wrap}#durs button{flex:1;padding:6px 10px}
-.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-.days button{display:grid;justify-items:center;gap:4px;padding:2px 0;border:0;border-radius:22px;background:none;font-size:12px;color:var(--soft)}
-.days i{display:grid;place-content:center;width:min(44px,100%);aspect-ratio:1;border:1px solid var(--line);border-radius:50%;background:var(--card);font-style:normal;font-size:17px;font-weight:700;color:var(--ink)}
-.days [aria-pressed=true]{color:var(--tx);font-weight:700}.days [aria-pressed=true] i{background:var(--ac);border-color:var(--ac);color:var(--on)}
-.days .none i{background:none;border-style:dashed;color:var(--soft);font-weight:400}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.grid [aria-pressed=true],#durs [aria-pressed=true]{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:700}
+#svp{display:flex;gap:8px;margin:0 -18px;padding:0 18px 2px;overflow-x:auto;scrollbar-width:none}#svp::-webkit-scrollbar{display:none}#svp button{flex:none;padding:4px 18px;min-height:46px}
+#slot h3:first-child{margin-top:22px;color:var(--ink);font-size:17px;font-weight:700}#slot h3{color:var(--ink);font-size:17px;font-weight:700}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.days button{display:grid;justify-items:center;gap:0;min-height:64px;padding:8px 0;border:0;border-radius:16px;background:none;font-size:12px;font-weight:400;color:var(--soft)}
+.days i{font-style:normal;font-size:19px;font-weight:700;line-height:1.4;color:var(--ink)}
+.days [aria-pressed=true]{background:var(--ac)}.days [aria-pressed=true],.days [aria-pressed=true] i{color:var(--on)}
+.days .none{opacity:.45}.days .none i{font-weight:400}.days .none[aria-pressed=true]{opacity:.7}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.grid button{min-height:46px;padding:0;border-radius:14px;background:none}
+.grid [aria-pressed=true],#svp [aria-pressed=true]{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:700}
 #full{margin:22px 0;text-align:center;color:var(--soft)}
 #sum{display:flex;align-items:center;gap:14px;margin-bottom:20px;padding:14px 18px;border:1px solid color-mix(in srgb,var(--ac) 50%,var(--line));border-radius:26px;background:color-mix(in srgb,var(--ac) 10%,var(--card))}#sum b{display:block;font-size:19px;line-height:1.4}#sum span{color:var(--soft)}
 input{display:block;width:100%;padding:8px 20px;margin-top:6px}label{display:block;font-weight:500;margin-bottom:14px}
@@ -90,8 +93,9 @@ input{display:block;width:100%;padding:8px 20px;margin-top:6px}label{display:blo
 /* confirmation ticket */
 #done{margin:auto 0;padding:24px 0 calc(24px + env(safe-area-inset-bottom,0px))}
 .tk{filter:drop-shadow(0 20px 40px #0008)}
+body:not([data-look=dark]) .tk{filter:drop-shadow(0 12px 26px #0003)}
 .t1,.t2{--r:13px}
-.t1{padding:30px 24px 44px;border-radius:34px 34px 0 0;text-align:center;color:var(--on);background:linear-gradient(150deg,color-mix(in srgb,var(--ac) 86%,#fff),var(--ac) 45%,color-mix(in srgb,var(--ac) 72%,#000));-webkit-mask:radial-gradient(circle var(--r) at 0 100%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle var(--r) at 100% 100%,#0000 98%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle var(--r) at 0 100%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle var(--r) at 100% 100%,#0000 98%,#000) 100% 0/51% 100% no-repeat}
+.t1{padding:30px 24px 44px;border-radius:34px 34px 0 0;text-align:center;color:var(--on);background:var(--ac);-webkit-mask:radial-gradient(circle var(--r) at 0 100%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle var(--r) at 100% 100%,#0000 98%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle var(--r) at 0 100%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle var(--r) at 100% 100%,#0000 98%,#000) 100% 0/51% 100% no-repeat}
 .t1 h1{font:700 34px/1.4 var(--name)}.t1 p{margin:2px 0 0;font-weight:500}
 .t2{position:relative;padding:46px 24px 22px;border-radius:0 0 34px 34px;background:var(--card);-webkit-mask:radial-gradient(circle var(--r) at 0 0,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle var(--r) at 100% 0,#0000 98%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle var(--r) at 0 0,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle var(--r) at 100% 0,#0000 98%,#000) 100% 0/51% 100% no-repeat}
 .t2::before{content:"";position:absolute;top:0;inset-inline:22px;border-top:2px dashed var(--line)}
@@ -106,47 +110,64 @@ a.main{display:grid;place-content:center;border-radius:99px;text-decoration:none
 #strip{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}#strip::-webkit-scrollbar{display:none}#strip img{flex:none;width:100%;height:100%;object-fit:contain;scroll-snap-align:center}
 #vx{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));inset-inline-start:14px}
 
+a.wbt,a#wal,a#ics{text-decoration:none}a[data-wal]:not([hidden]){display:flex;align-items:center;justify-content:center;gap:10px}a[data-wal] svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wbt{min-height:50px;margin-top:10px;border:1px solid var(--line);border-radius:99px;background:color-mix(in srgb,var(--card) 85%,transparent);color:var(--ink);font-weight:500}#walp{margin:14px 0 0;text-align:center;color:var(--tx);font-weight:700}
+#wbox{margin-top:18px;padding:20px 18px 18px;border:1.500px solid var(--ac);border-radius:26px;background:color-mix(in srgb,var(--ac) 10%,var(--card));text-align:center}#wbox:has(#wal[hidden]){display:none}#wbox b{font-size:20px}#wbox p{margin:4px 0 16px;color:var(--soft);font-size:15px}#wbox .main{min-height:58px}
+#ics.sec{border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:none;font-weight:500}
+@media (min-width:800px){main,#tabs{max-width:760px}#svcs{grid-template-columns:1fr 1fr}#hero{height:440px}.row button{width:46%}#mapb{height:200px}}
 button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .22s cubic-bezier(.3,1.7,.5,1),filter .22s,background-color .15s}
 button:active:not(:disabled),a:active{transform:scale(.95);filter:brightness(.78);transition-duration:.05s}
-#head,#done{animation:in .5s cubic-bezier(.2,.8,.3,1)}@keyframes in{from{opacity:0;transform:translateY(16px)}}
+#hd,#secs,#done{animation:in .5s cubic-bezier(.2,.8,.3,1)}@keyframes in{from{opacity:0;transform:translateY(16px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+.hh b{line-height:1.7}#wjn{margin-top:4px}.mine .lt{width:100%;min-height:50px;margin-top:10px;border:1px solid var(--line);border-radius:99px;background:none;color:var(--ink);font-weight:500}.mine .two:has(.wbt){display:block}.mine .ltd button{border:0;background:none;padding:0 4px;min-height:44px;color:var(--tx);font-weight:700}
+#late p{margin:0 0 14px;color:var(--soft)}#lts{display:grid;grid-template-columns:1fr 1fr;gap:10px}#late #ltx{background:none;border:0;color:var(--soft)}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
-<div id="glow" aria-hidden="true"></div>
 <main id="page">
-<p id="wait">لحظة، نجيب المواعيد...</p>
+<a id="back2" class="bk" href="/#link" hidden>رجوع إلى التطبيق</a>
+<p id="wait">لحظة، جارٍ تحميل المواعيد...</p>
+<div id="tabs" class="off"><div><img id="tav" alt="" hidden><b id="tn"></b><button type="button" class="rnd" id="tshare" aria-label="مشاركة"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 13v6h14v-6"/></svg></button></div><div id="tl" role="group" aria-label="أقسام الصفحة"></div></div>
 <div id="head" hidden>
+<div id="hero"><div id="reel"></div><div id="bar"><a id="back" href="/#link" hidden>رجوع إلى التطبيق</a><button type="button" class="rnd" id="share" aria-label="مشاركة"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 13v6h14v-6"/></svg></button></div><span id="cnt" hidden></span></div>
+<div id="hd"><div class="nm"><div><h1 id="shop"></h1><p id="at" hidden></p></div><div id="av" hidden><img id="face" alt="" hidden><b id="ini"></b></div></div>
+<p id="open"></p><a id="area" target="_blank" rel="noopener" hidden><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.500A2.500 2.500 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5z"/></svg><span></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></a></div>
 <div id="mine"></div>
-<div id="card">
-<div id="bar"><a id="back" href="/#link" hidden>رجوع للتطبيق</a><div id="links" hidden></div></div>
-<div id="hero"><img id="cover" alt="" hidden><div id="mono" aria-hidden="true"><div id="seal"><img id="logo" alt="" hidden><b id="ini"></b></div></div><img id="badge" alt="" hidden></div>
-<div id="txt"><h1 id="shop"></h1><p id="at" hidden></p><p id="bio" hidden></p><div id="gal" hidden></div></div>
-</div>
-<div id="cta"><button type="button" id="near" hidden></button><button type="button" class="main" id="book">احجز موعدك</button></div>
+<div id="secs">
+<section data-k="bio"><h2>نبذة</h2><p id="bio"></p><button type="button" id="mor" hidden>المزيد</button></section>
+<section data-k="svc" class="band"><h2>الخدمات</h2><div id="cats" role="group" aria-label="نوع الخدمة" hidden></div><div id="svcs"></div></section>
+<section data-k="shop"><h2>صور المحل</h2><div class="row" id="shopp"></div></section>
+<section data-k="work"><h2>أعمالي</h2><div class="wk" id="gal"></div></section>
+<section data-k="place"><h2>الموقع وأوقات العمل</h2><a id="mapb" target="_blank" rel="noopener" hidden><svg viewBox="0 0 353 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#e9ece8" d="M0 0h353v120H0z"/><path d="M-10 90L370 40M80-10L130 130M250-10L220 130M-10 30L370 100" stroke="#fff" stroke-width="12"/><path d="M-10 90L370 40" stroke="#f2dfae" stroke-width="8"/></svg><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.500A2.500 2.500 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5z"/></svg><span>افتح في الخرائط</span></a><div id="hours"></div></section>
+<section data-k="insta"><h2>إنستغرام</h2><a id="ig" target="_blank" rel="noopener"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.600"/><path d="M16.500 7.500h.010"/></svg><bdi dir="ltr"></bdi><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></a></section>
+</div><div id="gap"></div>
+<div id="cta"><div class="cr"><button type="button" id="near" hidden></button><button type="button" class="main" id="book">احجز موعدك</button></div><a class="wbt" data-wal hidden></a></div>
 </div>
 <div id="done" role="status" tabindex="-1" hidden>
 <div class="tk"><div class="t1"><h1 id="tt">تم الحجز</h1><p id="hi"></p></div><span class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></span>
-<div class="t2"><dl><div><dt>اليوم</dt><dd id="what"></dd></div><div><dt>الوقت</dt><dd id="when"></dd></div><div class="w"><dt>عند</dt><dd id="with"></dd></div></dl></div></div>
-<a class="ln" id="go2" target="_blank" rel="noopener" hidden><span class="rnd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></span><span>الطريق للمحل</span></a>
-<a class="main" id="ics" style="margin-top:14px">أضف للتقويم</a>
-<div class="two" id="tact" hidden><button type="button" data-mv>غيّر الوقت</button><button type="button" class="no" data-no>ألغِ الموعد</button></div>
-<p id="rule"></p></div>
+<div class="t2"><dl><div><dt>اليوم</dt><dd id="what"></dd></div><div><dt>الوقت</dt><dd id="when"></dd></div><div class="w" id="svw" hidden><dt>الخدمة</dt><dd id="svt"></dd></div><div class="w"><dt>عند</dt><dd id="with"></dd></div></dl></div></div>
+<div id="wbox"><b>احفظ موعدك في جوالك</b><p>تصلك تنبيهات موعدك على البطاقة، ويمكنك تغييره أو إلغاؤه منها.</p><a class="main" id="wal" data-wal hidden></a></div>
+<a class="ln" id="go2" target="_blank" rel="noopener" hidden><span class="rnd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></span><span>الطريق إلى المحل</span></a>
+<p id="walp" hidden>وصل موعدك إلى بطاقتك في <bdi>Wallet</bdi> ✓</p>
+<a class="main" id="ics" style="margin-top:14px">أضف إلى التقويم</a>
+<div class="two" id="tact" hidden><button type="button" data-mv>تغيير الوقت</button><button type="button" class="no" data-no>إلغاء الموعد</button></div>
+<p id="rule"></p><button type="button" id="more">رجوع إلى صفحة الحجز</button></div>
 </main>
 <div id="veil" hidden></div>
 <section id="sheet" role="dialog" aria-modal="true" aria-labelledby="st" hidden>
-<div class="top"><button type="button" class="rnd" id="prev" aria-label="رجوع لاختيار الوقت" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><h2 id="st" tabindex="-1">متى يناسبك؟</h2><button type="button" class="rnd" id="x" aria-label="إغلاق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="top"><button type="button" class="rnd" id="prev" aria-label="رجوع إلى اختيار الوقت" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><h2 id="st" tabindex="-1">متى يناسبك؟</h2><button type="button" class="rnd" id="x" aria-label="إغلاق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <form id="f" novalidate>
-<div class="body" id="s1"><div id="dbox" hidden><h3 style="margin-top:4px">مدة الموعد</h3><div id="durs"></div></div>
-<h3>اليوم</h3><div class="days" id="days"></div><div id="times"></div></div>
+<div class="body" id="s1"><div id="svpx"><h3 style="margin-top:4px">الخدمة</h3><div id="svp"></div></div>
+<div id="slot"><h3>أي يوم؟</h3><div class="days" id="days"></div><div id="times"></div></div></div>
 <div class="body" id="s2" hidden><div id="sum"><div><b id="sb"></b><span id="ss"></span></div></div>
 <label>الاسم<input id="name" maxlength="60" autocomplete="name"></label>
 <label>رقم الجوال<input id="phone" type="tel" dir="ltr" placeholder="05XXXXXXXX" autocomplete="tel"></label>
-<button type="button" id="forget" hidden>مو أنت؟ امسح البيانات المحفوظة</button></div>
-<div class="foot"><p class="err" id="err" role="alert" hidden></p><button type="button" class="main" id="next" disabled>اختر الوقت</button><button class="main" id="go" hidden>أكد الحجز</button></div>
+<button type="button" id="forget" hidden>لست أنت؟ امسح البيانات المحفوظة</button></div>
+<div class="foot"><p class="err" id="err" role="alert" hidden></p><button type="button" class="main" id="next" disabled>اختر الوقت</button><button class="main" id="go" hidden>تأكيد الحجز</button></div>
 </form></section>
-<dialog id="ask" aria-labelledby="at1"><h2 id="at1">تلغي موعدك؟</h2><p id="at2"></p><button type="button" class="no" id="yes">إيه، ألغِه</button><button type="button" id="keep" autofocus>لا، خله</button></dialog>
+<dialog id="ask" aria-labelledby="at1"><h2 id="at1">هل تريد إلغاء موعدك؟</h2><p id="at2"></p><button type="button" class="no" id="yes">نعم، إلغاء</button><button type="button" id="keep" autofocus>لا، إبقاء</button></dialog>
+<dialog id="late" aria-labelledby="lth"><h2 id="lth">كم ستتأخر؟</h2><p>يصل تنبيه إلى الحلاق الآن.</p><div id="lts"></div><button type="button" id="ltx">رجوع</button></dialog>
 <div id="say" role="status" hidden></div>
 <dialog id="view" aria-label="الصور"><div id="strip"></div><button type="button" class="rnd" id="vx" aria-label="إغلاق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></dialog>
 <script>
@@ -162,99 +183,188 @@ const add=(s,n)=>{const[y,m,d]=s.split('-');return new Date(Date.UTC(y,m-1,+d+n)
 const dn=(s,o)=>new Date(s+'T00:00:00Z').toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{...o,timeZone:'UTC'});
 const clock=t=>(t.slice(0,2)%12||12)+t.slice(2)+(+t.slice(0,2)<12?' ص':' م');
 const mins=t=>t.slice(0,2)*60+ +t.slice(3);
-$('back').hidden=!new URLSearchParams(location.search).has('app');
-const DUR={30:'نص ساعة',60:'ساعة',120:'ساعتين',180:'3 ساعات'};
-let S=null,D='',T='',M=0,MV=null,tk=null;
-const slots=d=>{const o=[],step=Math.min(...S.durations);for(let m=S.open*60;m+M<=S.close*60;m+=step){const t=pad(Math.floor(m/60))+':'+pad(m%60);if(d===S.today&&t<=S.now)continue;
-  o.push({t,busy:MV&&d===MV.d&&t===MV.t?'موعدك':S.busy.some(b=>!(MV&&b.d===MV.d&&b.t===MV.t&&b.m===MV.m)&&b.d===d&&mins(b.t)<m+M&&mins(b.t)+b.m>m)?'محجوز':S.blocks.some(b=>b.d===d&&b.a<m+M&&b.b>m)?'غير متاح':''})}return o};
+const EDIT=new URLSearchParams(location.search).has('edit')&&parent!==window;
+$('back').hidden=$('back2').hidden=!new URLSearchParams(location.search).has('app');
+const DUR={15:'ربع ساعة',30:'نصف ساعة',45:'45 دقيقة',60:'ساعة',120:'ساعتان',180:'3 ساعات'};
+let S=null,D='',T='',M=0,MV=null,tk=null,SV='';
+// His services. Until he adds some, the page offers the lengths he had before.
+const list=()=>{const l=(S.services||[]).filter(x=>x&&x.id&&x.n&&DUR[x.m]);return l.length?l:S.durations.map(m=>({id:'d'+m,n:S.durations.length>1?'موعد، '+DUR[m]:'حلاقة',m,p:null,old:true}))};
+const pick=()=>{const l=list();return l.find(x=>x.id===SV)||l[0]},riyal=p=>p>0?p.toLocaleString('en-US')+' ريال':'';
+// His hours, as minutes from the start of the day he works. They may pass 1440: work after midnight belongs to the evening before.
+const dow=d=>new Date(d+'T00:00:00Z').getUTCDay(),own=()=>S.hours&&Object.keys(S.hours).length>0;
+const per=w=>own()?(S.hours[w]||[]).filter(x=>Array.isArray(x)&&x[1]>x[0]):(S.off||[]).includes(w)?[]:[[S.open*60,S.close*60]];
+const spill=d=>Math.max(0,...per(dow(d)).map(x=>x[1]-1440));
+// A real date and time as a working day: [day, minutes]
+const biz=(d,t)=>{const y=add(d,-1),m=mins(t);return m<spill(y)?[y,m+1440]:[d,m]};
+const near2=(l,d,f)=>l.filter(b=>b.d===d||b.d===add(d,1)).map(b=>{const[a,z]=f(b),s=b.d===d?0:1440;return{a:a+s,z:z+s,b}});
+const taken=d=>near2(S.busy,d,b=>[mins(b.t),mins(b.t)+b.m]),shutOf=d=>near2(S.blocks,d,b=>[b.a,b.b]);
+// Times come every half hour, and also right when another booking ends, so a short service leaves no holes in his day.
+const slots=d=>{const o=[],old=MV?!MV.svc:pick().old,step=old?Math.min(...S.durations):30,st=new Set(),bs=taken(d),bl=shutOf(d),lastDay=add(S.today,6),mv=MV&&biz(MV.d,MV.t);
+  for(const[a,z]of per(dow(d))){for(let m=a;m+M<=z;m+=step)st.add(m);if(!old)for(const{z:e}of[...bs,...bl])if(e%15===0&&e>=a&&e+M<=z)st.add(e)}
+  for(const m of[...st].sort((x,y)=>x-y)){const k=m%1440,t=pad(Math.floor(k/60))+':'+pad(k%60),r=m<1440?d:add(d,1);if(r<S.today||r===S.today&&t<=S.now||r>lastDay)continue;
+  o.push({t,m,r,busy:mv&&d===mv[0]&&m===mv[1]?'موعدك':bs.some(x=>!(MV&&x.b.d===MV.d&&x.b.t===MV.t&&x.b.m===MV.m)&&x.a<m+M&&x.z>m)?'محجوز':bl.some(x=>x.a<m+M&&x.z>m)?'غير متاح':''})}return o};
 const err=m=>{$('err').textContent=m;$('err').hidden=!m};
-const word=d=>d===S.today?'اليوم':d===add(S.today,1)?'بكرة':dn(d,{weekday:'long'}),who=()=>S.barber||S.name;
-let step=0;
+const word=d=>d<S.today?'الليلة':d===S.today?'اليوم':d===add(S.today,1)?'غدًا':dn(d,{weekday:'long'}),who=()=>S.barber||S.name;
+// A time after midnight is said with the evening it belongs to, so nobody comes a day late.
+const say2=(d,t)=>{const[w,m]=biz(d,t);return m<1440?`${word(d)} ${clock(t)}`:`${w<=S.today?'الليلة':'ليلة '+dn(w,{weekday:'long'})} ${clock(t)}`};
+let step=0,CAT='',R='',WT='';
+// The groups above his services come from their names, so he has nothing to fill in.
+const CATS=[['الشعر',/شعر|حلاق|قص|تدريج|صبغ|سشوار|استشوار|كيراتين|بروتين|رأس|راس/],['اللحية',/لحي|ذقن|شارب|شنب|سكسوك/],['العناية',/عناي|بشر|وجه|تنظيف|ماسك|قناع|مساج|تدليك|حمام|بخار|شمع|خيط/]];
 function draw(){
-  if(MV)M=MV.m;else if(!S.durations.includes(M))M=S.durations[0];$('dbox').hidden=!!MV||S.durations.length<2;
-  $('durs').innerHTML=S.durations.map(m=>`<button type="button" data-m="${m}" aria-pressed="${m===M}">${DUR[m]}</button>`).join('');
-  const days=[0,1,2,3,4,5,6].map(n=>add(S.today,n)),open=d=>slots(d).filter(x=>!x.busy);if(!days.includes(D)){D=days.find(d=>open(d).length)||days[0];T=''}
-  const l=open(D);if(!l.some(x=>x.t===T))T='';
-  const nd=days.find(d=>open(d).length),near=nd&&{d:nd,t:open(nd)[0].t};
-  $('near').hidden=!near;if(near){$('near').innerHTML=`<span>أقرب وقت: <b>${word(near.d)} ${clock(near.t)}</b></span>`;$('near').onclick=()=>{D=near.d;T=near.t;err('');draw();show(2)}}
-  $('book').disabled=!near;$('book').textContent=near?'احجز موعدك':'ما فيه مواعيد هذا الأسبوع';
-  $('days').innerHTML=days.map(d=>{const n=open(d).length;return `<button type="button" data-d="${d}" class="${n?'':'none'}" aria-pressed="${d===D}" aria-label="${dn(d,{weekday:'long',day:'numeric',month:'long'})}${n?'':'، ما فيه وقت فاضي'}">${d===S.today?'اليوم':dn(d,{weekday:'long'}).replace(/^ال/,'')}<i>${+d.slice(8)}</i></button>`}).join('');
-  $('times').innerHTML=l.length?[['الصبح',0,12],['العصر',12,17],['المساء',17,24]].map(([n,a,z])=>{const p=l.filter(x=>+x.t.slice(0,2)>=a&&+x.t.slice(0,2)<z);return p.length?`<h3>${n}</h3><div class="grid">${p.map(x=>`<button type="button" data-t="${x.t}" aria-pressed="${x.t===T}">${clock(x.t)}</button>`).join('')}</div>`:''}).join(''):'<p id="full">ما فيه وقت فاضي هذا اليوم. جرب يوم ثاني.</p>';
-  $('next').disabled=!T;$('next').textContent=T?`${MV?'غيّره إلى':'التالي'}: ${word(D)} ${clock(T)}`:'اختر الوقت';
-  $('sb').textContent=T?`${word(D)}، ${clock(T)}`:'';$('ss').textContent=[D&&dn(D,{day:'numeric',month:'long'}),S.durations.length>1&&DUR[M],who()&&'عند '+who()].filter(Boolean).join(' · ');
-  if(step===2&&!T){show(1);err('هذا الوقت راح قبل شوي. اختر وقت ثاني.')}
+  const L=list(),v=pick();SV=v.id;M=MV?MV.m:v.m;$('svpx').hidden=!!MV||L.length<2;
+  $('svp').innerHTML=L.map(x=>`<button type="button" data-s="${esc(x.id)}" aria-pressed="${x.id===v.id}">${esc(x.n)}</button>`).join('');
+  const gs=L.length>3?CATS.filter(c=>L.some(x=>c[1].test(x.n))):[];if(!gs.some(c=>c[0]===CAT))CAT='';$('cats').hidden=gs.length<2;if(gs.length<2)CAT='';
+  const cx=$('cats').scrollLeft;$('cats').innerHTML=[['الكل',''],...gs.map(c=>[c[0],c[0]])].map(([t,k])=>`<button type="button" data-g="${k}" aria-pressed="${k===CAT}">${t}</button>`).join('');$('cats').scrollLeft=cx;
+  const cr=CAT&&gs.find(c=>c[0]===CAT)[1];
+  $('svcs').innerHTML=L.filter(x=>!cr||cr.test(x.n)).map(x=>`<button type="button" data-s="${esc(x.id)}"><span><b>${esc(x.n)}</b>${x.old&&L.length>1?'':`<small>${DUR[x.m]}</small>`}${x.p>0?`<strong>${riyal(x.p)}</strong>`:''}</span><em>احجز</em></button>`).join('');
+  const open=d=>slots(d).filter(x=>!x.busy),days=[-1,0,1,2,3,4,5,6].map(n=>add(S.today,n)).filter(d=>d>=S.today||open(d).length).slice(0,7),full=d=>d>=S.today&&!MV&&slots(d).some(x=>x.busy==='محجوز')&&!open(d).length;if(!days.includes(D)){D=days.find(d=>open(d).length)||days.find(full)||days[0];T=''}
+  const l=open(D);if(!l.some(x=>x.t===T))T='';R=l.find(x=>x.t===T)?.r||D;
+  const nd=days.find(d=>open(d).length),near=nd&&{d:nd,...open(nd)[0]};
+  $('near').hidden=!near;if(near){$('near').innerHTML=`<small>أقرب موعد</small><b>${say2(near.r,near.t)}</b>`;$('near').onclick=()=>{D=near.d;T=near.t;WT='';err('');draw();show(1)}}
+  const wd=near?'':days.find(full);$('book').disabled=!near&&!wd;$('book').textContent=near?'احجز موعدك':wd?'قائمة الانتظار':'لا توجد مواعيد هذا الأسبوع';
+  $('days').innerHTML=days.map(d=>{const n=open(d).length;return `<button type="button" data-d="${d}" class="${n?'':'none'}" aria-pressed="${d===D}" aria-label="${dn(d,{weekday:'long',day:'numeric',month:'long'})}${n?'':'، لا يوجد وقت متاح'}">${d<=S.today?word(d):dn(d,{weekday:'long'}).replace(/^ال/,'')}<i>${+d.slice(8)}</i></button>`}).join('');
+  $('times').innerHTML=l.length?[['بعد منتصف الليل',0,300],['الصباح',300,720],['بعد الظهر',720,1020],['المساء',1020,1440],['بعد منتصف الليل',1440,2880]].map(([n,a,z])=>{const p=l.filter(x=>x.m>=a&&x.m<z);return p.length?`<h3>${n}</h3><div class="grid">${p.map(x=>`<button type="button" data-t="${x.t}" aria-pressed="${x.t===T}">${clock(x.t).slice(0,-2)}</button>`).join('')}</div>`:''}).join(''):full(D)?`<p id="full">امتلأ ${D===S.today?'اليوم':'يوم '+dn(D,{weekday:'long'})}. ${waiting(D)?'أنت في قائمة الانتظار.':'سجّل اسمك، ونخبرك إذا فرغ وقت.'}</p>${waiting(D)?'':'<button type="button" class="main" id="wjn">قائمة الانتظار</button>'}`:'<p id="full">لا يوجد وقت متاح هذا اليوم. جرّب يومًا آخر.</p>';
+  $('next').disabled=!T;$('next').textContent=T?`${MV?'تغيير إلى':'التالي'}: ${say2(R,T)}${!MV&&riyal(v.p)?'، '+riyal(v.p):''}`:'اختر الوقت';
+  $('sb').textContent=WT?`قائمة انتظار ${word(WT)}`:T?say2(R,T):'';$('go').textContent=WT?'سجّلني في القائمة':'تأكيد الحجز';$('ss').textContent=[D&&dn(D,{day:'numeric',month:'long'}),v.old?L.length>1&&DUR[M]:v.n,!v.old&&riyal(v.p),who()&&'عند '+who()].filter(Boolean).join('، ');
+  if(step===2&&!T&&!WT)again();
 }
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// The time he chose is gone: back to where times are chosen, with the reason.
+const again=()=>{const t='حُجز هذا الوقت قبل قليل. اختر وقتًا آخر.';show(1);err(t)};
 // step 0: the barber's page, 1: day and time, 2: name and number. The phone's back button walks the same steps.
 function show(n,push=true){const was=step;step=n;const on=n>0;
   if(on&&push&&!was)history.pushState({b:1},'');
-  if(!on&&MV){MV=null;T='';draw()}$('page').inert=on;document.documentElement.style.overflow=on?'hidden':'';
+  if(n<2&&WT){WT='';draw()}if(!on&&MV){MV=null;T='';draw()}$('page').inert=on;document.documentElement.style.overflow=on?'hidden':'';
   if(!on){for(const i of['sheet','veil'])$(i).classList.add('bye');setTimeout(()=>{if(!step)for(const i of['sheet','veil']){$(i).hidden=true;$(i).classList.remove('bye')}},240);($('done').hidden?$('book'):$('done')).focus({preventScroll:true});return}
   for(const i of['sheet','veil']){$(i).hidden=false;$(i).classList.remove('bye')}
-  $('s1').hidden=$('next').hidden=n!==1;$('s2').hidden=$('go').hidden=$('prev').hidden=n!==2;$('st').textContent=n===1?(MV?'اختر الوقت الجديد':'متى يناسبك؟'):'مين نحجز له؟';
+  $('s1').hidden=$('next').hidden=n!==1;$('s2').hidden=$('go').hidden=$('prev').hidden=n!==2;$('st').textContent=n===1?(MV?'اختر الوقت الجديد':'متى يناسبك؟'):WT?'باسم من؟':'باسم من الحجز؟';
   if(was!==n)$('st').focus({preventScroll:true});
 }
 const shut=()=>{if(step)history.back()};
-addEventListener('popstate',()=>{if(step===2){history.pushState({b:1},'');show(1,false)}else if(step===1)show(0,false)});
-$('book').onclick=()=>{err('');show(1)};$('next').onclick=()=>{err('');if(MV)move();else show(2)};$('prev').onclick=()=>{err('');show(1)};
+addEventListener('popstate',()=>{if(step===2){history.pushState({b:1},'');show(1,false)}else if(step)show(0,false)});
+$('book').onclick=()=>{err('');show(1)};$('cats').onclick=e=>{const b=e.target.closest('[data-g]');if(b){CAT=b.dataset.g;draw()}};$('svcs').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;SV=b.dataset.s;err('');draw();show(1)};$('next').onclick=()=>{err('');if(MV)move();else show(2)};$('prev').onclick=()=>{err('');show(1)};
 $('x').onclick=$('veil').onclick=()=>{if(step===2)step=1;shut()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&step)$('x').click()});
 const ME='ustavu-me';try{const m=JSON.parse(localStorage.getItem(ME));if(m){$('name').value=m.n;$('phone').value=m.p;$('forget').hidden=false}}catch{}
 $('forget').onclick=()=>{try{localStorage.removeItem(ME)}catch{}$('name').value=$('phone').value='';$('forget').hidden=true;$('name').focus()};
 let seen='';
-function look(){const k=JSON.stringify([S.barber,S.name,S.bio,S.logo,S.cover,S.gallery,S.accent,S.theme,S.insta,S.map]);if(k===seen)return;seen=k;
-  const img=p=>URL_+'/storage/v1/object/public/shop/'+encodeURI(p),lum=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
-  const light=S.theme==='light',bg=light?.9:.005;let ac=/^#[0-9a-f]{6}$/.test(S.accent)?S.accent:'#ffffff';if((Math.max(lum(ac),bg)+.05)/(Math.min(lum(ac),bg)+.05)<1.6)ac=light?'#111111':'#ffffff';
-  document.body.classList.toggle('light',light);document.body.style.setProperty('--ac',ac);document.body.style.setProperty('--on',lum(ac)>.3?'#000':'#fff');
-  // the same color, moved toward the ink until words in it are easy to read
-  let tx=ac;for(let k=0;k<20&&(Math.max(lum(tx),bg)+.05)/(Math.min(lum(tx),bg)+.05)<5;k++)tx='#'+[1,3,5].map(i=>Math.round(parseInt(tx.slice(i,i+2),16)+((light?0:255)-parseInt(tx.slice(i,i+2),16))*.12).toString(16).padStart(2,'0')).join('');document.body.style.setProperty('--tx',tx);document.querySelector('meta[name=theme-color]').content=light?'#f6f4f0':'#0c0f13';
-  // With a photo it fills the top. Without one the logo, or the first letter of his name, takes its place.
-  const face=S.cover;$('cover').hidden=!face;$('mono').hidden=!!face;$('hero').classList.toggle('pic',!!face);if(face)$('cover').src=img(face);
-  $('logo').hidden=!S.logo;$('ini').hidden=!!S.logo;$('badge').hidden=!(face&&S.logo);if(S.logo)$('logo').src=$('badge').src=img(S.logo);
-  const n=who();$('ini').textContent=[...n.replace(/^ال(?=..)/,'')][0]||'U';
-  $('shop').textContent=n||'احجز موعدك';$('at').textContent=S.name;$('at').hidden=!(S.barber&&S.name);$('bio').textContent=S.bio;$('bio').hidden=!S.bio;
-  const IC={map:'<path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>',insta:'<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.600"/><path d="M16.500 7.500h.010"/>'};
-  $('links').replaceChildren(...[[S.map,'الموقع','map'],[S.insta&&'https://instagram.com/'+S.insta,'انستقرام','insta']].filter(x=>x[0]).map(([h,t,k])=>{const a=document.createElement('a');a.href=h;a.target='_blank';a.rel='noopener';a.className='rnd';a.setAttribute('aria-label',t);a.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;return a}));$('links').hidden=!S.map&&!S.insta;
-  $('gal').replaceChildren(...S.gallery.map((p,k)=>{const x=document.createElement('button'),i=new Image();x.type='button';x.setAttribute('aria-label',`كبّر الصورة ${k+1}`);i.src=img(p);i.alt='';i.loading='lazy';x.append(i);x.onclick=()=>{$('strip').replaceChildren(...S.gallery.map(g=>{const f=new Image();f.src=img(g);f.alt='';return f}));$('view').showModal();$('strip').children[k].scrollIntoView({inline:'center',behavior:'instant'})};return x}));$('gal').hidden=!S.gallery.length;$('head').hidden=false}
+const KEYS=['bio','svc','shop','work','place','insta'],TABS={bio:'نبذة',svc:'الخدمات',shop:'المحل',work:'أعمالي',place:'الموقع',insta:'إنستغرام'};
+const okPic=p=>typeof p==='string'&&/^[0-9a-f-]{36}\/[a-z0-9]{6,40}\.jpg$/.test(p),img=p=>URL_+'/storage/v1/object/public/shop/'+p;
+const hr=h=>h%24===0?'12 منتصف الليل':(h%12||12)+(h<12?' صباحًا':h===12?' ظهرًا':' مساءً');
+const hr2=m=>{m%=1440;const h=Math.floor(m/60);return m%60?`${h%12||12}:${pad(m%60)} ${h<12?'صباحًا':h===12?'ظهرًا':'مساءً'}`:hr(h)};
+// What the page is made of, with a safe answer for anything he has not filled in yet.
+function site(){const x=S.site&&typeof S.site==='object'?S.site:{},off=Array.isArray(x.off)?x.off:[],ord=(Array.isArray(x.order)?x.order:[]).filter((k,i,a)=>KEYS.includes(k)&&a.indexOf(k)===i);
+  let shop=(Array.isArray(x.shop)?x.shop:[]).filter(okPic);if(!shop.length&&!Array.isArray(x.shop)&&okPic(S.cover))shop=[S.cover];
+  const face=okPic(x.face)?x.face:'',top=x.top==='shop'||x.top==='me'&&face?x.top:'both';
+  return{top,face,shop,off:k=>off.includes(k),order:[...ord,...KEYS.filter(k=>!ord.includes(k))],look:['dark','cream'].includes(x.look)?x.look:'white',area:typeof x.area==='string'?x.area.trim():''}}
+// Shown in place of the big photo until he adds his own.
+const ROOM=()=>{let o='<svg viewBox="0 0 393 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="rw" x2="0" y2="1"><stop stop-color="#c3c7c6"/><stop offset="1" stop-color="#dfe1e0"/></linearGradient><filter id="rg" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter></defs><path fill="url(#rw)" d="M0 0h393v330H0z"/><path d="M0 231h393v99H0z" fill="#eef0ef"/><path d="M0 23h393" stroke="#2a2d2c" stroke-width="3"/>';
+  for(const x of[78.6,200.4,322.3])o+=`<rect x="${x-29.5}" y="56" width="59" height="132" rx="4" fill="#fff" stroke="#fff" stroke-width="9" filter="url(#rg)"/><rect x="${x-29.5}" y="56" width="59" height="132" rx="4" fill="#98a19d" stroke="#fff" stroke-width="4"/><path d="M${x-5} 23v9h10v-9z" fill="#2a2d2c"/><rect x="${x-38}" y="198" width="77" height="7" rx="2" fill="#3b4a44"/><ellipse cx="${x}" cy="297" rx="32" ry="6" fill="#0002"/><g color="#181b1a" transform="translate(${x-28} 191) scale(.187)"><rect x="62" y="20" width="96" height="62" rx="26" fill="currentColor"/><path fill="currentColor" d="M56 126a24 24 0 0 1 24-24H140a24 24 0 0 1 24 24V226a30 30 0 0 0 30 30H240a18 18 0 0 0 18-18V206a22 22 0 0 1 22-22H334a22 22 0 0 1 22 22V262C356 322 318 352 258 352H150C92 352 56 318 56 262Z"/><path fill="currentColor" d="M172 370H240V402H300a22 22 0 0 1 22 22V436H90V424a22 22 0 0 1 22-22H172Z"/></g>`;return o+'</svg>'};
+const shots=(l,k)=>{$('strip').replaceChildren(...l.map(g=>{const f=new Image();f.src=img(g);f.alt='';return f}));$('view').showModal();$('strip').children[k].scrollIntoView({inline:'center',behavior:'instant'})};
+const pics=(l,w)=>l.map((p,k)=>{const x=document.createElement('button'),i=new Image();x.type='button';x.setAttribute('aria-label',`كبّر ${w} ${k+1}`);if(k)i.loading='lazy';i.src=img(p);i.alt='';x.append(i);x.onclick=()=>shots(l,k);return x});
+function status(){const m=mins(S.now),y=add(S.today,-1),cov=(d,a,z)=>{let p=a;for(const x of shutOf(d).sort((p,q)=>p.a-q.a))if(x.a<=p&&x.z>p)p=x.z;return p>=z},hm=x=>hr2(x);
+  for(const[d,n]of[[S.today,m],[y,m+1440]])for(const[a,z]of per(dow(d)))if(n>=a&&n<z&&!cov(d,a,z)){if(shutOf(d).some(b=>b.a<=n&&b.z>n))return[0,'مغلق الآن',''];return[1,'مفتوح',z-a>=1440?'على مدار الساعة':`حتى ${hm(z)}`]}
+  for(let i=0;i<7;i++){const d=add(S.today,i),x=per(dow(d)).find(([a,z])=>(i||a>m)&&!cov(d,a,z));if(x)return[0,'مغلق الآن',`يفتح ${i?word(d)+' ':''}${hm(x[0])}`]}return[0,'مغلق الآن','']}
+// Days in a row with the same hours share one line. The week starts on Saturday.
+function hours(){const N=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],g=[];for(const d of[6,0,1,2,3,4,5]){const o=JSON.stringify(per(d)),l=g[g.length-1];if(l&&l.o===o)l.d.push(d);else g.push({o,d:[d]})}
+  return g.map(x=>{const p=JSON.parse(x.o);return `<div class="hh"><span>${x.d.length===7?'كل أيام الأسبوع':x.d.length>2?N[x.d[0]]+' إلى '+N[x.d.at(-1)]:x.d.map(d=>N[d]).join(' و')}</span><b>${!p.length?'إجازة':p[0][1]-p[0][0]>=1440?'على مدار الساعة':p.map(q=>hr2(q[0])+' إلى '+hr2(q[1])).join('<br>')}</b></div>`}).join('')}
+function look(){const st=status();$('open').className=st[0]?'':'shut';$('open').innerHTML=`<b>${st[1]}</b> ${st[2]}`;
+  const k=JSON.stringify([S.barber,S.name,S.bio,S.cover,S.gallery,S.insta,S.map,S.site,S.off,S.open,S.close,S.hours]);if(k===seen)return;seen=k;
+  const X=site(),n=who(),me=X.top==='me',hp=me?[X.face]:X.off('shop')?X.shop.slice(0,1):X.shop;
+  document.body.dataset.look=X.look;document.documentElement.style.background=getComputedStyle(document.body).getPropertyValue('--bg');document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.body).getPropertyValue('--bg').trim();document.body.classList.toggle('me',me);
+  $('reel').replaceChildren(...pics(hp,'الصورة'));if(!hp.length)$('reel').innerHTML=ROOM();$('cnt').hidden=hp.length<2;$('cnt').textContent=`1 من ${hp.length}`;$('reel').onscroll=()=>{$('cnt').textContent=`${Math.round(Math.abs($('reel').scrollLeft)/$('reel').clientWidth)+1} من ${hp.length}`};
+  $('av').hidden=X.top!=='both'||!X.face&&!n;$('face').hidden=!X.face;$('ini').hidden=!!X.face;if(X.face)$('face').src=img(X.face);$('ini').textContent=[...n.replace(/^ال(?=..)/,'')][0]||'U';
+  $('tav').hidden=!X.face||X.top==='shop';if(X.face)$('tav').src=img(X.face);
+  $('shop').classList.toggle('long',n.length>15);$('shop').textContent=$('tn').textContent=n||'احجز موعدك';$('at').textContent=S.name;$('at').hidden=!(S.barber&&S.name);if(n)document.title=n+' | احجز موعدك';
+  const link=(e,h)=>{if(h)e.href=h;else e.removeAttribute('href')},place=!X.off('place');
+  $('area').hidden=!place||!X.area&&!S.map;link($('area'),S.map);$('area').querySelector('span').textContent=X.area||'موقع المحل';$('area').querySelector('.ar').style.display=S.map?'':'none';
+  $('bio').textContent=S.bio;$('mapb').hidden=!S.map;link($('mapb'),S.map);$('hours').innerHTML=hours();link($('ig'),S.insta&&'https://instagram.com/'+S.insta);$('ig').querySelector('bdi').textContent='@'+S.insta;
+  const g=(S.gallery||[]).filter(okPic);$('gal').className='wk n'+g.length;$('gal').replaceChildren(...pics(g,'الصورة'));$('shopp').replaceChildren(...pics(X.shop,'صورة المحل'));
+  const has={bio:S.bio,svc:1,shop:me&&X.shop.length,work:g.length,place:1,insta:S.insta},on=X.order.filter(k=>has[k]&&!X.off(k));
+  for(const k of X.order){const e=document.querySelector(`#secs [data-k=${k}]`);$('secs').append(e);e.hidden=!on.includes(k)}
+  $('tl').innerHTML=[['','الصور'],...on.map(k=>[k,TABS[k]])].map(([k,t])=>`<button type="button" data-t="${k}">${t}</button>`).join('');
+  $('head').hidden=false;$('bio').classList.add('cl');$('mor').hidden=$('bio').scrollHeight<=$('bio').clientHeight+4;spy()}
+$('mor').onclick=()=>{$('bio').classList.remove('cl');$('mor').hidden=true};
+let spot=null;
+function spy(){const off=$('head').hidden||$('shop').getBoundingClientRect().bottom>0;$('tabs').classList.toggle('off',off);if(off){spot=null;return}
+  const l=[...document.querySelectorAll('#secs>section:not([hidden])')],end=innerHeight+scrollY>=document.documentElement.scrollHeight-4,c=end?l.at(-1):l.findLast(e=>e.getBoundingClientRect().top<150),k=c?.dataset.k||'';if(k===spot)return;spot=k;
+  for(const b of $('tl').children){const y=b.dataset.t===k;y?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current');if(y)$('tl').scrollTo({left:b.offsetLeft-$('tl').clientWidth/2+b.offsetWidth/2,behavior:'smooth'})}}
+addEventListener('scroll',spy,{passive:true});
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth';
+$('tl').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(!b.dataset.t)return scrollTo({top:0,behavior:calm});document.querySelector(`#secs [data-k=${b.dataset.t}]`).scrollIntoView({behavior:calm})};
+$('share').onclick=$('tshare').onclick=async()=>{if(EDIT)return;const url=location.origin+'/'+slug;try{if(navigator.share)await navigator.share({title:who()||'احجز موعدك',url});else{await navigator.clipboard.writeText(url);say('تم نسخ رابط الصفحة')}}catch{}};
 $('vx').onclick=()=>$('view').close();
-async function load(force){const q=/^q\/([a-z0-9]{8})$/.exec(slug);if(q){const s=await rpc('shop_by_code',{p_code:q[1]});if(!s)throw Error('none');slug=s}S=await rpc('shop_info',{p_slug:slug});if(!S)throw Error('none');if(!$('done').hidden&&!force)return;look();draw();$('head').hidden=!$('done').hidden;$('wait').hidden=true;$('card').classList.toggle('many',S.gallery.length>0||mine.length>0);await loadMine().catch(()=>{})}
+async function load(force){const q=/^q\/([a-z0-9]{8})$/.exec(slug);if(q){const s=await rpc('shop_by_code',{p_code:q[1]});if(!s)throw Error('none');slug=s}S=await rpc('shop_info',{p_slug:slug});if(!S)throw Error('none');if(!$('done').hidden&&!force)return;look();draw();$('head').hidden=!$('done').hidden;spy();$('wait').hidden=true;await openCard();wallet();await loadMine().catch(()=>{})}
+// The days he waits for, kept on this phone
+const QK='ustavu-wait';let qs=[];try{qs=(JSON.parse(localStorage.getItem(QK))||[]).filter(q=>q&&q.s&&q.d)}catch{}
+const keepQ=()=>{try{localStorage.setItem(QK,JSON.stringify(qs.slice(-20)))}catch{}},waiting=d=>qs.some(q=>q.s===slug&&q.d===d);
 // Each booking has a secret key, kept on this phone. Only the key can cancel or move it, not the phone number.
 const MY='ustavu-my',HRS={1:'ساعة',2:'ساعتين',24:'يوم'};let keys=[],mine=[],hush;
 try{keys=(JSON.parse(localStorage.getItem(MY))||[]).filter(k=>typeof k==='string')}catch{}
 const keep=()=>{try{localStorage.setItem(MY,JSON.stringify(keys))}catch{}},hrs=()=>HRS[S.cancel]||HRS[2];
 {const u=new URL(location.href),k=u.searchParams.get('m');if(k!==null){if(/^[0-9a-f-]{36}$/i.test(k)&&!keys.includes(k)){keys.push(k);keep()}u.searchParams.delete('m');history.replaceState(null,'',u)}}
+// The Wallet card. This phone makes the card's key once for each barber, and only that key opens the card's booking.
+const CK='ustavu-card',IPH=/iPhone/.test(navigator.userAgent);let cards={},fromCard='',asked=false,onPhone=false;try{cards=JSON.parse(localStorage.getItem(CK))||{}}catch{}
+const keepCards=()=>{try{localStorage.setItem(CK,JSON.stringify(cards))}catch{}},isId=k=>/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(k||'');
+{const u=new URL(location.href),c=(u.searchParams.get('c')||'').toLowerCase();if(u.searchParams.has('c')){if(isId(c))fromCard=c;u.searchParams.delete('c');history.replaceState(null,'',u)}}
+async function openCard(){if(asked)return;asked=true;if(fromCard){cards[slug]=fromCard;keepCards()}const c=cards[slug];if(!isId(c))return;try{const[k,on]=await Promise.all([rpc('card_open',{p_card:c}),rpc('card_on',{p_card:c})]);onPhone=on===true;if(k&&!keys.includes(k)){keys.push(k);keep()}}catch{asked=false}}
+const newId=()=>crypto.randomUUID?.()||[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('').replace(/^(.{8})(.{4})(.{4})(.{4})/,'$1-$2-$3-$4-');
+let fresh_='';const walLink=()=>{const c=cards[slug]||(fresh_||=newId());return URL_+'/functions/v1/pass/new?'+new URLSearchParams({s:slug,c,o:location.origin,...(tk?{k:tk}:{})})};
+function wallet(){for(const a of document.querySelectorAll('[data-wal]')){a.hidden=!IPH||EDIT||a.id!=='wal'&&onPhone||a.id==='wal'&&!$('walp').hidden;a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.500h5a4 4 0 0 0 8 0h5"/></svg>'+(a.id==='wal'?'أضف موعدك إلى Wallet':'أضف البطاقة إلى Wallet');if(!a.hidden)a.href=walLink()}
+  $('ics').classList.toggle('sec',!$('wal').hidden)}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-wal]');if(!a||EDIT)return;a.href=walLink();if(!cards[slug]){cards[slug]=fresh_;keepCards()}});
 const say=t=>{$('say').textContent=t;$('say').hidden=false;clearTimeout(hush);hush=setTimeout(()=>$('say').hidden=true,6000)};
 async function loadMine(){if(keys.length){keys=keys.slice(-10);const l=await rpc('my_bookings',{p_keys:keys});keys=l.map(x=>x.key);keep();mine=l.filter(x=>x.slug===slug)}else mine=[];
-  $('mine').innerHTML=mine.map(x=>{const w=`${word(x.d)}، ${clock(x.t)}`;return x.off?`<div class="mine"><small>المحل ألغى موعدك</small><b>${w}</b><p>اختر وقت ثاني يناسبك من تحت.</p></div>`:`<div class="mine"><small>موعدك</small><b>${w}</b>${x.can?`<div class="two"><button type="button" data-mv="${x.key}">غيّر الوقت</button><button type="button" class="no" data-no="${x.key}">ألغِه</button></div>`:`<p>باقي أقل من ${hrs()}. إذا ما تقدر تجي، كلم المحل.</p>`}</div>`}).join('');
-  $('card').classList.toggle('many',S.gallery.length>0||mine.length>0);
-  if(tk){const x=mine.find(x=>x.key===tk);$('tact').hidden=!x?.can;$('rule').textContent=x?.can?`تقدر تلغي أو تغير الوقت من هذا الجوال، قبل الموعد ب${hrs()} على الأقل.`:'إذا ما تقدر تجي، كلم المحل.'}}
-function ticket(t,b){tk=b.key;$('tt').textContent=t;$('what').textContent=dn(b.d,{weekday:'long',day:'numeric',month:'long'});$('when').textContent=clock(b.t);$('with').textContent=[S.barber,S.name].filter(Boolean).join('، ')||'المحل';$('hi').textContent=b.name?`ننتظرك يا ${b.name}`:'ننتظرك';
+  for(const x of mine)if(x.d)qs=qs.filter(q=>!(q.s===slug&&q.d===x.d&&!x.off));qs=qs.filter(q=>q.d>=S.today);keepQ();
+  $('mine').innerHTML=qs.filter(q=>q.s===slug).map(q=>`<div class="mine"><small>أنت في قائمة الانتظار</small><b>${q.d===S.today?'اليوم':dn(q.d,{weekday:'long',day:'numeric',month:'long'})}</b><p>${onPhone?'إذا فرغ وقت، يصلك تنبيه على بطاقتك.':IPH?'أضف البطاقة ليصلك تنبيه إذا فرغ وقت.':'إذا فرغ وقت، يتصل بك المحل.'}</p>${IPH&&!onPhone?'<div class="two"><a class="wbt" data-wal></a></div>':''}</div>`).join('')+mine.map(x=>{const w=say2(x.d,x.t);return x.off?`<div class="mine"><small>ألغى المحل موعدك</small><b>${w}</b><p>اختر وقتًا آخر يناسبك من الأسفل.</p></div>`:`<div class="mine"><small>موعدك${x.svc?'، '+esc(x.svc):''}</small><b>${w}</b>${x.can?`<div class="two"><button type="button" data-mv="${x.key}">تغيير الوقت</button><button type="button" class="no" data-no="${x.key}">إلغاء</button></div>`:`<p>بقي أقل من ${hrs()}. إذا لم تستطع الحضور، اتصل بالمحل.</p>`}${x.lc?x.late?`<p class="ltd">أخبرنا المحل أنك ستتأخر ${x.late} دقيقة.${x.late<30?` <button type="button" data-late="${x.key}">سأتأخر أكثر</button>`:''}</p>`:`<button type="button" class="lt" data-late="${x.key}">سأتأخر قليلًا</button>`:''}</div>`}).join('');wallet();
+  
+  if(tk){const x=mine.find(x=>x.key===tk);$('tact').hidden=!x?.can;$('rule').textContent=x?.can?`يمكنك إلغاء الموعد أو تغيير وقته من هذا الجوال، قبل الموعد ب${hrs()} على الأقل.`:'إذا لم تستطع الحضور، اتصل بالمحل.'}}
+function ticket(t,b){tk=b.key;$('tt').textContent=t;$('what').textContent=dn(b.d,{weekday:'long',day:'numeric',month:'long'});$('when').textContent=clock(b.t)+(biz(b.d,b.t)[1]>=1440?'، بعد منتصف الليل':'');$('with').textContent=[S.barber,S.name].filter(Boolean).join('، ')||'المحل';$('svw').hidden=!b.svc;$('svt').textContent=[b.svc,riyal(b.p)].filter(Boolean).join('، ');$('hi').textContent=b.name?`ننتظرك يا ${b.name}`:'ننتظرك';
   $('tact').hidden=true;$('rule').textContent='';$('go2').hidden=!S.map;if(S.map)$('go2').href=S.map;$('ics').href='/api/ics?'+new URLSearchParams({s:slug,d:b.d,t:b.t,m:b.m});
-  $('head').hidden=true;$('done').hidden=false;if(step){step=1;shut()}scrollTo(0,0);const k=document.querySelector('.tk'),fit=()=>k.style.setProperty('--y',document.querySelector('.t1').offsetHeight+'px');fit();document.fonts?.ready.then(fit);setTimeout(()=>$('done').focus({preventScroll:true}),300);
-  loadMine().catch(()=>{$('rule').textContent='إذا ما تقدر تجي، كلم المحل.'})}
-const home=()=>{tk=null;$('done').hidden=true;$('head').hidden=false;scrollTo(0,0)};
+  $('head').hidden=true;$('done').hidden=false;spy();if(step){step=1;shut()}scrollTo(0,0);const k=document.querySelector('.tk'),fit=()=>k.style.setProperty('--y',document.querySelector('.t1').offsetHeight+'px');fit();document.fonts?.ready.then(fit);setTimeout(()=>$('done').focus({preventScroll:true}),300);
+  loadMine().catch(()=>{$('rule').textContent='إذا لم تستطع الحضور، اتصل بالمحل.'});
+  $('walp').hidden=true;wallet();const c=cards[slug];if(isId(c))rpc('link_card',{p_card:c,p_key:b.key}).then(ok=>{if(ok&&fromCard&&tk===b.key){$('walp').hidden=false;wallet()}}).catch(()=>{})}
+$('more').onclick=()=>{home();load().catch(()=>{})};
+const home=()=>{tk=null;$('walp').hidden=true;setTimeout(wallet);$('done').hidden=true;$('head').hidden=false;scrollTo(0,0)};
 $('page').addEventListener('click',async e=>{const m=e.target.closest('[data-mv]'),n=e.target.closest('[data-no]');if(!m&&!n)return;const x=mine.find(x=>x.key===(m?m.dataset.mv:n.dataset.no||'')||x.key===tk&&!(m||n).dataset[m?'mv':'no']);if(!x)return;
   if(n){$('at2').textContent=`${dn(x.d,{weekday:'long',day:'numeric',month:'long'})}، ${clock(x.t)}`;$('yes').onclick=()=>drop(x);$('ask').showModal();return}
-  m.disabled=true;try{await load(true);MV=x;D=x.d;T='';err('');draw();show(1)}catch{say('ما قدرنا نجيب الأوقات. شيك على النت وجرب مرة ثانية.')}finally{m.disabled=false}});
+  m.disabled=true;try{await load(true);MV=x;D=biz(x.d,x.t)[0];T='';err('');draw();show(1)}catch{say('تعذّر تحميل الأوقات. تحقق من الإنترنت وحاول مرة أخرى.')}finally{m.disabled=false}});
 $('keep').onclick=()=>$('ask').close();
-async function drop(x){$('yes').disabled=true;try{const r=await rpc('cancel_booking',{p_key:x.key});$('ask').close();if(r==='late')say(`ما ينلغي قبل الموعد بأقل من ${hrs()}. كلم المحل.`);else{home();say(r==='ok'?'انلغى موعدك. نشوفك وقت ثاني.':'هذا الموعد ملغي من قبل.')}await load(true)}
-  catch{$('ask').close();say('ما قدرنا نتأكد من الإلغاء. شيك على النت وجرب مرة ثانية.')}finally{$('yes').disabled=false}}
-async function move(){const x=MV,d=D,t=T;$('next').disabled=true;try{const r=await rpc('move_booking',{p_key:x.key,p_day:d,p_time:t});
-    if(r==='ok')return ticket('تغير موعدك',{...x,d,t});
-    if(r==='taken'||r==='bad_time'){await load(true);return err('هذا الوقت راح قبل شوي. اختر وقت ثاني.')}
-    shut();say({late:`ما يتغير قبل الموعد بأقل من ${hrs()}. كلم المحل.`,too_many:'غيرت الموعد أكثر من مرة. كلم المحل.'}[r]||'هذا الموعد ملغي من قبل.');await load(true)
-  }catch{err('ما قدرنا نغير الموعد. شيك على النت وجرب مرة ثانية.')}finally{$('next').disabled=!T}}
-$('f').addEventListener('click',e=>{const b=e.target.closest('[data-d],[data-t],[data-m]');if(!b)return;if(b.dataset.m){M=+b.dataset.m;err('');return draw()}if(b.dataset.d){D=b.dataset.d;T=''}else T=b.dataset.t;err('');draw()});
+$('mine').addEventListener('click',e=>{const b=e.target.closest('[data-late]');if(!b)return;const x=mine.find(x=>x.key===b.dataset.late);if(!x)return;$('lts').innerHTML=[5,10,15,20,30].filter(n=>n>(x.late||0)).map(n=>`<button type="button" data-n="${n}">${n} ${n<11?'دقائق':'دقيقة'}</button>`).join('');$('lts').dataset.k=x.key;$('late').showModal()});
+$('ltx').onclick=()=>$('late').close();
+$('lts').onclick=async e=>{const b=e.target.closest('[data-n]');if(!b)return;for(const q of $('lts').children)q.disabled=true;try{const r=await rpc('late_booking',{p_key:$('lts').dataset.k,p_min:+b.dataset.n});$('late').close();say(r==='ok'?'أخبرنا المحل. نراك قريبًا.':'تعذّر إبلاغ المحل. اتصل به.');await loadMine()}catch{$('late').close();say('لم يصل إلى المحل. تحقق من الإنترنت أو اتصل به.')}};
+async function drop(x){$('yes').disabled=true;try{const r=await rpc('cancel_booking',{p_key:x.key});$('ask').close();if(r==='late')say(`لا يمكن الإلغاء قبل الموعد بأقل من ${hrs()}. اتصل بالمحل.`);else{home();say(r==='ok'?'تم إلغاء موعدك. نراك في وقت آخر.':'هذا الموعد ملغى مسبقًا.')}await load(true)}
+  catch{$('ask').close();say('تعذّر التأكد من الإلغاء. تحقق من الإنترنت وحاول مرة أخرى.')}finally{$('yes').disabled=false}}
+async function move(){const x=MV,d=R,t=T;$('next').disabled=true;try{const r=await rpc('move_booking',{p_key:x.key,p_day:d,p_time:t});
+    if(r==='ok')return ticket('تم تغيير موعدك',{...x,d,t});
+    if(r==='taken'||r==='bad_time'){await load(true);return err('حُجز هذا الوقت قبل قليل. اختر وقتًا آخر.')}
+    shut();say({late:`لا يمكن التغيير قبل الموعد بأقل من ${hrs()}. اتصل بالمحل.`,too_many:'غيّرت الموعد أكثر من مرة. اتصل بالمحل.'}[r]||'هذا الموعد ملغى مسبقًا.');await load(true)
+  }catch{err('تعذّر تغيير الموعد. تحقق من الإنترنت وحاول مرة أخرى.')}finally{$('next').disabled=!T}}
+$('slot').addEventListener('click',e=>{if(e.target.closest('#wjn')){WT=D;T='';err('');draw();return show(2)}const b=e.target.closest('[data-d],[data-t]');if(!b)return;if(b.dataset.d){D=b.dataset.d;T=''}else T=b.dataset.t;err('');draw()});
+$('svp').onclick=e=>{const b=e.target.closest('[data-s]');if(b){const x=$('svp').scrollLeft;SV=b.dataset.s;err('');draw();$('svp').scrollLeft=x}};
+async function join(n,p){const d=WT,v=pick(),c=cards[slug]||(fresh_||=newId());err('');$('go').disabled=true;try{const r=await rpc('wait_join',{p_slug:slug,p_name:n,p_phone:p,p_day:d,p_service:v.old?'':v.n,p_card:c});
+  if(r!=='ok')return err({too_many:'أنت في قائمة الانتظار لثلاثة أيام. هذا هو الحد.',busy:'يوجد ضغط الآن. حاول بعد قليل.',blocked:'لا يمكن التسجيل من هنا. اتصل بالمحل.'}[r]||'لم يتم التسجيل. تأكد من بياناتك وحاول مرة أخرى.');
+  try{localStorage.setItem(ME,JSON.stringify({n,p:'0'+p.slice(3)}))}catch{}if(!cards[slug]){cards[slug]=c;keepCards()}if(!waiting(d))qs.push({s:slug,d});keepQ();WT='';step=1;shut();await loadMine().catch(()=>{});draw();scrollTo({top:0,behavior:calm});say('سجّلناك في قائمة الانتظار.')
+  }catch{err('لم يتم التسجيل. تحقق من الإنترنت وحاول مرة أخرى.')}finally{$('go').disabled=false}}
 $('f').onsubmit=async e=>{e.preventDefault();
   let p=$('phone').value.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/\D/g,'').replace(/^00/,'').replace(/^0?5/,'9665');const n=$('name').value.trim();
-  if(!T||step!==2)return;if(!n)return err('اكتب اسمك');if(!/^9665\d{8}$/.test(p))return err('الرقم مو صحيح. اكتبه كذا: 05 وبعدها 8 أرقام');
-  err('');$('go').disabled=true;
-  try{const{r,key}=await rpc('book_key',{p_slug:slug,p_name:n,p_phone:p,p_day:D,p_time:T,p_mins:M});
-    if(r==='ok'){try{localStorage.setItem(ME,JSON.stringify({n,p:'0'+p.slice(3)}))}catch{}if(key){keys.push(key);keep()}ticket('تم الحجز',{key,d:D,t:T,m:M,name:n});return}
-    if(r==='taken'||r==='bad_time'){await load();show(1);err('هذا الوقت راح قبل شوي. اختر وقت ثاني.')}
-    else err({too_many:'عندك حجزين بهذا الرقم. كلم المحل إذا تبغى زيادة.',busy:'فيه ضغط على الحجوزات الآن. جرب بعد شوي.'}[r]||'ما انحجز الموعد. تأكد من بياناتك وجرب مرة ثانية.');
-  }catch{err('ما قدرنا نتأكد من الحجز. شيك على النت وجرب مرة ثانية.')}finally{$('go').disabled=false}};
-load().catch(e=>{$('wait').hidden=false;$('wait').textContent=e.message==='none'?'هذا الباركود أو الرابط مو صحيح. اسأل المحل.':'ما قدرنا نفتح المواعيد. شيك على النت وحدّث الصفحة.'});
-setInterval(()=>{if(!document.hidden&&S&&$('done').hidden)load().catch(()=>{})},30000);
+  if(!T&&!WT||step!==2)return;if(!n)return err('اكتب اسمك');if(!/^9665\d{8}$/.test(p))return err('الرقم غير صحيح. اكتبه هكذا: 05 ثم 8 أرقام');
+  if(WT)return join(n,p);
+  err('');$('go').disabled=true;const v=pick(),who_={p_slug:slug,p_name:n,p_phone:p,p_day:R,p_time:T};
+  try{const{r,key}=await(v.old?rpc('book_key',{...who_,p_mins:M}):rpc('book_service',{...who_,p_service:v.id}));
+    if(r==='ok'){try{localStorage.setItem(ME,JSON.stringify({n,p:'0'+p.slice(3)}))}catch{}if(key){keys.push(key);keep()}ticket('تم الحجز',{key,d:R,t:T,m:M,name:n,...(v.old?{}:{svc:v.n,p:v.p})});return}
+    if(r==='taken'||r==='bad_time'){T='';await load();if(step===2)again()}
+    else if(r==='no_service'){T='';await load();if(step){step=1;shut()}say('غيّر الحلاق خدماته قبل قليل. اختر من جديد.')}
+    else err({too_many:'لديك حجزان بهذا الرقم. اتصل بالمحل إذا أردت المزيد.',busy:'يوجد ضغط على الحجوزات الآن. حاول بعد قليل.',blocked:'لا يمكن الحجز من هنا. اتصل بالمحل.'}[r]||'لم يتم الحجز. تأكد من بياناتك وحاول مرة أخرى.');
+  }catch{err('تعذّر التأكد من الحجز. تحقق من الإنترنت وحاول مرة أخرى.')}finally{$('go').disabled=false}};
+// Inside the app this page is only a preview: paint() draws it, and nothing here loads, saves or books.
+// An iPhone can bring an old copy of the app back from its memory. That copy cannot drive this page, so it is swapped for the new one.
+if(EDIT&&parent!==self&&!parent.document.getElementById('ctl'))parent.fetch('/',{cache:'reload'}).catch(()=>{}).finally(()=>parent.location.replace('/?new='+Date.now()+'#link'));
+else if(EDIT){document.addEventListener('click',e=>{const t=e.target.closest('#tl button,#cats button,#mor,#reel button,#gal button,#shopp button,#vx');if(t)return;e.preventDefault();e.stopPropagation()},true);
+  window.paint=s=>{S=s;seen='';look();draw();$('wait').hidden=true};parent.ustavuReady?.()}
+else load().catch(e=>{$('wait').hidden=false;$('wait').textContent=e.message==='none'?'هذا الباركود أو الرابط غير صحيح. اسأل المحل.':'تعذّر فتح المواعيد. تحقق من الإنترنت وحدّث الصفحة.'});
+document.addEventListener('visibilitychange',()=>{const c=cards[slug];if(!document.hidden&&!EDIT&&IPH&&isId(c)&&!onPhone)rpc('card_on',{p_card:c}).then(on=>{onPhone=on===true;wallet()}).catch(()=>{})});
+if(!EDIT)setInterval(()=>{if(!document.hidden&&S&&$('done').hidden)load().catch(()=>{})},30000);
 }
 </script>
 </body>
