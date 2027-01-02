@@ -107,7 +107,7 @@ if(location.hash)i.remove();else{const t0=performance.now(),min=seen?0:1800;if(!
 <label>اسم المحل (اختياري)<input id="oname" maxlength="40" placeholder="مثال: صالون الأناقة" autocomplete="off"></label></div>
 <div id="s2"><h1>متى تستقبل زبائنك؟</h1><p class="note" style="margin-bottom:20px">لن يرى الزبون إلا هذه الأوقات.</p>
 <div class="two"><label>يفتح<select id="ofrom"></select></label><label>يغلق<select id="oto"></select></label></div>
-<label>كم تستغرق الحلاقة؟<select id="omins"></select></label></div>
+<label>كل كم تستقبل زبونًا؟<select id="omins"></select></label></div>
 <div id="s3"><h1>حسابك جاهز</h1><p class="note" style="margin-bottom:20px">بقي أن تطبع الباركود وتضعه على طاولة الحلاقة. يصوّره الزبون ويحجز بنفسه.</p></div>
 <p class="err" id="oerr" role="alert" hidden></p>
 <button class="main" id="onext" style="width:100%;margin-top:8px"></button>
@@ -410,7 +410,7 @@ textarea{padding:14px 18px;min-height:130px;resize:vertical}
 <div id="slist"><div class="ctop"><button class="rnd" data-mine aria-label="إغلاق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><h1>خدماتي</h1><p class="note" style="font-size:15px">يختار منها الزبون عند الحجز.</p><div id="srows"></div><button class="main" id="snew" style="width:100%;min-height:54px;margin-top:24px">+ أضف خدمة</button><div id="sidea"></div></div>
 <form id="sone" novalidate hidden><div class="ctop"><button type="button" class="rnd" id="svback" aria-label="رجوع إلى خدماتي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><h1 id="svh"></h1>
 <label style="margin-top:20px">اسم الخدمة<input id="svn" maxlength="40" autocomplete="off" placeholder="مثال: حلاقة ولحية"></label>
-<p style="font-weight:500;margin:22px 0 8px">كم تستغرق؟</p><div class="chips three" id="svm"></div>
+<label class="check" style="margin-top:18px"><input id="svl" type="checkbox">تأخذ وقتًا أطول من غيرها</label><div class="chips three" id="svm"></div>
 <label>السعر (ريال)<input id="svp" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="اختياري"></label><p class="note" style="margin-top:-6px">إذا تركته فارغًا فلن يظهر سعر للزبون.</p>
 <p class="err" id="sverr" role="alert" hidden></p><button class="main" style="width:100%;min-height:54px;margin-top:16px">حفظ</button><button type="button" id="svdel" class="danger" style="width:100%;margin-top:8px;border:0">حذف الخدمة</button></form>
 </section>
@@ -473,6 +473,7 @@ textarea{padding:14px 18px;min-height:130px;resize:vertical}
 <div id="aend"><button id="out">تسجيل خروج</button>
 <button id="del" class="danger">حذف الحساب</button></div></div>
 <div data-sub="time" hidden><h1>المواعيد</h1>
+<p style="font-weight:500;margin:0 0 6px">كل كم تستقبل زبونًا؟</p><div class="chips" id="evr"></div><p class="note" style="margin:-14px 0 24px">نترك هذا الوقت بين كل موعد والذي بعده. لا يراه الزبون.</p>
 <h2 class="gh" id="wkt" style="margin-top:0">أوقات عملك</h2><div class="grp" id="wk" role="group" aria-labelledby="wkt"></div>
 <p class="note" style="margin:10px 4px 26px">اضغط يومًا لتغيير وقته أو جعله إجازة. لا يستطيع الزبون الحجز خارج هذه الأوقات.</p>
 <p style="font-weight:500;margin:0 0 6px">تذكير تلقائي قبل الموعد</p>
@@ -495,7 +496,7 @@ textarea{padding:14px 18px;min-height:130px;resize:vertical}
 <label class="sw"><span><b>قائمة الانتظار</b><small>عندما ينضم زبون، أو يفرغ وقت ينتظره أحد</small></span><input type="checkbox" role="switch" data-k="wait"></label></div>
 <button id="noff" class="danger" style="border:0" hidden>إيقاف الإشعارات على هذا الجهاز</button></div></div>
 <div data-sub="new" hidden><h1>ما الجديد</h1><div class="grp nwl"><p><b>أوقات عمل لكل يوم</b>مع استراحة، وعمل بعد منتصف الليل.</p><p><b>تذكير تلقائي</b>يصل إلى بطاقة الزبون قبل موعده.</p><p><b>حاضر الآن</b>أضف من دخل المحل بضغطات قليلة، بدون رقم.</p><p><b>سأتأخر</b>يخبرك الزبون كم سيتأخر قبل أن يصل.</p><p><b>قائمة الانتظار</b>يسجّل الزبون اسمه إذا امتلأ يومك.</p><p><b>من لا يحضر</b>ننبهك إليه، ويمكنك منعه من الحجز.</p><p><b>موقعك الخاص</b>صورك وخدماتك وأوقاتك في صفحة واحدة.</p></div></div>
-<div data-sub="help" hidden><h1>دليل الاستخدام</h1><div class="grp hlp"><details><summary>كيف يحجز الزبون؟</summary><p>اطبع الباركود من الزر الأوسط وعلّقه عند المرآة، أو أرسل رابط صفحتك. يصوّر الزبون الباركود ويختار الخدمة والوقت، ويصلك إشعار.</p></details><details><summary>كيف أضيف زبونًا دخل بدون موعد؟</summary><p>من الحجوزات اضغط "موعد جديد" ثم "حاضر الآن". الاسم والرقم اختياريان.</p></details><details><summary>كيف أغيّر أوقات عملي؟</summary><p>من صالوني، ثم المواعيد. اضغط اليوم، واختر من متى إلى متى، وأضف استراحة إن أردت. يمكن أن ينتهي يومك بعد منتصف الليل.</p></details><details><summary>كيف أغلق وقتًا أو يومًا؟</summary><p>من الرئيسية اضغط على الوقت ثم "إغلاق هذا الوقت". ولإغلاق اليوم كله اضغط القفل في الحجوزات.</p></details><details><summary>متى يصل التذكير إلى الزبون؟</summary><p>يصل وحده قبل الموعد إلى من أضاف بطاقتك إلى جواله. اختر الوقت من صالوني، ثم المواعيد. من ليست لديه البطاقة تتصل به أنت.</p></details><details><summary>ماذا أفعل مع من لا يحضر؟</summary><p>افتح حجزه السابق واضغط "لم يحضر". إذا تكرر ننبهك عند حجزه، ويمكنك منعه من الحجز من صفحته في زبائني.</p></details><details><summary>ما قائمة الانتظار؟</summary><p>عندما يمتلئ يومك يسجّل الزبون اسمه. إذا ألغى أحد موعده يصل تنبيه إلى بطاقات المنتظرين، ويصلك أنت أيضًا.</p></details><details><summary>كيف أغيّر شكل صفحتي؟</summary><p>من صالوني، ثم موقعك وصورك. أضف صورك ورتّب الأقسام، ثم اضغط حفظ.</p></details></div></div>
+<div data-sub="help" hidden><h1>دليل الاستخدام</h1><div class="grp hlp"><details><summary>كيف يحجز الزبون؟</summary><p>اطبع الباركود من الزر الأوسط وعلّقه عند المرآة، أو أرسل رابط صفحتك. يصوّر الزبون الباركود ويختار الخدمة والوقت، ويصلك إشعار.</p></details><details><summary>كيف أضيف زبونًا دخل بدون موعد؟</summary><p>من الحجوزات اضغط "موعد جديد" ثم "حاضر الآن". الاسم والرقم اختياريان.</p></details><details><summary>كيف أغيّر أوقات عملي؟</summary><p>من صالوني، ثم المواعيد. اضغط اليوم، واختر من متى إلى متى، وأضف استراحة إن أردت. يمكن أن ينتهي يومك بعد منتصف الليل.</p></details><details><summary>كم يترك التطبيق بين زبون وآخر؟</summary><p>من صالوني، ثم المواعيد، اختر "كل كم تستقبل زبونًا". إذا كانت خدمة واحدة مثل الصبغة تحتاج وقتًا أكثر، افتحها من خدماتي واختر "تأخذ وقتًا أطول".</p></details><details><summary>كيف أغلق وقتًا أو يومًا؟</summary><p>من الرئيسية اضغط على الوقت ثم "إغلاق هذا الوقت". ولإغلاق اليوم كله اضغط القفل في الحجوزات.</p></details><details><summary>متى يصل التذكير إلى الزبون؟</summary><p>يصل وحده قبل الموعد إلى من أضاف بطاقتك إلى جواله. اختر الوقت من صالوني، ثم المواعيد. من ليست لديه البطاقة تتصل به أنت.</p></details><details><summary>ماذا أفعل مع من لا يحضر؟</summary><p>افتح حجزه السابق واضغط "لم يحضر". إذا تكرر ننبهك عند حجزه، ويمكنك منعه من الحجز من صفحته في زبائني.</p></details><details><summary>ما قائمة الانتظار؟</summary><p>عندما يمتلئ يومك يسجّل الزبون اسمه. إذا ألغى أحد موعده يصل تنبيه إلى بطاقات المنتظرين، ويصلك أنت أيضًا.</p></details><details><summary>كيف أغيّر شكل صفحتي؟</summary><p>من صالوني، ثم موقعك وصورك. أضف صورك ورتّب الأقسام، ثم اضغط حفظ.</p></details></div></div>
 <div data-sub="bug" hidden><h1>الإبلاغ عن مشكلة</h1><p class="note" style="font-size:15px;margin:0 0 14px">صف ما حدث، وفي أي صفحة. نقرأ كل رسالة، وقد نتصل بك على رقمك.</p><textarea data-fbt maxlength="1000" aria-label="الإبلاغ عن مشكلة" placeholder="مثال: أضغط حفظ ولا يتغير شيء"></textarea><p class="err" data-fbe role="alert" hidden></p><button class="main" data-fb="bug" style="width:100%;min-height:54px;margin-top:14px">إرسال</button></div>
 <div data-sub="idea" hidden><h1>اقتراح ميزة</h1><p class="note" style="font-size:15px;margin:0 0 14px">ما الذي يجعل عملك أسهل؟</p><textarea data-fbt maxlength="1000" aria-label="اقتراح ميزة" placeholder="مثال: أريد أن..."></textarea><p class="err" data-fbe role="alert" hidden></p><button class="main" data-fb="idea" style="width:100%;min-height:54px;margin-top:14px">إرسال</button></div>
 <div data-sub="terms" hidden><h1>شروط الاستخدام</h1><div class="law" data-law="terms"></div></div>
@@ -567,7 +568,7 @@ dialog h2{margin-bottom:14px}
 <label>رقم الجوال (اختياري)<input id="phone" type="tel" dir="ltr" autocomplete="off" placeholder="05XXXXXXXX"></label>
 <div class="two" id="dtb"><label>اليوم<input id="date" type="date"></label><label>الوقت<input id="time" type="time"></label></div>
 <label id="msb">الخدمة<select id="msv"></select></label>
-<label>المدة<select id="mins"></select></label>
+<select id="mins" hidden></select>
 <p class="err" id="err" role="alert" hidden></p>
 <div class="row"><button class="main">حفظ</button><button type="button" id="cancel">إلغاء</button></div>
 </form></dialog>
@@ -727,7 +728,7 @@ async function sync(all_){if(!ses||busy)return;if(!G&&openDay!==conf.id+day(0)){
 function showUrl(){$('prev').href='/'+conf.slug+'?app'}
 function applyShop(s){
   conf={barber:s.barber||'',share:s.share??null,cancel:s.cancel_h||2,wk:week0(s),remind:s.remind_h??2,phone:s.phone||'',shop:s.name,durs:s.durations,prices:s.prices||{},notify:{new:true,off:true,move:true,late:true,wait:true,...s.notify},w:{name:'',line:'',name2:'',line2:'',col:'',btn:'',tel:'',design:'',qr:false,...s.wallet},pg:Object.fromEntries(['bio','logo','cover','gallery','accent','theme','insta','map_url'].map(k=>[k,s[k]]).concat([['site',site0(s)]])),svc:Array.isArray(s.services)?s.services:[],id:s.id,slug:s.slug,code:s.code};
-  $('bname').value=conf.barber;$('sname').value=conf.shop;fillRem();
+  $('bname').value=conf.barber;$('sname').value=conf.shop;fillRem();fillEv();
   fillShare();fillCan();showUrl();}
 async function enter(){let s=(await api('shops?select=*'))[0];let moved=false;if(!s){s=(await api('shops','POST',{name:''}))[0];const g=gread();
     // what he set up as a guest comes with him. The examples stay behind.
@@ -780,7 +781,7 @@ function drawBook(live){const past=view==='past',l=past?live.filter(ended).rever
   st=x=>x.missed?'لم يحضر':gone(x)?(ended(x)?'انتهى الموعد':'لديك الآن'):x.st==='ok'?'أكّد الحضور ✓':rem(x)+(x.st==='new'&&x.guest==='moved'?'، غيّر وقته بنفسه':'');
   const mc={};for(const y of items)if(y.missed&&y.st!=='no'){const k=who(y);if(k)mc[k]=(mc[k]||0)+1}const ms=x=>mc[who(x)]||0;
   const card=(x,i)=>{const o=x.id===up,g=gone(x),p=intl(x.phone);return `<article class="bk${o?' up':''}" style="--k:${Math.min(i,6)}" data-id="${esc(x.id)}"><button class="bh" aria-expanded="${o}"><b>${esc(x.name)}</b><span${x.missed?' class="x"':''}>${x.missed?'لم يحضر، ':''}${esc(bWhen(x))}</span></button><div class="bb"><div>
-${x.late&&!ended(x)?`<p class="hot">سيتأخر ${x.late} دقيقة</p>`:''}${!g&&ms(x)>1?`<p class="hot">لم يحضر ${times(ms(x))} من قبل</p>`:''}${x.svc?`<p style="font-weight:700">${esc(x.svc)}${x.price>0?'، '+sar(x.price):''}</p>`:''}<p>${esc(when(x.date))}، ${DUR[x.mins]||''}${x.web?'، حجز بنفسه':''}${onCard.has(x.id)?'<svg class="oc" viewBox="0 0 24 24" role="img" aria-label="لديه البطاقة"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.500h5a4 4 0 0 0 8 0h5"/></svg>':''}</p><p><bdi dir="ltr">${esc(x.phone)||(G?'مثال':'')}</bdi></p>
+${x.late&&!ended(x)?`<p class="hot">سيتأخر ${x.late} دقيقة</p>`:''}${!g&&ms(x)>1?`<p class="hot">لم يحضر ${times(ms(x))} من قبل</p>`:''}${x.svc?`<p style="font-weight:700">${esc(x.svc)}${x.price>0?'، '+sar(x.price):''}</p>`:''}<p>${esc(when(x.date))}${x.web?'، حجز بنفسه':''}${onCard.has(x.id)?'<svg class="oc" viewBox="0 0 24 24" role="img" aria-label="لديه البطاقة"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.500h5a4 4 0 0 0 8 0h5"/></svg>':''}</p><p><bdi dir="ltr">${esc(x.phone)||(G?'مثال':'')}</bdi></p>
 <div class="bs"><span>${st(x)}</span>${!g&&x.st!=='new'&&hasCard(x)?'<button data-a="remind">إعادة التذكير</button>':''}</div>
 ${g?'':x.st==='new'&&hasCard(x)?'<div class="ba"><button class="dk" data-a="remind">تذكير</button></div>':x.st!=='ok'?`<div class="ba">${x.st==='new'&&p?`<a class="go dk" href="tel:+${p}">اتصال</a>`:''}<button${x.st==='sent'||!p?' class="dk"':''} data-a="ok">تأكيد الحضور</button></div>`:''}
 <div class="ba">${g?`<button data-a="${x.missed?'came':'miss'}">${x.missed?'لا، حضر':'لم يحضر'}</button>`:''}${p&&!ended(x)&&(g||x.st!=='new'||hasCard(x))?`<a class="go${!g&&x.st==='ok'?' dk':''}" href="tel:+${p}">اتصال</a>`:''}<button data-a="edit">تعديل</button><button data-a="cancel">إلغاء</button></div></div></div></article>`};
@@ -815,7 +816,7 @@ function drawDay(live){
   const W='(100% - 52px)',box=(a,z)=>`top:${y(a)+2}px;height:${y(z)-y(a)-3}px;`,line=nowOn&&n>=h0*60&&n<=h1*60,near=h=>line&&Math.abs(h*60-n)<18;
   $('cal').innerHTML=[...Array(h1-h0).keys()].map(k=>`<button class="hr" data-h="${h0+k}" aria-label="${hour((h0+k)%24)}، أضف موعدًا أو أغلق الوقت"><span>${near(h0+k)?'':sh(h0+k)}</span></button>`).join('')+`<div class="hr end"><span>${near(h1)?'':sh(h1)}</span></div>`
     +(restOn(hday)&&!fullOn(hday)?`<div class="off" style="${box(h0*60,h1*60)}inset-inline:52px 0"><span>إجازتك</span></div>`:gaps.filter(x=>x[1]>h0*60).map(x=>`<div class="off brk" style="${box(Math.max(x[0],h0*60),x[1])}inset-inline:52px 0"><span>استراحة</span></div>`).join('')+lk.filter(b=>b.z>h0*60&&b.a<h1*60).map(b=>`<div class="off" style="${box(Math.max(b.a,h0*60),Math.min(b.z,h1*60))}inset-inline:52px 0"><span>مغلق</span><button data-open="${esc(b.id)}">فتح</button></div>`).join(''))
-    +vis.map(x=>`<button class="ev ${gone(x)?'old':x.st}${x.missed?' miss':''}${x.n>1?' slim':''}${x.mins>45?' tall':''}" data-ev="${esc(x.id)}" style="${box(Math.max(x.a,h0*60),x.z)}inset-inline-start:calc(52px + ${W}*${x.c}/${x.n});width:calc(${W}/${x.n} - ${x.n>1?4:0}px)" aria-label="${esc(x.name)}، ${clock(x.time)} ${half(x.time)}"><span><b>${esc(x.name)}${x.late?`، يتأخر ${x.late} د`:''}</b>${x.mins>30?`<time>${clock(x.time)} - ${clock(toTime(x.z%1440))}${x.svc?'، '+esc(x.svc):''}</time>`:''}</span><small>${x.missed?'لم يحضر':gone(x)?(nowOn&&x.z>n?'لديك الآن':'انتهى'):x.st==='ok'?'مؤكد':rem(x)}</small></button>`).join('')
+    +vis.map(x=>`<button class="ev ${gone(x)?'old':x.st}${x.missed?' miss':''}${x.n>1?' slim':''}${x.mins>45?' tall':''}" data-ev="${esc(x.id)}" style="${box(Math.max(x.a,h0*60),x.z)}inset-inline-start:calc(52px + ${W}*${x.c}/${x.n});width:calc(${W}/${x.n} - ${x.n>1?4:0}px)" aria-label="${esc(x.name)}، ${clock(x.time)} ${half(x.time)}"><span><b>${esc(x.name)}${x.late?`، يتأخر ${x.late} د`:''}</b>${x.mins>30?`<time>${clock(x.time)}${x.svc?'، '+esc(x.svc):''}</time>`:''}</span><small>${x.missed?'لم يحضر':gone(x)?(nowOn&&x.z>n?'لديك الآن':'انتهى'):x.st==='ok'?'مؤكد':rem(x)}</small></button>`).join('')
     +(line?`<div class="now" style="top:${y(n)}px"><span>${clock(toTime(n%1440))}</span></div>`:'');
 }
 function drawNext(x,n){$('next').hidden=!x;if(!x)return;const m=Math.round((new Date(x.date)-new Date(day(0)))/864e5)*1440+toMin(x.time)-n,H=Math.floor(m/60),M=m%60;
@@ -928,22 +929,23 @@ $('mq').oninput=drawFind;$('mq').onkeydown=e=>{if(e.key==='Enter')e.target.blur(
 $('mres').onclick=e=>{const c=e.target.closest('[data-fc]'),b=e.target.closest('[data-fb]');if(b)return openEv(b.dataset.fb);if(!c)return;cQ=$('cq').value='';cAll=false;cSel=c.dataset.fc;openPan('card')};
 $('mine').onclick=e=>{const k=e.target.closest('[data-to]')?.dataset.to;if(!k)return;if(k==='site')return G?$('gdlg').showModal():openSite('mine');if(k==='time'){openSet('time');return}if(k==='svc'){sEd=null;return openPan('svc')}if(k==='clients'){cSel=cQ=$('cq').value='';cAll=false;return openPan('card')}stm=k;openPan('stats')};
 // His services: a list, and one form for adding or changing. sEd is the open one, with an empty id while it is new.
-let sEd=null;const IDEAS=[['حلاقة',30],['لحية',15],['حلاقة ولحية',45],['صبغة',60]];
+let sEd=null;const IDEAS=['حلاقة','لحية','حلاقة ولحية','صبغة'];
 function drawSvc(){$('slist').hidden=!!sEd;$('sone').hidden=!sEd;
-  if(sEd){$('svh').textContent=sEd.id?'تعديل الخدمة':'خدمة جديدة';$('svdel').hidden=!sEd.id;$('svm').innerHTML=Object.keys(DUR).map(m=>`<button type="button" data-m="${m}" aria-pressed="${+m===sEd.m}">${DUR[m]}</button>`).join('');return}
-  $('srows').innerHTML=conf.svc.map(x=>`<button data-id="${esc(x.id)}"><span><b>${esc(x.n)}</b><small>${DUR[x.m]||''}</small></span>${x.p>0?`<em>${x.p.toLocaleString('en-US')} <small>ريال</small></em>`:''}${ARR}</button>`).join('');
-  $('snew').hidden=conf.svc.length>=20;const left=IDEAS.filter(([n])=>!conf.svc.some(x=>x.n===n));
-  $('sidea').innerHTML=conf.svc.length<4&&left.length?`<h2>${conf.svc.length?'أو اختر من هذه':'ابدأ بواحدة من هذه'}</h2>`+left.map(([n,m])=>`<button data-idea="${n}"><span><b>${n}</b><small>${DUR[m]}</small></span><i>+ أضف</i></button>`).join(''):''}
+  if(sEd){$('svh').textContent=sEd.id?'تعديل الخدمة':'خدمة جديدة';$('svdel').hidden=!sEd.id;$('svl').checked=longer(sEd.m);$('svm').hidden=!longer(sEd.m);$('svm').innerHTML=Object.keys(DUR).filter(m=>m>base()).map(m=>`<button type="button" data-m="${m}" aria-pressed="${+m===sEd.m}">${DUR[m]}</button>`).join('');return}
+  $('srows').innerHTML=conf.svc.map(x=>`<button data-id="${esc(x.id)}"><span><b>${esc(x.n)}</b>${longer(x.m)?`<small>وقت أطول، ${DUR[x.m]}</small>`:''}</span>${x.p>0?`<em>${x.p.toLocaleString('en-US')} <small>ريال</small></em>`:''}${ARR}</button>`).join('');
+  $('snew').hidden=conf.svc.length>=20;const left=IDEAS.filter(n=>!conf.svc.some(x=>x.n===n));
+  $('sidea').innerHTML=conf.svc.length<4&&left.length?`<h2>${conf.svc.length?'أو اختر من هذه':'ابدأ بواحدة من هذه'}</h2>`+left.map(n=>`<button data-idea="${n}"><span><b>${n}</b></span><i>+ أضف</i></button>`).join(''):''}
 function editSvc(x){sEd={...x};$('svn').value=x.n;$('svp').value=x.p>0?x.p:'';$('sverr').hidden=true;draw();$('pan').scrollTop=0}
 const backSvc=()=>{document.activeElement?.blur();sEd=null;draw();$('pan').scrollTop=0},setSvc=l=>{conf={...conf,svc:l};return saveShop({services:l})};
 $('srows').onclick=e=>{const x=conf.svc.find(x=>x.id===e.target.closest('[data-id]')?.dataset.id);if(x)editSvc(x)};
-$('snew').onclick=()=>editSvc({id:'',n:'',m:30,p:null});
-$('sidea').onclick=e=>{const b=e.target.closest('[data-idea]');if(b){const[n,m]=IDEAS.find(i=>i[0]===b.dataset.idea);editSvc({id:'',n,m,p:n==='حلاقة'&&fee()||null})}};
+$('snew').onclick=()=>editSvc({id:'',n:'',m:base(),p:null});
+$('sidea').onclick=e=>{const b=e.target.closest('[data-idea]');if(b){const n=b.dataset.idea;editSvc({id:'',n,m:base(),p:n==='حلاقة'&&fee()||null})}};
+$('svl').onchange=()=>{sEd.m=$('svl').checked?+Object.keys(DUR).find(m=>m>base())||base():base();draw()};
 $('svm').onclick=e=>{const b=e.target.closest('[data-m]');if(b){sEd.m=+b.dataset.m;draw()}};$('svback').onclick=backSvc;
 $('svp').oninput=()=>{$('svp').value=digits($('svp').value).replace(/\D/g,'').slice(0,5)};
 $('sone').onsubmit=async e=>{e.preventDefault();const no=t=>{$('sverr').textContent=t;$('sverr').hidden=false},n=$('svn').value.trim().replace(/\s+/g,' '),p=+$('svp').value||null;if(!n)return no('اكتب اسم الخدمة');
   if(conf.svc.some(x=>x.n===n&&x.id!==sEd.id))return no('لديك خدمة بالاسم نفسه');if(sEd.m>Math.max(...conf.wk.flat().map(x=>x[1]-x[0])))return no('المدة أطول من ساعات عملك');
-  const old=conf.svc,x={id:sEd.id||Date.now().toString(36)+Math.random().toString(36).slice(2,5),n,m:sEd.m,p},b=$('sone').querySelector('.main');b.disabled=true;
+  const old=conf.svc,x={id:sEd.id||Date.now().toString(36)+Math.random().toString(36).slice(2,5),n,m:Math.max(sEd.m,base()),p},b=$('sone').querySelector('.main');b.disabled=true;
   const ok=await setSvc(sEd.id?old.map(y=>y.id===x.id?x:y):[...old,x]);b.disabled=false;if(!ok){conf={...conf,svc:old};return no('لم يتم الحفظ. تحقق من الإنترنت وحاول مرة أخرى.')}backSvc();toast('تم الحفظ '+n)};
 $('svdel').onclick=()=>{const old=conf.svc,n=sEd.n;setSvc(old.filter(y=>y.id!==sEd.id)).then(ok=>{if(!ok){conf={...conf,svc:old};draw()}});backSvc();toast('تم الحذف '+n,()=>{setSvc(old);draw()})};
 // Money, customers and statistics rise from below, and My shop stays behind them where he left it.
@@ -1011,6 +1013,11 @@ function drawStats(){
 }
 $('money').onclick=e=>{if(e.target.closest('#toprice')){sEd=null;openPan('svc')}else if(e.target.closest('[data-late]')){cSel=cQ=$('cq').value='';cAll=false;openPan('card')}};
 // The one price a barber had before services. It still counts for his bookings that have no service.
+// He answers one question: a customer every how long. Every service takes that, except the ones he marks as longer.
+const EV=[15,30,45,60],base=()=>{const d=Math.min(...conf.durs),l=conf.svc.map(x=>x.m);return!l.length||l.includes(d)?d:Math.min(...l)},longer=m=>m>base();
+const fillEv=()=>$('evr').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===base()));
+$('evr').innerHTML=EV.map(m=>`<button data-m="${m}">${DUR[m]}</button>`).join('');
+$('evr').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.m,o=base(),was={durs:conf.durs,svc:conf.svc};if(n===o)return;const svc=conf.svc.map(x=>x.m<=o||x.m<=n?{...x,m:n}:x);conf={...conf,durs:[n],svc};fillEv();if(!await saveShop({durations:[n],services:svc})){conf={...conf,...was};fillEv()}};
 const fee=()=>+conf.prices[conf.durs[0]]||0,same=v=>v?Object.fromEntries(Object.keys(DUR).map(k=>[k,v])):{};
 function fillShare(){const s=conf.share,w=s===0?'pay':s===null||s===100?'all':'part';$('share').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===w));
   $('pctl').hidden=w!=='part';if(w==='part'&&document.activeElement!==$('pct'))$('pct').value=s;
@@ -1022,7 +1029,7 @@ const setMiss=(x,missed)=>{items=items.map(i=>i.id===x.id?{...i,missed}:i);draw(
 const fillCan=()=>$('can').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.h===conf.cancel));
 $('can').onclick=e=>{const b=e.target.closest('button');if(!b)return;conf={...conf,cancel:+b.dataset.h};fillCan();saveShop({cancel_h:conf.cancel})};
 let sub='',under='home';
-function openSet(to=''){if(screen!=='set'){under=screen;$('set').style.cssText=$('veil').style.cssText=''}sub=to;screen='set';$('toast').hidden=true;$('set').classList.remove('bye');$('veil').classList.remove('bye');draw();$('set').scrollTop=0;if(to==='noti')showNoti();if(to==='time')showWk();if(to==='terms'||to==='privacy')law(to);if(to==='bug'||to==='idea')for(const e of all('[data-fbe]'))e.hidden=true}
+function openSet(to=''){if(screen!=='set'){under=screen;$('set').style.cssText=$('veil').style.cssText=''}sub=to;screen='set';$('toast').hidden=true;$('set').classList.remove('bye');$('veil').classList.remove('bye');draw();$('set').scrollTop=0;if(to==='noti')showNoti();if(to==='time'){showWk();fillEv()}if(to==='terms'||to==='privacy')law(to);if(to==='bug'||to==='idea')for(const e of all('[data-fbe]'))e.hidden=true}
 // One text for the app and for the public page
 async function law(k){const b=document.querySelector(`[data-law=${k}]`);if(b.childElementCount)return;try{const r=await fetch(`/${k}.html`);if(!r.ok)throw 0;const a=new DOMParser().parseFromString(await r.text(),'text/html').querySelector('article');b.replaceChildren(...a.children)}catch{b.textContent='تعذّر فتح الصفحة. تحقق من الإنترنت وحاول مرة أخرى.'}}
 function closeSet(){if(screen!=='set'||$('set').classList.contains('bye'))return;$('set').classList.add('bye');$('veil').classList.add('bye');setTimeout(()=>{$('set').classList.remove('bye');$('veil').classList.remove('bye');$('set').style.cssText=$('veil').style.cssText='';if(screen==='set'){screen=under;draw();if(under==='home')$('me').focus({preventScroll:true})}},300)}
@@ -1038,7 +1045,7 @@ function fillFrom(c){$('name').value=c.name;const p=intl(c.phone);$('phone').val
 $('name').addEventListener('input',suggest);$('phone').addEventListener('input',()=>{if(!$('name').value.trim())suggest()});$('nsg').onclick=e=>{const b=e.target.closest('[data-i]');if(b)fillFrom(sgs[+b.dataset.i])};
 function openForm(x){edit=x&&x.id||null;warned='';$('wkin').hidden=!!edit;setWalk(false);$('nsg').hidden=true;$('err').hidden=true;$('ft').textContent=edit?'تعديل الموعد':'موعد جديد';
   $('name').value=x?x.name:'';$('phone').value=x?x.phone:'';$('date').value=x?x.date:day(0);$('time').value=x?x.time:nextT();const kept=x&&x.svc&&!conf.svc.some(s=>s.n===x.svc)?[{n:x.svc,m:x.mins}]:[],sv=x?x.svc||'':conf.svc[0]?.n||'';$('msb').hidden=!conf.svc.length&&!kept.length;
-  $('msv').innerHTML=[...conf.svc,...kept].map(s=>`<option>${esc(s.n)}</option>`).join('')+'<option value="">بدون خدمة</option>';$('msv').value=sv;$('mins').value=x&&x.mins||conf.svc[0]?.m||conf.durs[0];$('dlg').showModal()}
+  $('msv').innerHTML=[...conf.svc,...kept].map(s=>`<option>${esc(s.n)}</option>`).join('')+'<option value="">بدون خدمة</option>';$('msv').value=sv;$('mins').value=x&&x.mins||conf.svc[0]?.m||base();$('dlg').showModal()}
 // The next half hour he works today
 const nextT=()=>{const n=toMin(nowT()),l=onDay(day(0)),a=Math.ceil((n+1)/30)*30,x=l.find(y=>y[1]>a);return x?toTime(Math.max(a,x[0])%1440):'17:00'};
 function fail(m,el){$('err').textContent=m;$('err').hidden=false;el.focus()}
@@ -1054,7 +1061,7 @@ const leftOf=(d,a,b)=>{for(let k=0;k<50;k++){const x=shut.find(q=>q.day===d&&q.f
 // The list shows a locked day once, and every other locked time once
 const locks=()=>shut.filter((b,i)=>isTail(b)?false:isFull(b)?shut.findIndex(q=>q.day===b.day&&isFull(q))===i:!fullOn(b.day)&&!shut.some(q=>q.day===b.day&&q.from_min<=b.from_min&&q.to_min>=b.to_min&&q.to_min-q.from_min>b.to_min-b.from_min)&&shut.findIndex(q=>q.day===b.day&&q.from_min===b.from_min&&q.to_min===b.to_min)===i);
 const busyOn=(d,a=0,b=1440)=>items.filter(x=>x.st!=='no'&&!gone(x)&&x.date===d&&toMin(x.time)<b&&toMin(x.time)+x.mins>a).length,kept=n=>n===1?' بقي لديك موعد واحد، ألغِه بنفسك إن لم تستطع الحضور.':n?` بقي لديك ${count(n,'','موعدان','مواعيد','موعد')}، ألغِها بنفسك إن لم تستطع الحضور.`:'';
-$('msv').onchange=()=>{const s=conf.svc.find(s=>s.n===$('msv').value);if(s)$('mins').value=s.m};
+$('msv').onchange=()=>{const s=conf.svc.find(s=>s.n===$('msv').value);if(s)$('mins').value=s.m;else $('mins').value=base()};
 $('mins').innerHTML=Object.keys(DUR).map(k=>`<option value="${k}">${DUR[k]}</option>`).join('');
 
 function askOff(x){cur=x;$('ckeep').checked=true;const p=intl(x.phone),c=hasCard(x);$('cinfo').textContent=`${x.name}، ${when(x.date)} ${clock(x.time)} ${half(x.time)}. `+(c?`سيصل إلى بطاقته:\n«نعتذر منك، تم إلغاء موعدك. احجز وقتًا آخر من بطاقتك متى ناسبك.»`:p?'ليست لديه بطاقتك، فاتصل به وأخبره قبل الإلغاء.':'');$('ccal').hidden=c||!p;if(p)$('ccal').href='tel:+'+p;$('cdlg').showModal()}
@@ -1130,7 +1137,7 @@ function drawClients(){const l=clients(),c=cSel&&l.find(x=>x.k===cSel);if(cSel&&
     $('cact').innerHTML=(c.next?'':cBtn(c,true))+'<button data-new>حجز موعد له</button>';
     const bl_=!!cInfo[c.k]?.block;$('cmiss').innerHTML=(c.miss?`<p><b>لم يحضر ${times(c.miss)}</b></p>`:'')+(intl(c.phone)?`<button data-block="${bl_?'':1}" class="${bl_?'':'danger'}">${bl_?'السماح له بالحجز':'منعه من الحجز'}</button>${bl_?'<p class="note">لا يستطيع الحجز من صفحتك. يمكنك أن تضيف له موعدًا بنفسك.</p>':''}`:'');
     $('cnbox').hidden=!intl(c.phone)&&!G;if(!typing&&$('cnote').dataset.k!==c.k+'|'+(cInfo[c.k]?.note||'')){$('cnote').dataset.k=c.k+'|'+(cInfo[c.k]?.note||'');$('cnote').value=cInfo[c.k]?.note||''}
-    const v=[...c.v].reverse();$('cvis').innerHTML=v.length?`<h2>زياراته، ${count(v.length,'زيارة واحدة','زيارتان','زيارات','زيارة')}</h2>`+v.slice(0,12).map(x=>`<div class="cv">${esc(nice(x.date))}<small>${esc(x.svc)||DUR[x.mins]||''}</small></div>`).join(''):'';return}
+    const v=[...c.v].reverse();$('cvis').innerHTML=v.length?`<h2>زياراته، ${count(v.length,'زيارة واحدة','زيارتان','زيارات','زيارة')}</h2>`+v.slice(0,12).map(x=>`<div class="cv">${esc(nice(x.date))}<small>${esc(x.svc)}</small></div>`).join(''):'';return}
   const q=cQ.trim(),dq=digits(q).replace(/^\+|^00|^0/,''),hit=l.filter(c=>!q||c.name.includes(q)||dq.length>2&&digits(c.phone).includes(dq)),late=q?[]:l.filter(c=>c.late).sort((a,b)=>(cAt(a)!==null)-(cAt(b)!==null)||b.v.length-a.v.length||a.late-b.late);
   const show=cAll?late:late.slice(0,5);
   $('clate').innerHTML=!late.length?'':`<h2>تأخروا عن عادتهم</h2><p class="note">ليس لديهم موعد قادم. ذكّر من لديه بطاقتك بضغطة، واتصل بغيره.</p>`+show.map(c=>`<div class="cl2"><button data-k="${esc(c.k)}"><b>${esc(c.name)}</b><small><em>متأخر ${cDays(c.late)}</em>، يحلق ${cEvery(c.every)}</small></button>${cBtn(c)}</div>`).join('')+(late.length>5&&!cAll?`<button id="cmore" style="width:100%;margin-top:14px">عرض الباقي، ${late.length-5}</button>`:'');
@@ -1436,7 +1443,7 @@ $('forgot').onclick=async()=>{const m=$('email').value.trim(),say=t=>{$('aerr').
 $('nf').onsubmit=async e=>{e.preventDefault();const b=$('nf').querySelector('button'),say=t=>{$('nerr').textContent=t;$('nerr').hidden=!t};say('');b.disabled=true;
   try{await fresh();const q=await fetch(URL_+'/auth/v1/user',{method:'PUT',headers:{apikey:KEY,Authorization:'Bearer '+ses.a,'Content-Type':'application/json'},body:JSON.stringify({password:$('pass2').value})}),j=await q.json().catch(()=>({}));if(!q.ok)throw Error(j.error_code||q.status);$('pass2').value='';await enter();toast('تم تغيير كلمة المرور')}
   catch(x){say({same_password:'هذه كلمة المرور القديمة نفسها. اختر كلمة أخرى.',weak_password:'كلمة المرور ضعيفة. اجعلها أطول.'}[x.message]||'حدث خطأ. ربما انتهت صلاحية الرابط، اطلب رابطًا جديدًا من صفحة الدخول.')}finally{b.disabled=false}};
-function fillStart(){const w_=conf.wk.find(l=>l.length)||[[600,1380]];$('ofrom').innerHTML=opts(0,1410);$('oto').innerHTML=opts(30,1800);$('omins').innerHTML=$('mins').innerHTML;$('obar').value=conf.barber;$('oname').value=conf.shop;$('ofrom').value=w_[0][0];$('oto').value=w_.at(-1)[1];$('omins').value=conf.svc[0]?.m||conf.durs[0]}
+function fillStart(){const w_=conf.wk.find(l=>l.length)||[[600,1380]];$('ofrom').innerHTML=opts(0,1410);$('oto').innerHTML=opts(30,1800);$('omins').innerHTML=EV.map(m=>`<option value="${m}">${DUR[m]}</option>`).join('');$('obar').value=conf.barber;$('oname').value=conf.shop;$('ofrom').value=w_[0][0];$('oto').value=w_.at(-1)[1];$('omins').value=EV.includes(base())?base():60}
 // His picture is the same one customers see. Outside the design page it is saved at once, and the old file goes away.
 async function keepLogo(old){if(pgSaved)return;const now=conf.pg.logo;if(await saveShop({logo:now})){ups=[];if(old)store('DELETE',old).catch(()=>{})}else savePg({logo:old})}
 $('apic').onclick=()=>{if(G)return $('gdlg').showModal();ustavuEdit('logo');$('eh').textContent='صورتك';$('xlogo').textContent='إزالة الصورة'};
@@ -1454,8 +1461,8 @@ $('pwf').onsubmit=async e=>{e.preventDefault();const say=t=>{$('pwerr').textCont
 $('oskip').onclick=()=>{try{localStorage.setItem('ustavu-later',conf.id)}catch{}go('home')};
 $('onext').onclick=async()=>{const say=t=>{$('oerr').textContent=t;$('oerr').hidden=!t},no='لم يتم الحفظ. تحقق من الإنترنت وحاول مرة أخرى.';say('');$('onext').disabled=true;
   try{if(step===1){const b=$('obar').value.trim(),v=$('oname').value.trim();if(!b)return say('اكتب اسمك');const ph=saudi($('otel').value);if(!ph)return say(badTel);await api('shops?id=eq.'+conf.id,'PATCH',{barber:b,name:v,phone:ph});conf={...conf,barber:b,shop:v,phone:ph};$('bname').value=b;$('sname').value=v;step=2}
-    else if(step===2){const f=+$('ofrom').value,t=+$('oto').value,m=+$('omins').value;if(t<=f)return say('يجب أن يكون وقت الإغلاق بعد وقت الفتح');if(t-f>1440)return say('وقت الإغلاق بعد أكثر من يوم كامل');if(m>t-f)return say('مدة الموعد أطول من ساعات العمل');
-      const v=conf.svc.length?conf.svc:[{id:'s1',n:'حلاقة',m,p:null}];await api('shops?id=eq.'+conf.id,'PATCH',{...packWeek(Array(7).fill([[f,t]])),services:v});conf={...conf,wk:Array(7).fill([[f,t]]),svc:v};step=3}
+    else if(step===2){const f=+$('ofrom').value,t=+$('oto').value,m=+$('omins').value;if(t<=f)return say('يجب أن يكون وقت الإغلاق بعد وقت الفتح');if(t-f>1440)return say('وقت الإغلاق بعد أكثر من يوم كامل');if(m>t-f)return say('ساعات العمل أقصر من ذلك');
+      const v=conf.svc.length?conf.svc.map(x=>x.m<=base()||x.m<=m?{...x,m}:x):[{id:'s1',n:'حلاقة',m,p:null}];await api('shops?id=eq.'+conf.id,'PATCH',{...packWeek(Array(7).fill([[f,t]])),services:v,durations:[m]});conf={...conf,wk:Array(7).fill([[f,t]]),svc:v,durs:[m]};step=3}
     else{go('link');return}
     draw()}
   catch(x){say(no)}finally{$('onext').disabled=false}};

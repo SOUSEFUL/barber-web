@@ -188,7 +188,7 @@ $('back').hidden=$('back2').hidden=!new URLSearchParams(location.search).has('ap
 const DUR={15:'ربع ساعة',30:'نصف ساعة',45:'45 دقيقة',60:'ساعة',120:'ساعتان',180:'3 ساعات'};
 let S=null,D='',T='',M=0,MV=null,tk=null,SV='';
 // His services. Until he adds some, the page offers the lengths he had before.
-const list=()=>{const l=(S.services||[]).filter(x=>x&&x.id&&x.n&&DUR[x.m]);return l.length?l:S.durations.map(m=>({id:'d'+m,n:S.durations.length>1?'موعد، '+DUR[m]:'حلاقة',m,p:null,old:true}))};
+const list=()=>{const l=(S.services||[]).filter(x=>x&&x.id&&x.n&&DUR[x.m]);return l.length?l:[Math.min(...S.durations)].map(m=>({id:'d'+m,n:'حلاقة',m,p:null,old:true}))};
 const pick=()=>{const l=list();return l.find(x=>x.id===SV)||l[0]},riyal=p=>p>0?p.toLocaleString('en-US')+' ريال':'';
 // His hours, as minutes from the start of the day he works. They may pass 1440: work after midnight belongs to the evening before.
 const dow=d=>new Date(d+'T00:00:00Z').getUTCDay(),own=()=>S.hours&&Object.keys(S.hours).length>0;
@@ -199,7 +199,7 @@ const biz=(d,t)=>{const y=add(d,-1),m=mins(t);return m<spill(y)?[y,m+1440]:[d,m]
 const near2=(l,d,f)=>l.filter(b=>b.d===d||b.d===add(d,1)).map(b=>{const[a,z]=f(b),s=b.d===d?0:1440;return{a:a+s,z:z+s,b}});
 const taken=d=>near2(S.busy,d,b=>[mins(b.t),mins(b.t)+b.m]),shutOf=d=>near2(S.blocks,d,b=>[b.a,b.b]);
 // Times come every half hour, and also right when another booking ends, so a short service leaves no holes in his day.
-const slots=d=>{const o=[],old=MV?!MV.svc:pick().old,step=old?Math.min(...S.durations):30,st=new Set(),bs=taken(d),bl=shutOf(d),lastDay=add(S.today,6),mv=MV&&biz(MV.d,MV.t);
+const slots=d=>{const o=[],old=MV?!MV.svc:pick().old,step=Math.min(...S.durations),st=new Set(),bs=taken(d),bl=shutOf(d),lastDay=add(S.today,6),mv=MV&&biz(MV.d,MV.t);
   for(const[a,z]of per(dow(d))){for(let m=a;m+M<=z;m+=step)st.add(m);if(!old)for(const{z:e}of[...bs,...bl])if(e%15===0&&e>=a&&e+M<=z)st.add(e)}
   for(const m of[...st].sort((x,y)=>x-y)){const k=m%1440,t=pad(Math.floor(k/60))+':'+pad(k%60),r=m<1440?d:add(d,1);if(r<S.today||r===S.today&&t<=S.now||r>lastDay)continue;
   o.push({t,m,r,busy:mv&&d===mv[0]&&m===mv[1]?'موعدك':bs.some(x=>!(MV&&x.b.d===MV.d&&x.b.t===MV.t&&x.b.m===MV.m)&&x.a<m+M&&x.z>m)?'محجوز':bl.some(x=>x.a<m+M&&x.z>m)?'غير متاح':''})}return o};
@@ -216,7 +216,7 @@ function draw(){
   const gs=L.length>3?CATS.filter(c=>L.some(x=>c[1].test(x.n))):[];if(!gs.some(c=>c[0]===CAT))CAT='';$('cats').hidden=gs.length<2;if(gs.length<2)CAT='';
   const cx=$('cats').scrollLeft;$('cats').innerHTML=[['الكل',''],...gs.map(c=>[c[0],c[0]])].map(([t,k])=>`<button type="button" data-g="${k}" aria-pressed="${k===CAT}">${t}</button>`).join('');$('cats').scrollLeft=cx;
   const cr=CAT&&gs.find(c=>c[0]===CAT)[1];
-  $('svcs').innerHTML=L.filter(x=>!cr||cr.test(x.n)).map(x=>`<button type="button" data-s="${esc(x.id)}"><span><b>${esc(x.n)}</b>${x.old&&L.length>1?'':`<small>${DUR[x.m]}</small>`}${x.p>0?`<strong>${riyal(x.p)}</strong>`:''}</span><em>احجز</em></button>`).join('');
+  $('svcs').innerHTML=L.filter(x=>!cr||cr.test(x.n)).map(x=>`<button type="button" data-s="${esc(x.id)}"><span><b>${esc(x.n)}</b>${x.p>0?`<strong>${riyal(x.p)}</strong>`:''}</span><em>احجز</em></button>`).join('');
   const open=d=>slots(d).filter(x=>!x.busy),days=[-1,0,1,2,3,4,5,6].map(n=>add(S.today,n)).filter(d=>d>=S.today||open(d).length).slice(0,7),full=d=>d>=S.today&&!MV&&slots(d).some(x=>x.busy==='محجوز')&&!open(d).length;if(!days.includes(D)){D=days.find(d=>open(d).length)||days.find(full)||days[0];T=''}
   const l=open(D);if(!l.some(x=>x.t===T))T='';R=l.find(x=>x.t===T)?.r||D;
   const nd=days.find(d=>open(d).length),near=nd&&{d:nd,...open(nd)[0]};
@@ -225,7 +225,7 @@ function draw(){
   $('days').innerHTML=days.map(d=>{const n=open(d).length;return `<button type="button" data-d="${d}" class="${n?'':'none'}" aria-pressed="${d===D}" aria-label="${dn(d,{weekday:'long',day:'numeric',month:'long'})}${n?'':'، لا يوجد وقت متاح'}">${d<=S.today?word(d):dn(d,{weekday:'long'}).replace(/^ال/,'')}<i>${+d.slice(8)}</i></button>`}).join('');
   $('times').innerHTML=l.length?[['بعد منتصف الليل',0,300],['الصباح',300,720],['بعد الظهر',720,1020],['المساء',1020,1440],['بعد منتصف الليل',1440,2880]].map(([n,a,z])=>{const p=l.filter(x=>x.m>=a&&x.m<z);return p.length?`<h3>${n}</h3><div class="grid">${p.map(x=>`<button type="button" data-t="${x.t}" aria-pressed="${x.t===T}">${clock(x.t).slice(0,-2)}</button>`).join('')}</div>`:''}).join(''):full(D)?`<p id="full">امتلأ ${D===S.today?'اليوم':'يوم '+dn(D,{weekday:'long'})}. ${waiting(D)?'أنت في قائمة الانتظار.':'سجّل اسمك، ونخبرك إذا فرغ وقت.'}</p>${waiting(D)?'':'<button type="button" class="main" id="wjn">قائمة الانتظار</button>'}`:'<p id="full">لا يوجد وقت متاح هذا اليوم. جرّب يومًا آخر.</p>';
   $('next').disabled=!T;$('next').textContent=T?`${MV?'تغيير إلى':'التالي'}: ${say2(R,T)}${!MV&&riyal(v.p)?'، '+riyal(v.p):''}`:'اختر الوقت';
-  $('sb').textContent=WT?`قائمة انتظار ${word(WT)}`:T?say2(R,T):'';$('go').textContent=WT?'سجّلني في القائمة':'تأكيد الحجز';$('ss').textContent=[D&&dn(D,{day:'numeric',month:'long'}),v.old?L.length>1&&DUR[M]:v.n,!v.old&&riyal(v.p),who()&&'عند '+who()].filter(Boolean).join('، ');
+  $('sb').textContent=WT?`قائمة انتظار ${word(WT)}`:T?say2(R,T):'';$('go').textContent=WT?'سجّلني في القائمة':'تأكيد الحجز';$('ss').textContent=[D&&dn(D,{day:'numeric',month:'long'}),v.n,!v.old&&riyal(v.p),who()&&'عند '+who()].filter(Boolean).join('، ');
   if(step===2&&!T&&!WT)again();
 }
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
