@@ -1091,10 +1091,9 @@ const wave=(x,cx,cy,col)=>{x.strokeStyle=col;x.lineWidth=.5;for(const[R,A,n,m]of
 const code=(x,a,b,z)=>{const q=makeQR(CODE(),'L'),n=q.getModuleCount(),m=z*.09,c=(z-2*m)/n;x.fillStyle='#fff';x.beginPath();x.roundRect(a,b,z,z,z*.11);x.fill();x.fillStyle='#111315';for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(q.isDark(i,j))x.fillRect(a+m+j*c,b+m+i*c,c+.06,c+.06)};
 // Draws the whole face of a card, 358 by 486, measured on a real iPhone. The preview and the real card both come from here, so they are always the same.
 // Apple cuts the sides of the picture, so everything that matters stays between 0 and 358 and only the color goes further.
-// Apple lays a strip of glass over everything below STRIP and nothing removes it. The glass adds a little white, so the
-// picture is that much darker there and the strip melts into the card. Nothing that matters may go under it.
-const FACE=486,STRIP=366,GLASS=.089,wUnder=c=>'rgb('+[1,3,5].map(i=>Math.max(0,Math.round((parseInt(c.slice(i,i+2),16)-255*GLASS)/(1-GLASS)))).join(',')+')';
-function paintCard(x,W,H,d,en,show){const k=W/358,s=448/FACE,c=wBase(d),ink=wInk(d),lt=ink!=='#ffffff',qr=!!conf.w.qr,[n,l]=wTxt(en),A=-16,B=390,P=wImg(wSrc()),sh=P?wShape():'';x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);x.fillStyle=c;x.fillRect(0,0,W,H);
+// Apple lays a strip over everything below STRIP. The card gives it the card's own color (footerBackgroundColor), so nothing that matters may go under it.
+const FACE=486,STRIP=366;
+function paintCard(x,W,H,d,en){const k=W/358,s=448/FACE,c=wBase(d),ink=wInk(d),lt=ink!=='#ffffff',qr=!!conf.w.qr,[n,l]=wTxt(en),A=-16,B=390,P=wImg(wSrc()),sh=P?wShape():'';x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);x.fillStyle=c;x.fillRect(0,0,W,H);
   if(d==='metal'&&(!P||sh==='round')){const t=document.createElement('canvas');t.width=W;t.height=H;const y=t.getContext('2d');y.setTransform(s*k,0,0,s*k,(358-358*s)/2*k,0);y.fillStyle=lin(y,0,0,358,STRIP,[[0,mix(c,'#ffffff',lt?.4:.14)],[.4,c],[.6,mix(c,'#ffffff',lt?.3:.09)],[1,c]]);y.fillRect(A,0,B,STRIP);brush(y,A,0,B,STRIP,false,.55);y.globalCompositeOperation='destination-in';y.fillStyle=lin(y,0,0,0,STRIP,[[0,'#000'],[.62,'#000'],[.98,'#0000']]);y.fillRect(A,0,B,FACE);x.drawImage(t,0,0)}
   x.setTransform(s*k,0,0,s*k,(358-358*s)/2*k,0);const r=isAr(n)||qr,cen=sh==='round'||sh!=='side'&&conf.w.pos==='c',Z=wFk(d)==='classic'?40:36,zl=wFk(d)==='classic'?17:14.5;if(d==='lines'&&(!P||sh==='round'))wave(x,r&&!cen?30:cen?179:328,18,ink+(sh==='round'?'40':'80'));
   if(sh==='full'){const h=cen&&qr?256:cen?STRIP-44:STRIP-30;fit(x,P,A,0,B,h);x.fillStyle=lin(x,0,0,0,h,[[.5,c+'00'],[.78,c+'a8'],[.99,c],[1,c]]);x.fillRect(A,0,B,h+1)}
@@ -1108,7 +1107,7 @@ function paintCard(x,W,H,d,en,show){const k=W/358,s=448/FACE,c=wBase(d),ink=wInk
   else if(cen){const a=qr?l?240:254:l?312:330;if(sh==='round'){const R=qr?74:92,y=qr?112:136;x.save();x.beginPath();x.arc(179,y,R,0,7);x.fillStyle=mix(c,ink,.5);x.arc(179,y,R,0,7);x.fill();x.beginPath();x.arc(179,y,R-3,0,7);x.clip();fit(x,P,179-R,y-R,2*R,2*R);x.restore()}
     say(x,d,n,179,a,Z*.94,302,ink,'center');say(x,d,l,179,a+25,zl,302,ink+'c8','center');Q=[148,STRIP-84,62]}
   else{const X=r?330:28,al=r?'right':'left',m=qr?212:302;say(x,d,n,X,l?322:342,Z,m,ink,al);say(x,d,l,X,zl<16?347:349,zl,m,ink+(P?'d8':'b8'),al)}
-  x.fillStyle=show?c:wUnder(c);x.fillRect(A,STRIP,B,FACE-STRIP+2);if(qr)code(x,...Q);x.setTransform(1,0,0,1,0,0)}
+  x.fillStyle=c;x.fillRect(A,STRIP,B,FACE-STRIP+2);if(qr)code(x,...Q);x.setTransform(1,0,0,1,0,0)}
 // The picture for older iPhones, a wide strip with the same look.
 function paintStrip(x,W,H,d,en){const k=W/375,c=wBase(d),ink=wInk(d),qr=!!conf.w.qr,[n,l]=wTxt(en),r=isAr(n)||qr,P=wImg(wSrc()),sh=P?wShape():'';x.setTransform(k,0,0,k,0,0);
   {x.fillStyle=d==='metal'?lin(x,0,0,375,144,[[0,mix(c,'#ffffff',.12)],[.5,c],[1,mix(c,'#000000',.2)]]):c;x.fillRect(0,0,375,144);if(d==='metal')brush(x,0,0,375,144,false,.55);else wave(x,qr?375:0,190,ink+'70')}
@@ -1123,7 +1122,7 @@ async function doneW(){$('wdone').disabled=true;const was=wSaved?.photo,ok=!wDir
 const wOpts=()=>{const w=conf.w,p=wSrc();return[p,p?wShape():'',p?w.at??'':'',WF[w.font]?w.font:'',w.pos==='c'?'c':'']};
 const PENI='<i class="wpen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.500 4.500l3 3L8 19z"/></svg></i>';
 const slide=d=>`<div class="wc" data-d="${d}"><div class="wp"><canvas class="cva" width="716" height="896" role="img" aria-label="بطاقة ${WDS.find(x=>x[0]===d)[1]}"></canvas><i class="wgl"></i></div></div>`;
-function drawOne(el,d){const k=JSON.stringify([d,wCol(d),wTxt(wen),!!conf.w.qr,conf.code,wFont,wOpts(),!!wImg(wSrc())]);if(el.dataset.k===k)return;el.dataset.k=k;const a=el.querySelector('.cva');paintCard(a.getContext('2d'),a.width,a.height,d,wen,true)}
+function drawOne(el,d){const k=JSON.stringify([d,wCol(d),wTxt(wen),!!conf.w.qr,conf.code,wFont,wOpts(),!!wImg(wSrc())]);if(el.dataset.k===k)return;el.dataset.k=k;const a=el.querySelector('.cva');paintCard(a.getContext('2d'),a.width,a.height,d,wen)}
 function tiles(ed){const w=conf.w,W=!wen?{book:'حجز موعد',call:'اتصال',place:'الموقع',go:'فتح الرابط'}:{book:'Book an Appointment',call:'Call',place:'Go to Location',go:'Open Link'};
   const IC={book:['#ff453a','<path d="M5 6h14v13H5zM5 10h14"/>'],call:['#30d158','<path d="M6 3h3l2 5-2.500 1.500a11 11 0 0 0 5 5L15 12l5 2v3a3 3 0 0 1-3 3A14 14 0 0 1 3 6a3 3 0 0 1 3-3z"/>'],place:['#0a84ff','<path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/>']},tile=(k,x='')=>`<div${x}><i style="background:${IC[k][0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k][1]}</svg></i>${W[k]}<em>${W.go}</em>${x?PENI:''}</div>`,x=ed?' data-w="wbtn" role="button" tabindex="0" aria-label="الزر الثاني"':'';
   return `<div class="wa${w.btn||ed?'':' one'}" dir="${wen?'ltr':'rtl'}">${tile('book')}${w.btn?tile(w.btn,x):ed?`<div class="add" dir="rtl"${x}>+ أضف زرًا ثانيًا</div>`:''}</div>`}
@@ -1152,13 +1151,13 @@ $('wme').onclick=async()=>{if($('wme').disabled)return;$('wme').disabled=true;tr
   location.href=URL_+'/functions/v1/pass/new?'+new URLSearchParams({s:conf.slug,c:conf.w.me,o:WEB})}finally{$('wme').disabled=false}};
 all('[data-ws]').forEach(x=>x.onclick=e=>{const b=e.target.closest('button');if(b){wen=!!+b.dataset.v;draw()}});
 // Apple takes ready PNG pictures only, so the app makes them from the design and keeps them next to it.
-const WPIC=['aicon','alogo','astrip','aposter','estrip','eposter'],artKey=()=>JSON.stringify([7,wDes(),wCol(wDes()),wLogo(),wTxt(false),wHasEn()?wTxt(true):'',!!conf.w.qr,...(wOpts().some(x=>x!=='')?[wOpts()]:[])]);let packing=false,packBad=0;
+const WPIC=['aicon','alogo','astrip','aposter','estrip','eposter'],artKey=()=>JSON.stringify([8,wDes(),wCol(wDes()),wLogo(),wTxt(false),wHasEn()?wTxt(true):'',!!conf.w.qr,...(wOpts().some(x=>x!=='')?[wOpts()]:[])]);let packing=false,packBad=0;
 async function packArt(){if(packing||G||!conf.id||!wFont||conf.w.art===artKey()||packBad>2)return;const d=wDes(),w=conf.w;if(wLogo()&&!wImg(wLogo())||wSrc()&&!wImg(wSrc()))return; // the picture's own load event draws again
   packing=true;const key=artKey(),base=wBase(d),ink=wInk(d),en=wHasEn(),old=[...WPIC,'aplogo'].map(k=>w[k]).filter(Boolean),made=[];
   try{const cv=(a,b)=>{const c=document.createElement('canvas');c.width=a;c.height=b;return[c,c.getContext('2d')]},blob=c=>new Promise(q=>c.toBlob(q,'image/png')),up=async f=>{if(!f||f.size>3e6)throw Error('big');const p=conf.id+'/'+[...crypto.getRandomValues(new Uint8Array(10))].map(x=>x.toString(16).padStart(2,'0')).join('')+'.png';await store('POST',p,f,'image/png');made.push(p);return p};
     const lg=wImg(wLogo()),let_=[...wTxt(false)[0].replace(/^ال(?=..)/,'')][0]||'U',mark=async(z,round)=>{const[a,x]=cv(z,z);if(round){x.beginPath();x.arc(z/2,z/2,z/2-1,0,7);x.clip()}x.fillStyle=round?mix(base,ink,.16):base;x.fillRect(0,0,z,z);if(lg)fill(x,lg,z,z);else{x.font=wf(d,z*.6);x.textAlign='center';const m=x.measureText(let_);x.fillStyle=ink;x.fillText(let_,z/2+(m.actualBoundingBoxLeft-m.actualBoundingBoxRight)/2,z/2+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2)}return up(await blob(a))};
-    // Sharpest size when it stays light, because the phone downloads the card again with every change.
-    const face=async e=>{for(const[a,b,max]of[[1074,1344,13e5],[716,896,3e6]]){const[P,x]=cv(a,b);paintCard(x,a,b,d,e);const f=await blob(P);if(f&&f.size<max)return up(f)}throw Error('big')},wide=async e=>{const[S,x]=cv(750,288);paintStrip(x,750,288,d,e);return up(await blob(S))};
+    // Always the sharpest size: a card that changes size between updates can fall back to its old picture on the phone.
+    const face=async e=>{for(const[a,b,max]of[[1074,1344,29e5],[1005,1258,29e5],[716,896,3e6]]){const[P,x]=cv(a,b);paintCard(x,a,b,d,e);const f=await blob(P);if(f&&f.size<max)return up(f)}throw Error('big')},wide=async e=>{const[S,x]=cv(750,288);paintStrip(x,750,288,d,e);return up(await blob(S))};
     const n={aicon:await mark(174,false),alogo:await mark(150,true),astrip:await wide(false),aposter:await face(false),estrip:en?await wide(true):'',eposter:en?await face(true):'',aplogo:'',v:6,abg:base,afg:ink,art:key};if(wSaved||artKey()!==key)throw Error('changed');const next={...conf.w,...n};await api('shops?id=eq.'+conf.id,'PATCH',{wallet:next});conf={...conf,w:next};packBad=0;for(const p of old)store('DELETE',p).catch(()=>{})}
   catch(e){if(e.message!=='changed')packBad++;for(const p of made)store('DELETE',p).catch(()=>{})}finally{packing=false}}
 const wEdit=e=>{const t=e.target.closest('[data-w]');if(t)ustavuEdit(t.dataset.w)};$('wedit').onclick=wEdit;$('wedit').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();wEdit(e)}};

@@ -69,7 +69,9 @@ async function build(p: Row) {
   const pass: Row = {
     formatVersion: 1, passTypeIdentifier: c.pass_type, teamIdentifier: c.team, serialNumber: p.id, authenticationToken: p.secret,
     webServiceURL: `${URL_}/functions/v1/pass`, organizationName: L(who, whoEn), description: L(`بطاقة ${who}`, `${whoEn} card`),
-    backgroundColor: rgb(bg), foregroundColor: rgb(fg), labelColor: rgb(fg), sharingProhibited: true,
+    backgroundColor: rgb(bg), foregroundColor: rgb(fg), labelColor: rgb(fg),
+    footerBackgroundColor: rgb(bg), // a plain foot in the card's color, in place of Apple's blur
+    sharingProhibited: true,
     // The name and the small barcode are part of the pictures, so the front has no text fields at all.
     storeCard: { backFields: back },
     featuredActions: actions,
